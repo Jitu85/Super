@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" width="280" height="150">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <polygon points="118,24 235,112 35,112" fill="#e3df96" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+  <g font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#111111" text-anchor="middle">
+    <text x="64" y="64" transform="rotate(-46 64 64)">6 cm</text>
+    <text x="190" y="64" transform="rotate(37 190 64)">8 cm</text>
+    <text x="135" y="132">10 cm</text>
+  </g>
+</svg>

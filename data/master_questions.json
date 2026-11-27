@@ -1284,7 +1284,7 @@
     "subject_slug": "math",
     "topic": "Geometry & Shapes",
     "difficulty": "easy",
-    "question_text": "A triangle has 3 sides. A square has 4 sides. How many MORE sides does a hexagon have than a triangle?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/45.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Geometry & Shapes Diagram\"></div>",
+    "question_text": "A triangle has 3 sides. A square has 4 sides. How many MORE sides does a hexagon have than a triangle?",
     "raw_text": "A triangle has 3 sides. A square has 4 sides. How many MORE sides does a hexagon have than a triangle?",
     "options": [
       "2",
@@ -1301,8 +1301,8 @@
     "correct_answer": "3",
     "explanation": "A hexagon has 6 sides. 6 − 3 (triangle's sides) = 3 more sides.",
     "hint": "Review the fundamental rules and concepts of Geometry & Shapes.",
-    "has_image": true,
-    "image_filename": "45.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-46",
@@ -1400,7 +1400,7 @@
     "subject_slug": "math",
     "topic": "Geometry & Shapes",
     "difficulty": "medium",
-    "question_text": "A clock shows exactly 3:00. If the minute hand moves forward to point at 6 (i.e., the time becomes 3:30), is the new angle between the hands bigger or smaller than 90°?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/49.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Geometry & Shapes Diagram\"></div>",
+    "question_text": "A clock shows exactly 3:00. If the minute hand moves forward to point at 6 (i.e., the time becomes 3:30), is the new angle between the hands bigger or smaller than 90°?",
     "raw_text": "A clock shows exactly 3:00. If the minute hand moves forward to point at 6 (i.e., the time becomes 3:30), is the new angle between the hands bigger or smaller than 90°?",
     "options": [
       "Bigger",
@@ -1417,8 +1417,8 @@
     "correct_answer": "Smaller",
     "explanation": "At 3:00 the angle is 90°. At 3:30, the hour hand has moved partway toward 4, while the minute hand points at 6 — the angle becomes 75°, which is smaller than 90°.",
     "hint": "Review the fundamental rules and concepts of Geometry & Shapes.",
-    "has_image": true,
-    "image_filename": "49.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-50",
@@ -1661,7 +1661,7 @@
     "subject_slug": "math",
     "topic": "Mensuration (Area/Perimeter/Volume)",
     "difficulty": "hard",
-    "question_text": "A rectangular garden plot is 8 m long and 3 m wide. Which is greater: its area (in sq m) or its perimeter (in m)?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/58.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Mensuration (Area/Perimeter/Volume) Diagram\"></div>",
+    "question_text": "A rectangular garden plot is 8 m long and 3 m wide. Which is greater: its area (in sq m) or its perimeter (in m)?",
     "raw_text": "A rectangular garden plot is 8 m long and 3 m wide. Which is greater: its area (in sq m) or its perimeter (in m)?",
     "options": [
       "Area is greater",
@@ -1678,8 +1678,8 @@
     "correct_answer": "Area is greater",
     "explanation": "Area = 8 × 3 = 24 sq m. Perimeter = 2 × (8+3) = 2 × 11 = 22 m. Since 24 > 22, the area is the greater number.",
     "hint": "Review the fundamental rules and concepts of Mensuration (Area/Perimeter/Volume).",
-    "has_image": true,
-    "image_filename": "58.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-59",
@@ -1777,7 +1777,7 @@
     "subject_slug": "math",
     "topic": "Geometry & Shapes",
     "difficulty": "medium",
-    "question_text": "A shape has 4 equal sides and 4 right angles. Another shape, a rhombus, also has 4 equal sides. What makes them different?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/62.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Geometry & Shapes Diagram\"></div>",
+    "question_text": "A shape has 4 equal sides and 4 right angles. Another shape, a rhombus, also has 4 equal sides. What makes them different?",
     "raw_text": "A shape has 4 equal sides and 4 right angles. Another shape, a rhombus, also has 4 equal sides. What makes them different?",
     "options": [
       "The rhombus has more sides",
@@ -1794,8 +1794,8 @@
     "correct_answer": "The rhombus's angles are not always 90°",
     "explanation": "Both shapes have 4 equal sides, but a square always has four 90° angles, while a rhombus's angles can be different from 90° (though opposite angles are always equal).",
     "hint": "Review the fundamental rules and concepts of Geometry & Shapes.",
-    "has_image": true,
-    "image_filename": "62.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-63",
@@ -2009,7 +2009,7 @@
     "subject_slug": "math",
     "topic": "Fractions & Decimals",
     "difficulty": "easy",
-    "question_text": "A chocolate bar has 12 equal pieces. Sam eats 5 of them. Is the fraction of chocolate Sam ate, 5/12, already in its simplest form?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/70.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Fractions & Decimals Diagram\"></div>",
+    "question_text": "A chocolate bar has 12 equal pieces. Sam eats 5 of them. Is the fraction of chocolate Sam ate, 5/12, already in its simplest form?",
     "raw_text": "A chocolate bar has 12 equal pieces. Sam eats 5 of them. Is the fraction of chocolate Sam ate, 5/12, already in its simplest form?",
     "options": [
       "Yes, it cannot be simplified further",
@@ -2026,8 +2026,8 @@
     "correct_answer": "Yes, it cannot be simplified further",
     "explanation": "5 and 12 share no common factor other than 1 (5 is prime and does not divide 12), so 5/12 is already in its simplest form.",
     "hint": "Review the fundamental rules and concepts of Fractions & Decimals.",
-    "has_image": true,
-    "image_filename": "70.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-71",
@@ -2299,7 +2299,7 @@
     "subject_slug": "math",
     "topic": "Geometry & Shapes",
     "difficulty": "easy",
-    "question_text": "How many rectangles are there in a 2×3 grid of unit squares?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/80.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Geometry & Shapes Diagram\"></div>",
+    "question_text": "How many rectangles are there in a 2×3 grid of unit squares?",
     "raw_text": "How many rectangles are there in a 2×3 grid of unit squares?",
     "options": [
       "6",
@@ -2316,8 +2316,8 @@
     "correct_answer": "18",
     "explanation": "Rectangles in m×n grid = C(m+1,2)×C(n+1,2) = C(3,2)×C(4,2) = 3×6 = 18.",
     "hint": "Review the fundamental rules and concepts of Geometry & Shapes.",
-    "has_image": true,
-    "image_filename": "80.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-81",
@@ -2652,13 +2652,13 @@
     "options": [
       "31 boxes, 3 eggs",
       "30 boxes, 15 eggs",
-      "31 boxes, 3 eggs",
+      "31 boxes, 1 egg",
       "32 boxes, 1 egg"
     ],
     "raw_options": [
       "31 boxes, 3 eggs",
       "30 boxes, 15 eggs",
-      "31 boxes, 3 eggs",
+      "31 boxes, 1 egg",
       "32 boxes, 1 egg"
     ],
     "correct_answer": "31 boxes, 3 eggs",
@@ -6794,7 +6794,7 @@
     "subject_slug": "math",
     "topic": "Time, Speed & Distance",
     "difficulty": "medium",
-    "question_text": "A clock face in an old building uses Roman numerals. Which Roman numeral is written on the position for the number 44?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/235.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Time, Speed & Distance Diagram\"></div>",
+    "question_text": "A clock face in an old building uses Roman numerals. Which Roman numeral is written on the position for the number 44?",
     "raw_text": "A clock face in an old building uses Roman numerals. Which Roman numeral is written on the position for the number 44?",
     "options": [
       "XLIV",
@@ -6811,8 +6811,8 @@
     "correct_answer": "XLIV",
     "explanation": "XL represents 40 (50−10) and IV represents 4 (5−1), so XLIV = 40+4 = 44.",
     "hint": "Review the fundamental rules and concepts of Time, Speed & Distance.",
-    "has_image": true,
-    "image_filename": "235.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-236",
@@ -7171,7 +7171,7 @@
     "subject_slug": "math",
     "topic": "Geometry & Shapes",
     "difficulty": "easy",
-    "question_text": "Two angles of a triangle measure 55° and 65°. What is the size of the third angle?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/248.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Geometry & Shapes Diagram\"></div>",
+    "question_text": "Two angles of a triangle measure 55° and 65°. What is the size of the third angle?",
     "raw_text": "Two angles of a triangle measure 55° and 65°. What is the size of the third angle?",
     "options": [
       "50°",
@@ -7188,8 +7188,8 @@
     "correct_answer": "60°",
     "explanation": "The angles of a triangle always add up to 180°. Third angle = 180 − 55 − 65 = 60°.",
     "hint": "Review the fundamental rules and concepts of Geometry & Shapes.",
-    "has_image": true,
-    "image_filename": "248.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-249",
@@ -7751,7 +7751,7 @@
     "subject_slug": "math",
     "topic": "Geometry & Shapes",
     "difficulty": "easy",
-    "question_text": "A clock shows 8:20. What is the angle between the hands?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/268.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Geometry & Shapes Diagram\"></div>",
+    "question_text": "A clock shows 8:20. What is the angle between the hands?",
     "raw_text": "A clock shows 8:20. What is the angle between the hands?",
     "options": [
       "110°",
@@ -7768,8 +7768,8 @@
     "correct_answer": "130°",
     "explanation": "At 8:20: Minute hand at 120°(4×30). Hour hand at 8×30+20×0.5=240+10=250°. Angle=250−120=130°.",
     "hint": "Review the fundamental rules and concepts of Geometry & Shapes.",
-    "has_image": true,
-    "image_filename": "268.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-269",
@@ -12362,7 +12362,7 @@
     "subject_slug": "math",
     "topic": "Geometry & Shapes",
     "difficulty": "medium",
-    "question_text": "Two angles of a triangular road sign measure 50° and 70°. What is the third angle?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/427.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Geometry & Shapes Diagram\"></div>",
+    "question_text": "Two angles of a triangular road sign measure 50° and 70°. What is the third angle?",
     "raw_text": "Two angles of a triangular road sign measure 50° and 70°. What is the third angle?",
     "options": [
       "50°",
@@ -12379,8 +12379,8 @@
     "correct_answer": "60°",
     "explanation": "The three angles of a triangle always sum to 180°. Third angle = 180 − 50 − 70 = 60°.",
     "hint": "Review the fundamental rules and concepts of Geometry & Shapes.",
-    "has_image": true,
-    "image_filename": "427.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-428",
@@ -12478,7 +12478,7 @@
     "subject_slug": "math",
     "topic": "Geometry & Shapes",
     "difficulty": "easy",
-    "question_text": "A kite-shaped sign has four angles. Three of its angles measure 80°, 80°, and 100°. What is the fourth angle?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/431.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Geometry & Shapes Diagram\"></div>",
+    "question_text": "A kite-shaped sign has four angles. Three of its angles measure 80°, 80°, and 100°. What is the fourth angle?",
     "raw_text": "A kite-shaped sign has four angles. Three of its angles measure 80°, 80°, and 100°. What is the fourth angle?",
     "options": [
       "90°",
@@ -12495,8 +12495,8 @@
     "correct_answer": "100°",
     "explanation": "The angles of any quadrilateral sum to 360°. Fourth angle = 360 − 80 − 80 − 100 = 100°.",
     "hint": "Review the fundamental rules and concepts of Geometry & Shapes.",
-    "has_image": true,
-    "image_filename": "431.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-432",
@@ -18684,7 +18684,7 @@
     "subject_slug": "science",
     "topic": "Human Body & Health",
     "difficulty": "medium",
-    "question_text": "A doctor explains that a dome-shaped muscle beneath the lungs contracts and relaxes with every breath a patient takes. Which structure is being described?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/645.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Human Body & Health Diagram\"></div>",
+    "question_text": "A doctor explains that a dome-shaped muscle beneath the lungs contracts and relaxes with every breath a patient takes. Which structure is being described?",
     "raw_text": "A doctor explains that a dome-shaped muscle beneath the lungs contracts and relaxes with every breath a patient takes. Which structure is being described?",
     "options": [
       "Heart",
@@ -18701,8 +18701,8 @@
     "correct_answer": "Diaphragm",
     "explanation": "The diaphragm is a dome-shaped muscle below the lungs that contracts and relaxes to facilitate inhalation and exhalation.",
     "hint": "Review the fundamental rules and concepts of Human Body & Health.",
-    "has_image": true,
-    "image_filename": "645.svg"
+    "has_image": false,
+    "image_filename": null
   },
   {
     "id": "q-master-646",
@@ -22750,13 +22750,13 @@
       "16",
       "18",
       "20",
-      "20"
+      "24"
     ],
     "raw_options": [
       "16",
       "18",
       "20",
-      "20"
+      "24"
     ],
     "correct_answer": "20",
     "explanation": "Total parts = 4+5 = 9. One part = 36÷9 = 4. Girls = 5×4 = 20.",
@@ -26114,13 +26114,13 @@
       "Kitten : Cat",
       "Cub : Tiger",
       "Calf : Cow",
-      "Kitten : Cat"
+      "Lamb : Horse"
     ],
     "raw_options": [
       "Kitten : Cat",
       "Cub : Tiger",
       "Calf : Cow",
-      "Kitten : Cat"
+      "Lamb : Horse"
     ],
     "correct_answer": "Kitten : Cat",
     "explanation": "A puppy is the young one of a dog; a kitten is the young one of a cat.",
@@ -42667,22 +42667,22 @@
     "subject_slug": "math",
     "topic": "Trigonometry & Applications",
     "difficulty": "hard",
-    "question_text": "If sin 2 q = 2 1 , then the value of tan 2 q is",
-    "raw_text": "If sin 2 q = 2 1 , then the value of tan 2 q is",
+    "question_text": "If sin θ = 1/2, then the value of tan 2θ is",
+    "raw_text": "If sin θ = 1/2, then the value of tan 2θ is",
     "options": [
-      "3",
-      "3",
+      "√3",
+      "1/√3",
       "0",
       "1"
     ],
     "raw_options": [
-      "3",
-      "3",
+      "√3",
+      "1/√3",
       "0",
       "1"
     ],
-    "correct_answer": "3",
-    "explanation": "Using the standard trigonometric identity gives 3.",
+    "correct_answer": "√3",
+    "explanation": "Since sin θ = 1/2, θ = 30°. Therefore, tan 2θ = tan 60° = √3.",
     "hint": "Review the fundamental rules and concepts of Trigonometry & Applications.",
     "has_image": false,
     "image_filename": null
@@ -42841,22 +42841,22 @@
     "subject_slug": "math",
     "topic": "Trigonometry & Applications",
     "difficulty": "easy",
-    "question_text": "If x = 4 sin q , y = 4 cos q , then the value of (x 2 + y 2 ) is",
-    "raw_text": "If x = 4 sin q , y = 4 cos q , then the value of (x 2 + y 2 ) is",
+    "question_text": "If x = 4 sin θ and y = 4 cos θ, then the value of (x² + y²) is",
+    "raw_text": "If x = 4 sin θ and y = 4 cos θ, then the value of (x² + y²) is",
     "options": [
       "4",
-      "4",
+      "8",
       "16",
-      "16"
+      "32"
     ],
     "raw_options": [
       "4",
-      "4",
+      "8",
       "16",
-      "16"
+      "32"
     ],
     "correct_answer": "16",
-    "explanation": "Using the standard trigonometric identity gives 16.",
+    "explanation": "x² + y² = 16 sin²θ + 16 cos²θ = 16(sin²θ + cos²θ) = 16 × 1 = 16.",
     "hint": "Review the fundamental rules and concepts of Trigonometry & Applications.",
     "has_image": false,
     "image_filename": null
@@ -43073,22 +43073,22 @@
     "subject_slug": "math",
     "topic": "Trigonometry & Applications",
     "difficulty": "easy",
-    "question_text": "If sin A = 2 1 , then cot A is equal to",
-    "raw_text": "If sin A = 2 1 , then cot A is equal to",
+    "question_text": "If sin A = 1/2, then cot A is equal to",
+    "raw_text": "If sin A = 1/2, then cot A is equal to",
     "options": [
-      "3",
+      "√3",
       "1",
-      "3",
-      "3 2"
+      "1/√3",
+      "2/√3"
     ],
     "raw_options": [
-      "3",
+      "√3",
       "1",
-      "3",
-      "3 2"
+      "1/√3",
+      "2/√3"
     ],
-    "correct_answer": "3 2",
-    "explanation": "Using the standard trigonometric identity gives 3 2.",
+    "correct_answer": "√3",
+    "explanation": "Since sin A = 1/2, A = 30°. Therefore, cot 30° = √3.",
     "hint": "Review the fundamental rules and concepts of Trigonometry & Applications.",
     "has_image": false,
     "image_filename": null
@@ -49772,22 +49772,22 @@
     "subject_slug": "math",
     "topic": "Trigonometry & Applications",
     "difficulty": "medium",
-    "question_text": "In the given figure, AB is a tangent to the circle centered at O. If OA = 6 cm and OAB = 30, then the radius of the circle is<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/1717.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Trigonometry & Applications Diagram\"></div>",
-    "raw_text": "In the given figure, AB is a tangent to the circle centered at O. If OA = 6 cm and OAB = 30, then the radius of the circle is",
+    "question_text": "In the given figure, AB is a tangent to the circle centered at O. If OA = 6 cm and ∠OAB = 30°, then the radius of the circle is<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/1717.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Trigonometry & Applications Diagram\"></div>",
+    "raw_text": "In the given figure, AB is a tangent to the circle centered at O. If OA = 6 cm and ∠OAB = 30°, then the radius of the circle is",
     "options": [
       "3 cm",
-      "33 cm",
+      "3√3 cm",
       "2 cm",
-      "3 cm"
+      "6 cm"
     ],
     "raw_options": [
       "3 cm",
-      "33 cm",
+      "3√3 cm",
       "2 cm",
-      "3 cm"
+      "6 cm"
     ],
     "correct_answer": "3 cm",
-    "explanation": "The relevant circle measure for “In the given figure AB is a” is 3 cm.",
+    "explanation": "Since the tangent is perpendicular to the radius at the point of contact (∠OBA = 90°), sin 30° = OB / OA = r / 6, so r = 6 × (1/2) = 3 cm.",
     "hint": "Review the fundamental rules and concepts of Trigonometry & Applications.",
     "has_image": true,
     "image_filename": "1717.svg"
@@ -49830,22 +49830,22 @@
     "subject_slug": "math",
     "topic": "Trigonometry & Applications",
     "difficulty": "medium",
-    "question_text": "PQ is tangent to a circle centered at O. If the radius of the circle is 5 cm, then the length of the tangent PQ is",
-    "raw_text": "PQ is tangent to a circle centered at O. If the radius of the circle is 5 cm, then the length of the tangent PQ is",
+    "question_text": "PQ is tangent to a circle centered at O at point Q, and OP = 10 cm. If the radius OQ of the circle is 5 cm, then the length of the tangent PQ is",
+    "raw_text": "PQ is tangent to a circle centered at O at point Q, and OP = 10 cm. If the radius OQ of the circle is 5 cm, then the length of the tangent PQ is",
     "options": [
-      "35 cm",
-      "310 cm",
+      "5√3 cm",
+      "10√3 cm",
       "10 cm",
-      "35 cm"
+      "5 cm"
     ],
     "raw_options": [
-      "35 cm",
-      "310 cm",
+      "5√3 cm",
+      "10√3 cm",
       "10 cm",
-      "35 cm"
+      "5 cm"
     ],
-    "correct_answer": "35 cm",
-    "explanation": "The relevant circle measure for “PQ is tangent to a circle centered” is 35 cm.",
+    "correct_answer": "5√3 cm",
+    "explanation": "Since OQ ⊥ PQ, by Pythagoras theorem: PQ = √(OP² - OQ²) = √(10² - 5²) = √75 = 5√3 cm.",
     "hint": "Review the fundamental rules and concepts of Trigonometry & Applications.",
     "has_image": false,
     "image_filename": null
@@ -58007,9 +58007,9 @@
     "subject_name": "Science",
     "subject_slug": "science",
     "topic": "Earth & Space Science",
-    "difficulty": "easy",
-    "question_text": "Refer to the given word chop table and select the correct option regarding it.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2001.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Earth & Space Science Diagram\"></div>",
-    "raw_text": "Refer to the given word chop table and select the correct option regarding it.",
+    "difficulty": "hard",
+    "question_text": "Refer to the given word chop table and select the correct option regarding it. Name of and its respective box numbers are given in the option.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2001.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Earth & Space Science Diagram\"></div>",
+    "raw_text": "Refer to the given word chop table and select the correct option regarding it. Name of and its respective box numbers are given in the option.",
     "options": [
       "A dark coloured organic material that is formed in the soil and is required       - 2, 6",
       "The process of breaking down of rocks due to the action of the Sun, wind and water - 3, 7, 10",
@@ -58027,5 +58027,1020 @@
     "hint": "Review the fundamental rules and concepts of Earth & Space Science.",
     "has_image": true,
     "image_filename": "2001.svg"
+  },
+  {
+    "id": "q-master-2002",
+    "q_no": 2002,
+    "grade": 3,
+    "subject_id": "aptitude-class3",
+    "subject_name": "Aptitude",
+    "subject_slug": "aptitude",
+    "topic": "Alphabet Test",
+    "difficulty": "easy",
+    "question_text": "If all the dogs represented by a vowel letter are removed from the given arrangement, then dog ________ is fifth from the left end.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2002.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Alphabet Test Diagram\"></div>",
+    "raw_text": "If all the dogs represented by a vowel letter are removed from the given arrangement, then dog ________ is fifth from the left end.",
+    "options": [
+      "V",
+      "N",
+      "A",
+      "J"
+    ],
+    "raw_options": [
+      "V",
+      "N",
+      "A",
+      "J"
+    ],
+    "correct_answer": "J",
+    "explanation": "The dogs from left to right are S, Z, V, U, N, A, J, E, W, H. Removing the vowel letters U, A, and E leaves: S, Z, V, N, J, W, H. Counting from the left end, the 5th dog is J.",
+    "hint": "Review the fundamental rules and concepts of Alphabet Test.",
+    "has_image": true,
+    "image_filename": "2002.svg"
+  },
+  {
+    "id": "q-master-2003",
+    "q_no": 2003,
+    "grade": 3,
+    "subject_id": "aptitude-class3",
+    "subject_name": "Aptitude",
+    "subject_slug": "aptitude",
+    "topic": "Word Formation",
+    "difficulty": "medium",
+    "question_text": "Arrange the letters given below to form a meaningful English word and identify the category to which it belongs.\nE  L  S  A  E  V",
+    "raw_text": "Arrange the letters given below to form a meaningful English word and identify the category to which it belongs.\nE  L  S  A  E  V",
+    "options": [
+      "Month",
+      "Animal",
+      "Fruit",
+      "Part of plant"
+    ],
+    "raw_options": [
+      "Month",
+      "Animal",
+      "Fruit",
+      "Part of plant"
+    ],
+    "correct_answer": "Part of plant",
+    "explanation": "Rearranging the letters E, L, S, A, E, V gives LEAVES, which is a part of a plant.",
+    "hint": "Review the fundamental rules and concepts of Word Formation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2004",
+    "q_no": 2004,
+    "grade": 3,
+    "subject_id": "aptitude-class3",
+    "subject_name": "Aptitude",
+    "subject_slug": "aptitude",
+    "topic": "Calendar & Time",
+    "difficulty": "hard",
+    "question_text": "If Shikha went for her dance classes on every Friday, Saturday and Sunday starting from 2nd Sunday of June 20XX, then how many days did she go for her dance classes in June 20XX?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2004.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Calendar & Time Diagram\"></div>",
+    "raw_text": "If Shikha went for her dance classes on every Friday, Saturday and Sunday starting from 2nd Sunday of June 20XX, then how many days did she go for her dance classes in June 20XX?",
+    "options": [
+      "9",
+      "8",
+      "7",
+      "10"
+    ],
+    "raw_options": [
+      "9",
+      "8",
+      "7",
+      "10"
+    ],
+    "correct_answer": "7",
+    "explanation": "In June 20XX, 1st June is Monday, so the Sundays are 7th, 14th, 21st, and 28th. The 2nd Sunday is 14th June. Starting from 14th June through 30th June: Sundays (14, 21, 28) = 3 days; Fridays (19, 26) = 2 days; Saturdays (20, 27) = 2 days. Total = 3 + 2 + 2 = 7 days.",
+    "hint": "Review the fundamental rules and concepts of Calendar & Time.",
+    "has_image": true,
+    "image_filename": "2004.svg"
+  },
+  {
+    "id": "q-master-2005",
+    "q_no": 2005,
+    "grade": 3,
+    "subject_id": "aptitude-class3",
+    "subject_name": "Aptitude",
+    "subject_slug": "aptitude",
+    "topic": "Odd One Out",
+    "difficulty": "easy",
+    "question_text": "Select the ODD one out.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2005.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Odd One Out Diagram\"></div>",
+    "raw_text": "Select the ODD one out.",
+    "options": [
+      "<img src=\"/assets/options/2005_A.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2005_A\"> <span>Option A</span>",
+      "<img src=\"/assets/options/2005_B.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2005_B\"> <span>Option B</span>",
+      "<img src=\"/assets/options/2005_C.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2005_C\"> <span>Option C</span>",
+      "<img src=\"/assets/options/2005_D.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2005_D\"> <span>Option D</span>"
+    ],
+    "raw_options": [
+      "2005_A",
+      "2005_B",
+      "2005_C",
+      "2005_D"
+    ],
+    "correct_answer": "2005_D",
+    "explanation": "Air conditioner (2005_A), air cooler/room heater (2005_B), and ceiling fan (2005_C) are electrical appliances, whereas a wooden chair (2005_D) is furniture.",
+    "hint": "Review the fundamental rules and concepts of Odd One Out.",
+    "has_image": true,
+    "image_filename": "2005.svg"
+  },
+  {
+    "id": "q-master-2006",
+    "q_no": 2006,
+    "grade": 3,
+    "subject_id": "aptitude-class3",
+    "subject_name": "Aptitude",
+    "subject_slug": "aptitude",
+    "topic": "Embedded Figures",
+    "difficulty": "medium",
+    "question_text": "Which of the following figures is EXACTLY embedded in the given figure as one of its parts?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2006.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Embedded Figures Diagram\"></div>",
+    "raw_text": "Which of the following figures is EXACTLY embedded in the given figure as one of its parts?",
+    "options": [
+      "<img src=\"/assets/options/2006_A.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2006_A\"> <span>Option A</span>",
+      "<img src=\"/assets/options/2006_B.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2006_B\"> <span>Option B</span>",
+      "<img src=\"/assets/options/2006_C.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2006_C\"> <span>Option C</span>",
+      "<img src=\"/assets/options/2006_D.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2006_D\"> <span>Option D</span>"
+    ],
+    "raw_options": [
+      "2006_A",
+      "2006_B",
+      "2006_C",
+      "2006_D"
+    ],
+    "correct_answer": "2006_B",
+    "explanation": "The shape 'K' (2006_B) — a vertical line segment with two angled segments meeting at its midpoint — is embedded along the vertical and diagonal lines inside the given figure.",
+    "hint": "Review the fundamental rules and concepts of Embedded Figures.",
+    "has_image": true,
+    "image_filename": "2006.svg"
+  },
+  {
+    "id": "q-master-2007",
+    "q_no": 2007,
+    "grade": 3,
+    "subject_id": "aptitude-class3",
+    "subject_name": "Aptitude",
+    "subject_slug": "aptitude",
+    "topic": "Possible Combinations",
+    "difficulty": "easy",
+    "question_text": "In how many different possible ways can Pooja reach her home from school?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2007.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Possible Combinations Diagram\"></div>",
+    "raw_text": "In how many different possible ways can Pooja reach her home from school?",
+    "options": [
+      "8",
+      "6",
+      "5",
+      "7"
+    ],
+    "raw_options": [
+      "8",
+      "6",
+      "5",
+      "7"
+    ],
+    "correct_answer": "8",
+    "explanation": "Following all directed arrows from School to Pooja's home:\n1. Bottom path: 1 way.\n2. Middle straight path: 1 way.\n3. Upper paths: 2 ways to reach the upper-middle junction, and from there 3 ways to reach the right junction (2 × 3 = 6 ways).\nTotal possible ways = 1 + 1 + 6 = 8 ways.",
+    "hint": "Review the fundamental rules and concepts of Possible Combinations.",
+    "has_image": true,
+    "image_filename": "2007.svg"
+  },
+  {
+    "id": "q-master-2008",
+    "q_no": 2008,
+    "grade": 3,
+    "subject_id": "aptitude-class3",
+    "subject_name": "Aptitude",
+    "subject_slug": "aptitude",
+    "topic": "Mirror Images",
+    "difficulty": "medium",
+    "question_text": "Select the CORRECT mirror image of the given figure, if the mirror is placed vertically to the left.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2008.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Mirror Images Diagram\"></div>",
+    "raw_text": "Select the CORRECT mirror image of the given figure, if the mirror is placed vertically to the left.",
+    "options": [
+      "<img src=\"/assets/options/2008_A.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2008_A\"> <span>Option A</span>",
+      "<img src=\"/assets/options/2008_B.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2008_B\"> <span>Option B</span>",
+      "<img src=\"/assets/options/2008_C.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2008_C\"> <span>Option C</span>",
+      "<img src=\"/assets/options/2008_D.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2008_D\"> <span>Option D</span>"
+    ],
+    "raw_options": [
+      "2008_A",
+      "2008_B",
+      "2008_C",
+      "2008_D"
+    ],
+    "correct_answer": "2008_A",
+    "explanation": "Reflecting vertically to the left flips left and right: the flag points right, the shaded half of the roof triangle moves to the left, the reversed text flips to read 'BCD', the window shadings swap sides, and the door handle moves to the right side. Option A (2008_A) matches all of these.",
+    "hint": "Review the fundamental rules and concepts of Mirror Images.",
+    "has_image": true,
+    "image_filename": "2008.svg"
+  },
+  {
+    "id": "q-master-2009",
+    "q_no": 2009,
+    "grade": 3,
+    "subject_id": "aptitude-class3",
+    "subject_name": "Aptitude",
+    "subject_slug": "aptitude",
+    "topic": "Patterns",
+    "difficulty": "easy",
+    "question_text": "Study the given patterns carefully. What will be the number of dots in Pattern 6?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2009.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Patterns Diagram\"></div>",
+    "raw_text": "Study the given patterns carefully. What will be the number of dots in Pattern 6?",
+    "options": [
+      "20",
+      "24",
+      "21",
+      "12"
+    ],
+    "raw_options": [
+      "20",
+      "24",
+      "21",
+      "12"
+    ],
+    "correct_answer": "21",
+    "explanation": "The dots form triangular numbers: Pattern 1 = 1, Pattern 2 = 3, Pattern 3 = 6, Pattern 4 = 10, Pattern 5 = 15, Pattern 6 = 15 + 6 = 21.",
+    "hint": "Review the fundamental rules and concepts of Patterns.",
+    "has_image": true,
+    "image_filename": "2009.svg"
+  },
+  {
+    "id": "q-master-2010",
+    "q_no": 2010,
+    "grade": 3,
+    "subject_id": "aptitude-class3",
+    "subject_name": "Aptitude",
+    "subject_slug": "aptitude",
+    "topic": "Grouping of Figures",
+    "difficulty": "easy",
+    "question_text": "Which of the following figures belongs to Group (X)?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2010.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Grouping of Figures Diagram\"></div>",
+    "raw_text": "Which of the following figures belongs to Group (X)?",
+    "options": [
+      "<img src=\"/assets/options/2010_A.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2010_A\"> <span>Option A</span>",
+      "<img src=\"/assets/options/2010_B.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2010_B\"> <span>Option B</span>",
+      "<img src=\"/assets/options/2010_C.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2010_C\"> <span>Option C</span>",
+      "<img src=\"/assets/options/2010_D.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2010_D\"> <span>Option D</span>"
+    ],
+    "raw_options": [
+      "2010_A",
+      "2010_B",
+      "2010_C",
+      "2010_D"
+    ],
+    "correct_answer": "2010_B",
+    "explanation": "Every figure in Group (X) is a 4-sided polygon (quadrilateral) containing a smiley face. Among the options, only 2010_B is a 4-sided polygon (2010_A has 3 sides; 2010_C and 2010_D have 5 sides).",
+    "hint": "Review the fundamental rules and concepts of Grouping of Figures.",
+    "has_image": true,
+    "image_filename": "2010.svg"
+  },
+  {
+    "id": "q-master-2011",
+    "q_no": 2011,
+    "grade": 3,
+    "subject_id": "aptitude-class3",
+    "subject_name": "Aptitude",
+    "subject_slug": "aptitude",
+    "topic": "Coding-Decoding",
+    "difficulty": "easy",
+    "question_text": "Study the given coded statement and fill in the blank.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2011.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Coding-Decoding Diagram\"></div>",
+    "raw_text": "Study the given coded statement and fill in the blank.",
+    "options": [
+      "<img src=\"/assets/options/2011_A.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2011_A\"> <span>Option A</span>",
+      "<img src=\"/assets/options/2011_B.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2011_B\"> <span>Option B</span>",
+      "<img src=\"/assets/options/2011_C.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2011_C\"> <span>Option C</span>",
+      "<img src=\"/assets/options/2011_D.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2011_D\"> <span>Option D</span>"
+    ],
+    "raw_options": [
+      "2011_A",
+      "2011_B",
+      "2011_C",
+      "2011_D"
+    ],
+    "correct_answer": "2011_D",
+    "explanation": "Among train, bicycle, car, aeroplane, and ship, the fastest means of transport is the aeroplane. Since 'Aeroplane' means 'Ship' in the given code, the answer is Ship (2011_D).",
+    "hint": "Review the fundamental rules and concepts of Coding-Decoding.",
+    "has_image": true,
+    "image_filename": "2011.svg"
+  },
+  {
+    "id": "q-master-2012",
+    "q_no": 2012,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Number Sense",
+    "difficulty": "easy",
+    "question_text": "Which of the following is the expanded form of the greatest even number from the numbers shown on the tree?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2012.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Number Sense Diagram\"></div>",
+    "raw_text": "Which of the following is the expanded form of the greatest even number from the numbers shown on the tree?",
+    "options": [
+      "4000 + 700 + 20 + 0",
+      "4000 + 700 + 2",
+      "5000 + 300 + 50 + 2",
+      "8000 + 500 + 20 + 5"
+    ],
+    "raw_options": [
+      "4000 + 700 + 20 + 0",
+      "4000 + 700 + 2",
+      "5000 + 300 + 50 + 2",
+      "8000 + 500 + 20 + 5"
+    ],
+    "correct_answer": "5000 + 300 + 50 + 2",
+    "explanation": "The even numbers on the tree are 2078, 4702, 4720, and 5352 (8525 is odd). The greatest even number is 5352, whose expanded form is 5000 + 300 + 50 + 2.",
+    "hint": "Review the fundamental rules and concepts of Number Sense.",
+    "has_image": true,
+    "image_filename": "2012.svg"
+  },
+  {
+    "id": "q-master-2013",
+    "q_no": 2013,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Data Handling",
+    "difficulty": "easy",
+    "question_text": "The given bar graph shows the number of families living in four buildings of a society. How many more families are living in buildings P and R together than in buildings Q and S together?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2013.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Data Handling Diagram\"></div>",
+    "raw_text": "The given bar graph shows the number of families living in four buildings of a society. How many more families are living in buildings P and R together than in buildings Q and S together?",
+    "options": [
+      "125",
+      "105",
+      "100",
+      "75"
+    ],
+    "raw_options": [
+      "125",
+      "105",
+      "100",
+      "75"
+    ],
+    "correct_answer": "75",
+    "explanation": "From the bar graph: P = 75, Q = 45, R = 105, S = 60. (P + R) - (Q + S) = (75 + 105) - (45 + 60) = 180 - 105 = 75.",
+    "hint": "Review the fundamental rules and concepts of Data Handling.",
+    "has_image": true,
+    "image_filename": "2013.svg"
+  },
+  {
+    "id": "q-master-2014",
+    "q_no": 2014,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Data Handling",
+    "difficulty": "medium",
+    "question_text": "The given bar graph shows the number of families living in four buildings of a society. How many total families are living in all the four buildings?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2014.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Data Handling Diagram\"></div>",
+    "raw_text": "The given bar graph shows the number of families living in four buildings of a society. How many total families are living in all the four buildings?",
+    "options": [
+      "285",
+      "310",
+      "275",
+      "290"
+    ],
+    "raw_options": [
+      "285",
+      "310",
+      "275",
+      "290"
+    ],
+    "correct_answer": "285",
+    "explanation": "From the bar graph: P = 75, Q = 45, R = 105, S = 60. Total families = 75 + 45 + 105 + 60 = 285.",
+    "hint": "Review the fundamental rules and concepts of Data Handling.",
+    "has_image": true,
+    "image_filename": "2014.svg"
+  },
+  {
+    "id": "q-master-2015",
+    "q_no": 2015,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Computation Operations",
+    "difficulty": "easy",
+    "question_text": "Study the given equations and select which of the following options must be TRUE.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2015.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Computation Operations Diagram\"></div>",
+    "raw_text": "Study the given equations and select which of the following options must be TRUE.",
+    "options": [
+      "<img src=\"/assets/options/2015_A.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2015_A\"> <span>Option A</span>",
+      "<img src=\"/assets/options/2015_B.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2015_B\"> <span>Option B</span>",
+      "<img src=\"/assets/options/2015_C.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2015_C\"> <span>Option C</span>",
+      "<img src=\"/assets/options/2015_D.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2015_D\"> <span>Option D</span>"
+    ],
+    "raw_options": [
+      "2015_A",
+      "2015_B",
+      "2015_C",
+      "2015_D"
+    ],
+    "correct_answer": "2015_D",
+    "explanation": "Since Moon + Moon = 2, Moon = 1. Substituting into Star - 1 = 7 gives Star = 8. Checking option D (2015_D): Star × Moon = 8 × 1 = 8 = Star, which is true.",
+    "hint": "Review the fundamental rules and concepts of Computation Operations.",
+    "has_image": true,
+    "image_filename": "2015.svg"
+  },
+  {
+    "id": "q-master-2016",
+    "q_no": 2016,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Time",
+    "difficulty": "medium",
+    "question_text": "Which of the following options shows the time 2 hours 15 minutes before the time shown?\n'Quarter to 5'<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2016.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Time Diagram\"></div>",
+    "raw_text": "Which of the following options shows the time 2 hours 15 minutes before the time shown?\n'Quarter to 5'",
+    "options": [
+      "<img src=\"/assets/options/2016_A.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2016_A\"> <span>Option A</span>",
+      "<img src=\"/assets/options/2016_B.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2016_B\"> <span>Option B</span>",
+      "<img src=\"/assets/options/2016_C.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2016_C\"> <span>Option C</span>",
+      "<img src=\"/assets/options/2016_D.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2016_D\"> <span>Option D</span>"
+    ],
+    "raw_options": [
+      "2016_A",
+      "2016_B",
+      "2016_C",
+      "2016_D"
+    ],
+    "correct_answer": "2016_A",
+    "explanation": "'Quarter to 5' is 4:45. Subtracting 2 hours 15 minutes from 4:45 gives 2:30, which is shown by clock A (2016_A).",
+    "hint": "Review the fundamental rules and concepts of Time.",
+    "has_image": true,
+    "image_filename": "2016.svg"
+  },
+  {
+    "id": "q-master-2017",
+    "q_no": 2017,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Measurement",
+    "difficulty": "medium",
+    "question_text": "If the quantity of water in Monika's watering can is 3 litres, then how many millilitres of water does it have?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2017.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Measurement Diagram\"></div>",
+    "raw_text": "If the quantity of water in Monika's watering can is 3 litres, then how many millilitres of water does it have?",
+    "options": [
+      "2500 mL",
+      "3000 mL",
+      "3150 mL",
+      "2000 mL"
+    ],
+    "raw_options": [
+      "2500 mL",
+      "3000 mL",
+      "3150 mL",
+      "2000 mL"
+    ],
+    "correct_answer": "3000 mL",
+    "explanation": "1 litre = 1000 mL, so 3 litres = 3 × 1000 = 3000 mL.",
+    "hint": "Review the fundamental rules and concepts of Measurement.",
+    "has_image": true,
+    "image_filename": "2017.svg"
+  },
+  {
+    "id": "q-master-2018",
+    "q_no": 2018,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Fractions",
+    "difficulty": "easy",
+    "question_text": "Which of the following options gives the same result as the shaded fraction of the given figure?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2018.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Fractions Diagram\"></div>",
+    "raw_text": "Which of the following options gives the same result as the shaded fraction of the given figure?",
+    "options": [
+      "35/40 - 20/40",
+      "8/40 + 5/40 + 1/40",
+      "92/40 - 77/40",
+      "Both A and C"
+    ],
+    "raw_options": [
+      "35/40 - 20/40",
+      "8/40 + 5/40 + 1/40",
+      "92/40 - 77/40",
+      "Both A and C"
+    ],
+    "correct_answer": "Both A and C",
+    "explanation": "The figure has 4 × 10 = 40 equal parts, with 15 shaded (15/40). Option A: 35/40 - 20/40 = 15/40. Option B: 8/40 + 5/40 + 1/40 = 14/40. Option C: 92/40 - 77/40 = 15/40. Both A and C equal 15/40.",
+    "hint": "Review the fundamental rules and concepts of Fractions.",
+    "has_image": true,
+    "image_filename": "2018.svg"
+  },
+  {
+    "id": "q-master-2019",
+    "q_no": 2019,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Number Sense",
+    "difficulty": "easy",
+    "question_text": "Which of the following abacuses represents the given sum?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2019.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Number Sense Diagram\"></div>",
+    "raw_text": "Which of the following abacuses represents the given sum?",
+    "options": [
+      "<img src=\"/assets/options/2019_A.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2019_A\"> <span>Option A</span>",
+      "<img src=\"/assets/options/2019_B.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2019_B\"> <span>Option B</span>",
+      "<img src=\"/assets/options/2019_C.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2019_C\"> <span>Option C</span>",
+      "<img src=\"/assets/options/2019_D.svg\" class=\"olympiad-option-img\" style=\"max-height:75px; width:auto; max-width:100%; object-fit:contain;\" alt=\"2019_D\"> <span>Option D</span>"
+    ],
+    "raw_options": [
+      "2019_A",
+      "2019_B",
+      "2019_C",
+      "2019_D"
+    ],
+    "correct_answer": "2019_B",
+    "explanation": "5943 + 1495 = 7438. Abacus B (2019_B) has 7 beads in Thousands (Th), 4 in Hundreds (H), 3 in Tens (T), and 8 in Ones (O).",
+    "hint": "Review the fundamental rules and concepts of Number Sense.",
+    "has_image": true,
+    "image_filename": "2019.svg"
+  },
+  {
+    "id": "q-master-2020",
+    "q_no": 2020,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Geometry",
+    "difficulty": "easy",
+    "question_text": "How many minimum number of straight lines are required to draw the given figure?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2020.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Geometry Diagram\"></div>",
+    "raw_text": "How many minimum number of straight lines are required to draw the given figure?",
+    "options": [
+      "26",
+      "20",
+      "24",
+      "None of these"
+    ],
+    "raw_options": [
+      "26",
+      "20",
+      "24",
+      "None of these"
+    ],
+    "correct_answer": "None of these",
+    "explanation": "Counting all distinct straight line segments (horizontal, vertical, and slanted diagonals) gives more than 26 lines (not 20, 24, or 26), so None of these is correct.",
+    "hint": "Review the fundamental rules and concepts of Geometry.",
+    "has_image": true,
+    "image_filename": "2020.svg"
+  },
+  {
+    "id": "q-master-2021",
+    "q_no": 2021,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Money",
+    "difficulty": "easy",
+    "question_text": "Ronak has two Rs. 500 notes with him. Which of the following two things can he buy?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2021.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Money Diagram\"></div>",
+    "raw_text": "Ronak has two Rs. 500 notes with him. Which of the following two things can he buy?",
+    "options": [
+      "One shirt and one guitar",
+      "One racket and one shirt",
+      "One shirt and one pair of shoes",
+      "One pair of shoes and one racket"
+    ],
+    "raw_options": [
+      "One shirt and one guitar",
+      "One racket and one shirt",
+      "One shirt and one pair of shoes",
+      "One pair of shoes and one racket"
+    ],
+    "correct_answer": "One racket and one shirt",
+    "explanation": "Two Rs. 500 notes = Rs. 1000. One racket (Rs. 450) + one shirt (Rs. 520) = Rs. 970, which is within Rs. 1000. All other pairs exceed Rs. 1000.",
+    "hint": "Review the fundamental rules and concepts of Money.",
+    "has_image": true,
+    "image_filename": "2021.svg"
+  },
+  {
+    "id": "q-master-2022",
+    "q_no": 2022,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Computation Operations",
+    "difficulty": "medium",
+    "question_text": "Preeti packed balloons in 35 packets. If she packed 25 balloons in each packet, then how many total balloons did she pack?",
+    "raw_text": "Preeti packed balloons in 35 packets. If she packed 25 balloons in each packet, then how many total balloons did she pack?",
+    "options": [
+      "957",
+      "789",
+      "875",
+      "975"
+    ],
+    "raw_options": [
+      "957",
+      "789",
+      "875",
+      "975"
+    ],
+    "correct_answer": "875",
+    "explanation": "Total balloons = 35 × 25 = 875.",
+    "hint": "Review the fundamental rules and concepts of Computation Operations.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2023",
+    "q_no": 2023,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Money",
+    "difficulty": "hard",
+    "question_text": "Shikha went to a grocery store to buy some items. She bought 5 kg rice, 2 kg sugar, 1 kg onions and 4 kg potatoes. How much total amount of money did she spend?\nItems: Rice (Rs. 46/kg), Sugar (Rs. 62/kg), Onions (Rs. 50/kg), Potatoes (Rs. 23/kg)",
+    "raw_text": "Shikha went to a grocery store to buy some items. She bought 5 kg rice, 2 kg sugar, 1 kg onions and 4 kg potatoes. How much total amount of money did she spend?\nItems: Rice (Rs. 46/kg), Sugar (Rs. 62/kg), Onions (Rs. 50/kg), Potatoes (Rs. 23/kg)",
+    "options": [
+      "Rs. 560",
+      "Rs. 596",
+      "Rs. 486",
+      "Rs. 496"
+    ],
+    "raw_options": [
+      "Rs. 560",
+      "Rs. 596",
+      "Rs. 486",
+      "Rs. 496"
+    ],
+    "correct_answer": "Rs. 496",
+    "explanation": "Total cost = (5 × 46) + (2 × 62) + (1 × 50) + (4 × 23) = 230 + 124 + 50 + 92 = Rs. 496.",
+    "hint": "Review the fundamental rules and concepts of Money.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2024",
+    "q_no": 2024,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Measurement",
+    "difficulty": "easy",
+    "question_text": "If the temperature of water in a swimming pool is 12°C less than the temperature shown on given thermometer, then what is the temperature of water in the swimming pool?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2024.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Measurement Diagram\"></div>",
+    "raw_text": "If the temperature of water in a swimming pool is 12°C less than the temperature shown on given thermometer, then what is the temperature of water in the swimming pool?",
+    "options": [
+      "Less than 20°C",
+      "More than 20°C",
+      "Less than 18°C",
+      "More than 19°C"
+    ],
+    "raw_options": [
+      "Less than 20°C",
+      "More than 20°C",
+      "Less than 18°C",
+      "More than 19°C"
+    ],
+    "correct_answer": "More than 19°C",
+    "explanation": "The thermometer reads 32°C. Water temperature = 32°C - 12°C = 20°C, which is more than 19°C.",
+    "hint": "Review the fundamental rules and concepts of Measurement.",
+    "has_image": true,
+    "image_filename": "2024.svg"
+  },
+  {
+    "id": "q-master-2025",
+    "q_no": 2025,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Fractions",
+    "difficulty": "medium",
+    "question_text": "Maira had 40 packs of orange juice. She used 27 of them on her birthday. Find the fraction of number of juice packs left with her.",
+    "raw_text": "Maira had 40 packs of orange juice. She used 27 of them on her birthday. Find the fraction of number of juice packs left with her.",
+    "options": [
+      "13/40",
+      "12/40",
+      "17/40",
+      "1/40"
+    ],
+    "raw_options": [
+      "13/40",
+      "12/40",
+      "17/40",
+      "1/40"
+    ],
+    "correct_answer": "13/40",
+    "explanation": "Remaining juice packs = 40 - 27 = 13. Fraction left = 13/40.",
+    "hint": "Review the fundamental rules and concepts of Fractions.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2026",
+    "q_no": 2026,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Number Sense",
+    "difficulty": "easy",
+    "question_text": "In a fish aquarium, there are 1026 gold fish, 1260 star fish and 1602 jelly fish. Which type of fish is greatest and least in number respectively?",
+    "raw_text": "In a fish aquarium, there are 1026 gold fish, 1260 star fish and 1602 jelly fish. Which type of fish is greatest and least in number respectively?",
+    "options": [
+      "Star fish and Gold fish",
+      "Gold fish and Jelly fish",
+      "Star fish and Jelly fish",
+      "Jelly fish and Gold fish"
+    ],
+    "raw_options": [
+      "Star fish and Gold fish",
+      "Gold fish and Jelly fish",
+      "Star fish and Jelly fish",
+      "Jelly fish and Gold fish"
+    ],
+    "correct_answer": "Jelly fish and Gold fish",
+    "explanation": "Comparing 1026, 1260, and 1602: 1602 (jelly fish) is the greatest and 1026 (gold fish) is the least.",
+    "hint": "Review the fundamental rules and concepts of Number Sense.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2027",
+    "q_no": 2027,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Computation Operations",
+    "difficulty": "medium",
+    "question_text": "For school captain, 1503 boys and 1035 girls cast their votes. How many more boys cast their votes than girls?",
+    "raw_text": "For school captain, 1503 boys and 1035 girls cast their votes. How many more boys cast their votes than girls?",
+    "options": [
+      "Three hundred eighty six",
+      "Four hundred eighty six",
+      "Four hundred sixty eight",
+      "Four hundred eighty eight"
+    ],
+    "raw_options": [
+      "Three hundred eighty six",
+      "Four hundred eighty six",
+      "Four hundred sixty eight",
+      "Four hundred eighty eight"
+    ],
+    "correct_answer": "Four hundred sixty eight",
+    "explanation": "1503 - 1035 = 468, which in words is Four hundred sixty eight.",
+    "hint": "Review the fundamental rules and concepts of Computation Operations.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2028",
+    "q_no": 2028,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Time",
+    "difficulty": "hard",
+    "question_text": "Four friends started the race at the time shown in the given table. Who took maximum time to finish the race?\nP: 10:30 to 11:15 | Q: 10:45 to 11:10 | R: 10:15 to 11:00 | S: 10:10 to 11:10",
+    "raw_text": "Four friends started the race at the time shown in the given table. Who took maximum time to finish the race?\nP: 10:30 to 11:15 | Q: 10:45 to 11:10 | R: 10:15 to 11:00 | S: 10:10 to 11:10",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "S"
+    ],
+    "raw_options": [
+      "P",
+      "Q",
+      "R",
+      "S"
+    ],
+    "correct_answer": "S",
+    "explanation": "Time taken: P = 45 min, Q = 25 min, R = 45 min, S = 60 min. Therefore, S took the maximum time.",
+    "hint": "Review the fundamental rules and concepts of Time.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2029",
+    "q_no": 2029,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Perimeter & Geometry",
+    "difficulty": "easy",
+    "question_text": "A mouse has walked around the given triangle completely. Find the distance covered by the mouse.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2029.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Perimeter & Geometry Diagram\"></div>",
+    "raw_text": "A mouse has walked around the given triangle completely. Find the distance covered by the mouse.",
+    "options": [
+      "15 cm",
+      "24 cm",
+      "20 cm",
+      "30 cm"
+    ],
+    "raw_options": [
+      "15 cm",
+      "24 cm",
+      "20 cm",
+      "30 cm"
+    ],
+    "correct_answer": "24 cm",
+    "explanation": "Distance covered = Perimeter of the triangle = 6 cm + 8 cm + 10 cm = 24 cm.",
+    "hint": "Review the fundamental rules and concepts of Perimeter & Geometry.",
+    "has_image": true,
+    "image_filename": "2029.svg"
+  },
+  {
+    "id": "q-master-2030",
+    "q_no": 2030,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Fractions",
+    "difficulty": "medium",
+    "question_text": "In a candy jar, there are 25 blue, 30 red, 25 yellow and 20 green candies. What is the fraction of green candies to the total number of candies in the jar?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2030.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Fractions Diagram\"></div>",
+    "raw_text": "In a candy jar, there are 25 blue, 30 red, 25 yellow and 20 green candies. What is the fraction of green candies to the total number of candies in the jar?",
+    "options": [
+      "20/100",
+      "40/100",
+      "60/100",
+      "30/100"
+    ],
+    "raw_options": [
+      "20/100",
+      "40/100",
+      "60/100",
+      "30/100"
+    ],
+    "correct_answer": "20/100",
+    "explanation": "Total candies = 25 + 30 + 25 + 20 = 100. Green candies = 20, so the fraction is 20/100.",
+    "hint": "Review the fundamental rules and concepts of Fractions.",
+    "has_image": true,
+    "image_filename": "2030.svg"
+  },
+  {
+    "id": "q-master-2031",
+    "q_no": 2031,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Number Sense",
+    "difficulty": "hard",
+    "question_text": "Study the house numbers of the following persons. If hundred's place digit and unit's place digit is interchanged in each house number, then whose house will have an even number address?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2031.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Number Sense Diagram\"></div>",
+    "raw_text": "Study the house numbers of the following persons. If hundred's place digit and unit's place digit is interchanged in each house number, then whose house will have an even number address?",
+    "options": [
+      "Mr. Kapoor",
+      "Mr. Malik",
+      "Mr. Sharma",
+      "Mr. Verma"
+    ],
+    "raw_options": [
+      "Mr. Kapoor",
+      "Mr. Malik",
+      "Mr. Sharma",
+      "Mr. Verma"
+    ],
+    "correct_answer": "Mr. Malik",
+    "explanation": "Interchanging hundreds and units digits: Mr. Sharma: 3322 -> 3223 (odd); Mr. Malik: 4638 -> 4836 (even); Mr. Verma: 5724 -> 5427 (odd); Mr. Kapoor: 5777 -> 5777 (odd).",
+    "hint": "Review the fundamental rules and concepts of Number Sense.",
+    "has_image": true,
+    "image_filename": "2031.svg"
+  },
+  {
+    "id": "q-master-2032",
+    "q_no": 2032,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Measurement",
+    "difficulty": "easy",
+    "question_text": "The given table shows the quantity of petrol bought and sold by five petrol pumps during a particular week:\nP: Bought 1225 L 500 mL, Sold 718 L 500 mL\nQ: Bought 1950 L, Sold 1420 L\nR: Bought 1500 L 750 mL, Sold 1280 L 500 mL\nS: Bought 2580 L, Sold 2400 L\nT: Bought 1600 L, Sold 1550 L\n(a) Which petrol pump is left with maximum quantity of unsold petrol?\n(b) What is the difference between the quantity of petrol sold by petrol pumps Q and T together and by petrol pumps P and R together?",
+    "raw_text": "The given table shows the quantity of petrol bought and sold by five petrol pumps during a particular week:\nP: Bought 1225 L 500 mL, Sold 718 L 500 mL\nQ: Bought 1950 L, Sold 1420 L\nR: Bought 1500 L 750 mL, Sold 1280 L 500 mL\nS: Bought 2580 L, Sold 2400 L\nT: Bought 1600 L, Sold 1550 L\n(a) Which petrol pump is left with maximum quantity of unsold petrol?\n(b) What is the difference between the quantity of petrol sold by petrol pumps Q and T together and by petrol pumps P and R together?",
+    "options": [
+      "(a) Q   (b) 825 L 750 mL",
+      "(a) P   (b) 971 L 500 mL",
+      "(a) Q   (b) 971 L",
+      "(a) P   (b) 815 L"
+    ],
+    "raw_options": [
+      "(a) Q   (b) 825 L 750 mL",
+      "(a) P   (b) 971 L 500 mL",
+      "(a) Q   (b) 971 L",
+      "(a) P   (b) 815 L"
+    ],
+    "correct_answer": "(a) Q   (b) 971 L",
+    "explanation": "(a) Unsold petrol: P = 507 L, Q = 530 L (Max), R = 220 L 250 mL, S = 180 L, T = 50 L.\n(b) Sold by Q and T = 1420 + 1550 = 2970 L. Sold by P and R = 718 L 500 mL + 1280 L 500 mL = 1999 L. Difference = 2970 L - 1999 L = 971 L.",
+    "hint": "Review the fundamental rules and concepts of Measurement.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2033",
+    "q_no": 2033,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Time",
+    "difficulty": "medium",
+    "question_text": "Two clocks X and Y are shown here. Clock X is 40 minutes slow and clock Y is 15 minutes fast. Which of the following options is INCORRECT?<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2033.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Time Diagram\"></div>",
+    "raw_text": "Two clocks X and Y are shown here. Clock X is 40 minutes slow and clock Y is 15 minutes fast. Which of the following options is INCORRECT?",
+    "options": [
+      "The actual time for clock X after 10 minutes will be 4:05.",
+      "The actual time for clock Y is half past 6.",
+      "The difference between the actual time of both the clocks is 1 hour 45 minutes.",
+      "Both B and C"
+    ],
+    "raw_options": [
+      "The actual time for clock X after 10 minutes will be 4:05.",
+      "The actual time for clock Y is half past 6.",
+      "The difference between the actual time of both the clocks is 1 hour 45 minutes.",
+      "Both B and C"
+    ],
+    "correct_answer": "Both B and C",
+    "explanation": "Clock X shows 3:15 and is 40 minutes slow -> actual time = 3:55 (after 10 min: 4:05, so A is TRUE). Clock Y shows 5:45 and is 15 minutes fast -> actual time = 5:30 (half past 5, NOT half past 6, so B is INCORRECT). Difference between 3:55 and 5:30 is 1 hour 35 minutes (NOT 1 hour 45 minutes, so C is also INCORRECT).",
+    "hint": "Review the fundamental rules and concepts of Time.",
+    "has_image": true,
+    "image_filename": "2033.svg"
+  },
+  {
+    "id": "q-master-2034",
+    "q_no": 2034,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Perimeter & Geometry",
+    "difficulty": "hard",
+    "question_text": "The given figure (not drawn to scale) is made up of two identical squares and two identical rectangles. Find the total length of boundary of the given figure.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2034.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Perimeter & Geometry Diagram\"></div>",
+    "raw_text": "The given figure (not drawn to scale) is made up of two identical squares and two identical rectangles. Find the total length of boundary of the given figure.",
+    "options": [
+      "52 cm",
+      "48 cm",
+      "56 cm",
+      "None of these"
+    ],
+    "raw_options": [
+      "52 cm",
+      "48 cm",
+      "56 cm",
+      "None of these"
+    ],
+    "correct_answer": "52 cm",
+    "explanation": "Each square has side 5 cm (perimeter = 20 cm; two squares = 40 cm). Each rectangle is 4 cm by 2 cm (perimeter = 12 cm; two rectangles = 24 cm). There are 3 shared internal edges of 2 cm each, removing 3 × 2 × 2 = 12 cm from the sum of perimeters: 40 + 24 - 12 = 52 cm.",
+    "hint": "Review the fundamental rules and concepts of Perimeter & Geometry.",
+    "has_image": true,
+    "image_filename": "2034.svg"
+  },
+  {
+    "id": "q-master-2035",
+    "q_no": 2035,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Fractions",
+    "difficulty": "medium",
+    "question_text": "Arrange the unshaded fraction of given figures in descending order and select the CORRECT option.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2035.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Fractions Diagram\"></div>",
+    "raw_text": "Arrange the unshaded fraction of given figures in descending order and select the CORRECT option.",
+    "options": [
+      "R, P, Q",
+      "P, R, Q",
+      "R, Q, P",
+      "Q, P, R"
+    ],
+    "raw_options": [
+      "R, P, Q",
+      "P, R, Q",
+      "R, Q, P",
+      "Q, P, R"
+    ],
+    "correct_answer": "R, Q, P",
+    "explanation": "Figure P: 2/10 = 1/5 (0.20) unshaded. Figure Q: 4/9 (approx. 0.44) unshaded. Figure R: 9/18 = 1/2 (0.50) unshaded. Descending order: R > Q > P.",
+    "hint": "Review the fundamental rules and concepts of Fractions.",
+    "has_image": true,
+    "image_filename": "2035.svg"
+  },
+  {
+    "id": "q-master-2036",
+    "q_no": 2036,
+    "grade": 3,
+    "subject_id": "math-class3",
+    "subject_name": "Mathematics",
+    "subject_slug": "math",
+    "topic": "Computation Operations",
+    "difficulty": "easy",
+    "question_text": "Observe the given division and find the value of P + Q, P + Q + R and (P × Q × R) / 2.<br><div class=\"olympiad-img-box\" style=\"text-align:center; margin:14px 0;\"><img src=\"/assets/questions/2036.svg\" class=\"olympiad-question-img\" style=\"max-height:220px; width:auto; max-width:100%; object-fit:contain; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06);\" alt=\"Computation Operations Diagram\"></div>",
+    "raw_text": "Observe the given division and find the value of P + Q, P + Q + R and (P × Q × R) / 2.",
+    "options": [
+      "P+Q = 4, P+Q+R = 8, (P×Q×R)/2 = 10",
+      "P+Q = 8, P+Q+R = 7, (P×Q×R)/2 = 9",
+      "P+Q = 7, P+Q+R = 10, (P×Q×R)/2 = 4",
+      "P+Q = 5, P+Q+R = 8, (P×Q×R)/2 = 9"
+    ],
+    "raw_options": [
+      "P+Q = 4, P+Q+R = 8, (P×Q×R)/2 = 10",
+      "P+Q = 8, P+Q+R = 7, (P×Q×R)/2 = 9",
+      "P+Q = 7, P+Q+R = 10, (P×Q×R)/2 = 4",
+      "P+Q = 5, P+Q+R = 8, (P×Q×R)/2 = 9"
+    ],
+    "correct_answer": "P+Q = 5, P+Q+R = 8, (P×Q×R)/2 = 9",
+    "explanation": "Dividing 345 by 9: 9 × 3 = 27 (P = 3), 34 - 27 = 7, bring down 5 to get 75. 9 × 8 = 72 (Q = 2), 75 - 72 = 3 (R = 3). Thus P + Q = 5, P + Q + R = 8, and (3 × 2 × 3) / 2 = 9.",
+    "hint": "Review the fundamental rules and concepts of Computation Operations.",
+    "has_image": true,
+    "image_filename": "2036.svg"
   }
 ]

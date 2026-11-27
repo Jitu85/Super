@@ -29,8 +29,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/css/main.css?v=4.7">
-  <link rel="stylesheet" href="/css/components.css?v=4.7">
+  <link rel="stylesheet" href="/css/main.css?v=4.8">
+  <link rel="stylesheet" href="/css/components.css?v=4.8">
 </head>
 <body>
 
@@ -62,6 +62,13 @@
           <span>Talent <span class="gold">Hunt</span></span>
         </div>
       </div>
+
+      <nav class="landing-quick-nav" aria-label="Landing sections">
+        <a href="#section-bookstore">Books</a>
+        <a href="#section-live-quiz">Live Quiz</a>
+        <a href="#section-inside-portal">Portal</a>
+        <a href="#section-pricing">Pricing</a>
+      </nav>
 
       <div class="tagline" aria-label="Discover, Learn, Grow">
         <span>Discover <b class="dot">•</b> Learn <b class="dot">•</b> Grow</span>
@@ -142,14 +149,14 @@
         <div class="home-hero-section">
           <div class="hero-content">
             <div class="hero-badge-strip">
-              <span>🏆</span> Academic Curriculum (Classes III–X) &bull; English Grammar &bull; Olympiads &bull; Vedic Mathematics
+              <span>🏆</span> Classes III–X (All Boards) &bull; Grammar &bull; Olympiads &bull; Vedic Maths
             </div>
             <h1 class="hero-main-title">
               Learn from the Best Books.<br>
               <span class="gradient-text">Master Academics, Olympiads &amp; Vedic Maths.</span>
             </h1>
             <p class="hero-lead-text">
-              The unified educational ecosystem authored by <strong>Abhijit Kumar Misra</strong>. Comprehensive curriculum for Classes III to X (aligned with CBSE, ICSE &amp; State Boards), an exclusive catalog of books on diverse subjects published on <strong>Amazon KDP</strong>, dedicated English Grammar masterclasses, gamified timed Olympiad challenges, and lightning-fast Vedic Mathematics techniques.
+              The unified educational ecosystem authored by <strong>Abhijit Kumar Misra</strong>. Comprehensive curriculum for Classes III to X (aligned with CBSE, ICSE &amp; State Boards), an exclusive catalog of books published on <strong>Amazon KDP</strong>, dedicated English Grammar masterclasses, gamified timed Olympiad challenges, and lightning-fast Vedic Mathematics techniques.
             </p>
 
             <!-- Entry actions on the Home page -->
@@ -163,8 +170,7 @@
             </div>
 
             <p class="hero-entry-note">
-              <strong>Proceed to Enter</strong> opens the EULA &amp; Terms gate. Slide to accept, then use Registration,
-              User Login, Digital Library, Privacy Policy, Contact Us and Audio &amp; Settings.
+              Free baseline curriculum &bull; Crisp vector Olympiad diagrams &bull; Instant performance diagnostics &amp; printable Certificates of Excellence.
             </p>
 
             <!-- Trust Strip -->
@@ -178,20 +184,20 @@
             <!-- Platform at a Glance -->
             <div class="hero-stats-band" aria-label="Talent Hunt platform at a glance">
               <div class="hero-stat">
+                <strong>2,200+</strong>
+                <span>Practice Questions</span>
+              </div>
+              <div class="hero-stat">
+                <strong>35+</strong>
+                <span>Olympiad Mock Tests</span>
+              </div>
+              <div class="hero-stat">
+                <strong>5</strong>
+                <span>Core Subjects</span>
+              </div>
+              <div class="hero-stat">
                 <strong>8</strong>
                 <span>Classes (III–X)</span>
-              </div>
-              <div class="hero-stat">
-                <strong>4</strong>
-                <span>Course Tiles</span>
-              </div>
-              <div class="hero-stat">
-                <strong>8</strong>
-                <span>Olympiad MCQ Tests</span>
-              </div>
-              <div class="hero-stat">
-                <strong>150+</strong>
-                <span>Practice Questions</span>
               </div>
             </div>
           </div>
@@ -233,7 +239,7 @@
             <span class="marquee-item">&bull;</span>
             <span class="marquee-item">📘 Complete Curriculum &bull; Classes III–X (All Boards)</span>
             <span class="marquee-item">&bull;</span>
-            <span class="marquee-item">🌟 150+ Curated Practice Questions</span>
+            <span class="marquee-item">🌟 2,200+ Curated Practice Questions &amp; Vector Diagrams</span>
             <span class="marquee-item">&bull;</span>
             <span class="marquee-item">📖 Amazon KDP Book Catalogue Access</span>
             <span class="marquee-item">&bull;</span>
@@ -250,14 +256,14 @@
             <span class="marquee-item">&bull;</span>
             <span class="marquee-item">📘 Complete Curriculum &bull; Classes III–X (All Boards)</span>
             <span class="marquee-item">&bull;</span>
-            <span class="marquee-item">🌟 150+ Curated Practice Questions</span>
+            <span class="marquee-item">🌟 2,200+ Curated Practice Questions &amp; Vector Diagrams</span>
             <span class="marquee-item">&bull;</span>
             <span class="marquee-item">📖 Amazon KDP Book Catalogue Access</span>
           </div>
         </div>
 
         <!-- 3. BOOKSTORE SHOWCASE (AMAZON KDP EDITIONS) -->
-        <div>
+        <div id="section-bookstore">
           <div class="section-header-block">
             <span class="section-tag-pill">The Bookstore &bull; Amazon KDP</span>
             <h2 class="section-h2">Published Author Catalog on Amazon KDP</h2>
@@ -355,7 +361,7 @@
         </div>
 
         <!-- 4. INTERACTIVE OLYMPIAD MINI-QUIZ (THE INTERACTIVE HOOK) -->
-        <div>
+        <div id="section-live-quiz">
           <div class="section-header-block">
             <span class="section-tag-pill">Interactive Olympiad Hook</span>
             <h2 class="section-h2">Try a Live 3-Question Olympiad &amp; Brain Teaser!</h2>
@@ -463,7 +469,7 @@
         </div>
 
         <!-- 6. INSIDE THE STUDENT DASHBOARD -->
-        <div>
+        <div id="section-inside-portal">
           <div class="section-header-block">
             <span class="section-tag-pill">Inside the Portal</span>
             <h2 class="section-h2">Four Course Tiles. One Personal Menu.</h2>
@@ -502,7 +508,7 @@
         </div>
 
         <!-- 6. COURSES, SERVICES & TRANSPARENT PRICING (PDF SECTION 5) -->
-        <div>
+        <div id="section-pricing">
           <div class="section-header-block">
             <span class="section-tag-pill">Courses, Services &amp; Pricing</span>
             <h2 class="section-h2">Simple, Fair &amp; Transparent Pricing</h2>
@@ -565,9 +571,9 @@
                 <li><span>✓</span> Full-length timed countdown Olympiad simulations</li>
                 <li><span>✓</span> Detailed performance diagnostics &amp; accuracy charts</li>
                 <li><span>✓</span> Official printable Certificate of Achievement</li>
-                <li><span>✓</span> 7-Day Unconditional Money-Back Guarantee</li>
+                <li><span>✓</span> Minimal One-Time Fee (Final &amp; Non-Refundable)</li>
               </ul>
-              <div class="plan-access-note"><span>📄</span> Enrolment and refund terms are in the EULA portal</div>
+              <div class="plan-access-note"><span>📄</span> Digital access unlocks immediately &bull; Terms are in the EULA portal</div>
             </div>
           </div>
         </div>
@@ -712,7 +718,7 @@
                   <span class="term-number">2</span>
                   <div>
                     <h2>Course Purchases &amp; Enrolment</h2>
-                    <p>Access to premium practice question banks, full-length Olympiad mock test suites, and verified certificates is granted upon course purchase or valid enrolment confirmation.</p>
+                    <p>Access to premium practice question banks, full-length Olympiad mock test suites, and verified certificates is granted immediately upon course purchase or valid enrolment confirmation. Because digital resources unlock instantaneously, all completed enrolments are final and non-refundable.</p>
                   </div>
                 </li>
                 <li class="term">
@@ -782,62 +788,55 @@
               </div>
               <div class="heading-rule"><span></span></div>
               <p class="intro">
-                Talent Hunt values academic excellence, honesty, and consumer satisfaction. We maintain a fair, transparent refund and cancellation policy consistent with admissible consumer laws and payment provider standards.
+                Talent Hunt is an independently operated, self-service educational platform designed to keep learning affordable through minimal, one-time pricing. Please read this policy carefully before completing any paid enrolment.
               </p>
 
               <ol class="terms">
                 <li class="term">
                   <span class="term-number">1</span>
                   <div>
-                    <h2>100% Free Baseline Curriculum</h2>
-                    <p>Standard curriculum lessons across Classes III–X, topic summaries, and foundational practice questions are free to explore with no hidden fees.</p>
+                    <h2>Try Free Before You Enrol</h2>
+                    <p>Our baseline curriculum, sample Olympiad quizzes, and platform previews are available free of charge so parents and students can thoroughly evaluate the learning experience prior to opting for any paid module.</p>
                   </div>
                 </li>
                 <li class="term">
                   <span class="term-number">2</span>
                   <div>
-                    <h2>7-Day Satisfaction Guarantee</h2>
-                    <p>If you purchase any premium Olympiad Mock Test series or certificates and are not completely satisfied, you may request a 100% refund within 7 calendar days of purchase.</p>
+                    <h2>Strict No-Refund &amp; Final Sale Policy</h2>
+                    <p>All paid enrolments, Olympiad mock packs, and digital courses are charged at a minimal one-time fee and are <strong>strictly non-refundable</strong>. Once you opt for a service and your account is activated, you cannot cancel, opt out, or demand a refund—because the portal immediately unlocks all curated question banks, custom vector diagrams, timed drills, and study resources built through extensive hours of academic research, time, and hard work.</p>
                   </div>
                 </li>
                 <li class="term">
                   <span class="term-number">3</span>
                   <div>
-                    <h2>Failed or Duplicate Payments</h2>
-                    <p>If an account is debited but the transaction fails, or if a duplicate charge occurs due to network timeouts, the duplicate transaction will be automatically reconciled or refunded within 24 to 48 business hours in full compliance with payment provider mandates.</p>
+                    <h2>No Cancellations After Digital Unlock</h2>
+                    <p>Because digital access and downloadable/interactive materials are delivered instantaneously upon payment confirmation, orders cannot be cancelled or reversed once access is granted.</p>
                   </div>
                 </li>
                 <li class="term">
                   <span class="term-number">4</span>
                   <div>
-                    <h2>Accidental Transactions</h2>
-                    <p>In the event of an accidental purchase or wrong tier selection by a parent or student, report the incident within 48 hours for immediate full refund assistance before substantial quiz completion.</p>
+                    <h2>Automated Handling of Failed or Duplicate Charges</h2>
+                    <p>If your account is debited due to a network timeout during a failed transaction, or if an accidental duplicate charge occurs, the authorized payment gateway automatically reconciles and reverses the failed/duplicate amount back to your original payment source within standard banking timelines (typically 5–7 business days) without requiring manual intervention.</p>
                   </div>
                 </li>
                 <li class="term">
                   <span class="term-number">5</span>
                   <div>
-                    <h2>Cancellation Request Procedure</h2>
-                    <p>Cancellation requests can be initiated at any time directly through your profile settings or by contacting customer support. There are no cancellation penalties or hidden termination charges.</p>
+                    <h2>Minimal Pricing &amp; Self-Service Operation</h2>
+                    <p>Keeping fees minimal and operating as a fully automated self-service platform allows Talent Hunt to remain sustainable without support overhead. Users are encouraged to double-check their selected Class and Course before confirming payment.</p>
                   </div>
                 </li>
                 <li class="term">
                   <span class="term-number">6</span>
                   <div>
-                    <h2>Swift Refund Processing</h2>
-                    <p>Approved refunds are processed within 24 to 48 business hours and credited back directly to your original source of payment (bank account, debit/credit card, or UPI ID).</p>
-                  </div>
-                </li>
-                <li class="term">
-                  <span class="term-number">7</span>
-                  <div>
-                    <h2>Direct Customer Support &amp; Billing Resolution</h2>
-                    <p>For any billing dispute, receipt assistance, or payment inquiry, contact platform administrator Abhijit Kumar Misra directly at <strong>abhijit.jitu4u@gmail.com</strong> for prompt, personal resolution.</p>
+                    <h2>Technical Support for Access Issues</h2>
+                    <p>While refunds are not offered for completed enrolments, if you ever experience a technical issue accessing a course you have paid for, you may contact platform administrator Abhijit Kumar Misra at <strong>abhijit.jitu4u@gmail.com</strong> with your transaction reference for access restoration.</p>
                   </div>
                 </li>
               </ol>
               <p class="acceptance-note">
-                We stand firmly behind the academic quality, integrity, and consumer safety of our Class III–X learning materials.
+                By proceeding with any paid enrolment, you acknowledge that digital access unlocks immediately and that all purchases are final and non-refundable.
               </p>
             </div>
 
@@ -1911,8 +1910,8 @@
               </div>
               <div style="background: #fffdf7; border: 1px solid var(--border-gold); border-radius: 12px; padding: 12px;">
                 <span style="font-size: 1.3rem;">💳</span>
-                <strong style="display: block; font-size: 0.88rem; color: var(--navy); margin-top: 4px;">Refunds &amp; Billing</strong>
-                <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0;">Failed or duplicate charge reversals</p>
+                <strong style="display: block; font-size: 0.88rem; color: var(--navy); margin-top: 4px;">Billing &amp; Gateway</strong>
+                <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0;">Failed or duplicate charge queries</p>
               </div>
             </div>
 
@@ -1931,7 +1930,7 @@
                 <select id="contact-subject-input" class="inplace-input" style="background: #fff;" required>
                   <option value="Book Inquiry (Amazon KDP)">Book Inquiry (Amazon KDP)</option>
                   <option value="Olympiad Preparation & Syllabus">Olympiad Preparation &amp; Syllabus</option>
-                  <option value="Billing / Refund Assistance">Billing / Refund Assistance</option>
+                  <option value="Billing & Payment Assistance">Billing &amp; Payment Assistance</option>
                   <option value="Student Account & Certificates">Student Account &amp; Certificates</option>
                   <option value="General Feedback & Compliment">General Feedback &amp; Compliment</option>
                 </select>

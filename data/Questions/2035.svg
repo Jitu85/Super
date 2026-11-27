@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <!-- Figure P (10 triangles: 8 shaded, 2 unshaded) -->
+  <g stroke="#222222" stroke-width="2" stroke-linejoin="round">
+    <polygon points="90,20 72,50 108,50" fill="#b3aeb8"/>
+    <polygon points="72,50 54,80 90,80" fill="#b3aeb8"/>
+    <polygon points="72,50 108,50 90,80" fill="#b3aeb8"/>
+    <polygon points="108,50 90,80 126,80" fill="#ffffff"/>
+    <polygon points="54,80 90,80 72,110" fill="#b3aeb8"/>
+    <polygon points="90,80 72,110 108,110" fill="#b3aeb8"/>
+    <polygon points="90,80 126,80 108,110" fill="#b3aeb8"/>
+    <polygon points="72,110 108,110 90,140" fill="#ffffff"/>
+    <polygon points="90,140 72,170 108,170" fill="#b3aeb8"/>
+  </g>
+  <text x="90" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#111111">P</text>
+  <!-- Figure Q (9 squares: 5 shaded, 4 unshaded) -->
+  <g transform="translate(210, 65)" stroke="#222222" stroke-width="2" stroke-linejoin="round">
+    <rect x="0" y="0" width="34" height="34" fill="#b3aeb8"/>
+    <rect x="34" y="0" width="34" height="34" fill="#ffffff"/>
+    <rect x="68" y="0" width="34" height="34" fill="#ffffff"/>
+    <rect x="0" y="34" width="34" height="34" fill="#ffffff"/>
+    <rect x="34" y="34" width="34" height="34" fill="#b3aeb8"/>
+    <rect x="68" y="34" width="34" height="34" fill="#b3aeb8"/>
+    <polygon points="102,0 136,0 136,34" fill="#b3aeb8"/>
+    <polygon points="102,0 102,34 136,34" fill="#ffffff"/>
+    <polygon points="102,34 136,34 136,68" fill="#ffffff"/>
+    <polygon points="102,34 102,68 136,68" fill="#b3aeb8"/>
+    <rect x="136" y="17" width="34" height="34" fill="#b3aeb8"/>
+  </g>
+  <text x="295" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#111111">Q</text>
+  <!-- Figure R (8-pointed star + extra leaf = 18 triangles, 9 shaded, 9 unshaded) -->
+  <g transform="translate(500, 100)" stroke="#222222" stroke-width="1.8" stroke-linejoin="round">
+    <polygon points="0,0 0.0,-65.0 -9.9,-24.0" fill="#b3aeb8"/>
+    <polygon points="0,0 0.0,-65.0 9.9,-24.0" fill="#ffffff"/>
+    <polygon points="0,0 46.0,-46.0 9.9,-24.0" fill="#b3aeb8"/>
+    <polygon points="0,0 46.0,-46.0 24.0,-9.9" fill="#ffffff"/>
+    <polygon points="0,0 65.0,0.0 24.0,-9.9" fill="#b3aeb8"/>
+    <polygon points="0,0 65.0,0.0 24.0,9.9" fill="#ffffff"/>
+    <polygon points="0,0 46.0,46.0 24.0,9.9" fill="#b3aeb8"/>
+    <polygon points="0,0 46.0,46.0 9.9,24.0" fill="#ffffff"/>
+    <polygon points="0,0 0.0,65.0 9.9,24.0" fill="#b3aeb8"/>
+    <polygon points="0,0 0.0,65.0 -9.9,24.0" fill="#ffffff"/>
+    <polygon points="0,0 -46.0,46.0 -9.9,24.0" fill="#b3aeb8"/>
+    <polygon points="0,0 -46.0,46.0 -24.0,9.9" fill="#ffffff"/>
+    <polygon points="0,0 -65.0,0.0 -24.0,9.9" fill="#b3aeb8"/>
+    <polygon points="0,0 -65.0,0.0 -24.0,-9.9" fill="#ffffff"/>
+    <polygon points="0,0 -46.0,-46.0 -24.0,-9.9" fill="#b3aeb8"/>
+    <polygon points="0,0 -46.0,-46.0 -9.9,-24.0" fill="#ffffff"/>
+    <polygon points="-24,-10 -78,-42 -58,-12" fill="#b3aeb8"/>
+    <polygon points="-24,-10 -78,-42 -42,-42" fill="#ffffff"/>
+  </g>
+  <text x="500" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#111111">R</text>
+</svg>
