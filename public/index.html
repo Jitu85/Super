@@ -272,82 +272,28 @@
             </p>
           </div>
 
-          <div class="bookstore-showcase-grid">
-            <!-- Book 1 -->
-            <article class="showcase-book-card">
-              <div>
-                <div class="showcase-book-header">
-                  <span class="book-tag">Children's Tales &bull; Wisdom</span>
-                  <span class="book-amazon-badge">Amazon KDP</span>
-                </div>
-                <h3 class="showcase-book-title">Grandma's Famous Tales: Timeless Tales of Wisdom, Courage &amp; Kindness</h3>
-                <p class="showcase-book-author">By Abhijit Kumar Misra &bull; Kindle &amp; Paperback</p>
-                <p class="showcase-book-desc">
-                  Little stories with big lessons and lifelong values—engaging moral fables crafted to inspire curiosity, empathy, and strong reading habits in young learners.
-                </p>
-                <ul class="showcase-feature-bullets">
-                  <li><span>✓</span> Richly illustrated tales of wisdom &amp; courage</li>
-                  <li><span>✓</span> Ideal for Classes III–VI reading comprehension</li>
-                  <li><span>✓</span> Available on Kindle Unlimited &amp; Paperback</li>
-                </ul>
-              </div>
-              <div>
-                <a href="https://www.amazon.com/dp/B0GX3B67JR" target="_blank" rel="noopener noreferrer" class="amazon-book-link">
-                  <span>🛒</span> View on Amazon &rarr;
-                </a>
-              </div>
-            </article>
-
-            <!-- Book 2 -->
-            <article class="showcase-book-card">
-              <div>
-                <div class="showcase-book-header">
-                  <span class="book-tag">Science &bull; Visual Knowledge</span>
-                  <span class="book-amazon-badge">Amazon KDP</span>
-                </div>
-                <h3 class="showcase-book-title">Dinosaurs World: A Pictorial Book of Knowledge</h3>
-                <p class="showcase-book-author">By Abhijit Kumar Misra &bull; Kindle &amp; Paperback</p>
-                <p class="showcase-book-desc">
-                  A visually captivating encyclopedia exploring prehistoric creatures, habitats, and fascinating scientific facts written &amp; illustrated for curious minds.
-                </p>
-                <ul class="showcase-feature-bullets">
-                  <li><span>✓</span> High-clarity illustrated species profiles</li>
-                  <li><span>✓</span> Builds science vocabulary &amp; general knowledge</li>
-                  <li><span>✓</span> Available on Kindle Unlimited &amp; Paperback</li>
-                </ul>
-              </div>
-              <div>
-                <a href="https://www.amazon.com/dp/B0HRG8W18H" target="_blank" rel="noopener noreferrer" class="amazon-book-link">
-                  <span>🛒</span> View on Amazon &rarr;
-                </a>
-              </div>
-            </article>
-
-            <!-- Book 3 -->
-            <article class="showcase-book-card">
-              <div>
-                <div class="showcase-book-header">
-                  <span class="book-tag">Computer Science &bull; Coding</span>
-                  <span class="book-amazon-badge">Amazon KDP</span>
-                </div>
-                <h3 class="showcase-book-title">PROGRAMMING FUNDAMENTALS: The Basics of Computer Language</h3>
-                <p class="showcase-book-author">By Abhijit Kumar Misra &bull; Kindle &amp; Paperback</p>
-                <p class="showcase-book-desc">
-                  A clear, structured foundation in computer logic, programming concepts, and language fundamentals—ideal for school computer students and beginners.
-                </p>
-                <ul class="showcase-feature-bullets">
-                  <li><span>✓</span> Step-by-step programming logic &amp; core concepts</li>
-                  <li><span>✓</span> Complements Classes VI–X Computer curriculum</li>
-                  <li><span>✓</span> Available on Kindle Unlimited &amp; Paperback</li>
-                </ul>
-              </div>
-              <div>
-                <a href="https://www.amazon.com/dp/B0HPPTRYCW" target="_blank" rel="noopener noreferrer" class="amazon-book-link">
-                  <span>🛒</span> View on Amazon &rarr;
-                </a>
-              </div>
-            </article>
+          <div class="catalogue-categories" id="bookstore-genre-tabs" role="tablist" aria-label="Bookstore Genres" style="justify-content: center; margin-bottom: 22px;">
+            <button class="cat-pill active" type="button" data-genre="all" onclick="window.app.filterBookstoreGenre('all')">
+              All Genres <span class="cat-count" id="bs-count-all">16</span>
+            </button>
+            <button class="cat-pill" type="button" data-genre="folklore" onclick="window.app.filterBookstoreGenre('folklore')">
+              Children's Tales &amp; Folklore <span class="cat-count" id="bs-count-folklore">5</span>
+            </button>
+            <button class="cat-pill" type="button" data-genre="fiction" onclick="window.app.filterBookstoreGenre('fiction')">
+              Adventure Fiction <span class="cat-count" id="bs-count-fiction">3</span>
+            </button>
+            <button class="cat-pill" type="button" data-genre="science" onclick="window.app.filterBookstoreGenre('science')">
+              Science &amp; Knowledge <span class="cat-count" id="bs-count-science">1</span>
+            </button>
+            <button class="cat-pill" type="button" data-genre="tech" onclick="window.app.filterBookstoreGenre('tech')">
+              Computer Science &amp; Design <span class="cat-count" id="bs-count-tech">5</span>
+            </button>
+            <button class="cat-pill" type="button" data-genre="commerce-wellness" onclick="window.app.filterBookstoreGenre('commerce-wellness')">
+              Commerce &amp; Wellness <span class="cat-count" id="bs-count-commerce-wellness">2</span>
+            </button>
           </div>
+
+          <div id="bookstore-showcase-grid" class="bookstore-showcase-grid"></div>
 
           <!-- Champion Bundle Cross-Sell Banner -->
           <div class="champion-bundle-card" style="margin-top: 24px;">
@@ -1601,16 +1547,22 @@
           <div class="catalogue-toolbar">
             <div class="catalogue-categories" role="tablist" aria-label="Book Categories">
               <button class="cat-pill active" type="button" data-cat="all" onclick="window.app.filterLibraryCategory('all')">
-                All Books <span class="cat-count" id="count-all">0</span>
+                All Genres <span class="cat-count" id="count-all">0</span>
               </button>
-              <button class="cat-pill" type="button" data-cat="tales" onclick="window.app.filterLibraryCategory('tales')">
-                Tales &amp; Knowledge <span class="cat-count" id="count-tales">0</span>
+              <button class="cat-pill" type="button" data-cat="folklore" onclick="window.app.filterLibraryCategory('folklore')">
+                Children's Tales &amp; Folklore <span class="cat-count" id="count-folklore">0</span>
+              </button>
+              <button class="cat-pill" type="button" data-cat="fiction" onclick="window.app.filterLibraryCategory('fiction')">
+                Adventure Fiction <span class="cat-count" id="count-fiction">0</span>
+              </button>
+              <button class="cat-pill" type="button" data-cat="science" onclick="window.app.filterLibraryCategory('science')">
+                Science &amp; Knowledge <span class="cat-count" id="count-science">0</span>
               </button>
               <button class="cat-pill" type="button" data-cat="tech" onclick="window.app.filterLibraryCategory('tech')">
-                Tech &amp; Coding <span class="cat-count" id="count-tech">0</span>
+                Computer Science &amp; Design <span class="cat-count" id="count-tech">0</span>
               </button>
-              <button class="cat-pill" type="button" data-cat="guides" onclick="window.app.filterLibraryCategory('guides')">
-                Commerce, Yoga &amp; Guides <span class="cat-count" id="count-guides">0</span>
+              <button class="cat-pill" type="button" data-cat="commerce-wellness" onclick="window.app.filterLibraryCategory('commerce-wellness')">
+                Commerce &amp; Wellness <span class="cat-count" id="count-commerce-wellness">0</span>
               </button>
             </div>
             <div class="catalogue-search-wrap">

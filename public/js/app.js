@@ -81,11 +81,12 @@ class App {
     this.userEnrolments = new Set();
     this.pendingEnrolCourseId = null;
 
-    // Digital Library & Book Catalogue state (Synced with Amazon Author Store B0HBX9R3DQ)
+    // Digital Library & Bookstore state (Synced with Amazon Author Store B0HBX9R3DQ, categorised by genre)
     this.libraryBooks = [
       {
         id: 'B0GX3B67JR',
-        category: 'tales',
+        category: 'folklore',
+        genreLabel: "Children's Tales & Folklore",
         badge: "Children's Tales • Kindle & Paperback",
         title: "Grandma's Famous Tales: Timeless Tales of Wisdom, Courage & Kindness",
         subtitle: 'Little Stories. Big Lessons. Lifelong Values.',
@@ -94,8 +95,86 @@ class App {
         amazonKdpUrl: 'https://www.amazon.com/dp/B0GX3B67JR'
       },
       {
+        id: 'B0HH45CDZM',
+        category: 'folklore',
+        genreLabel: "Children's Tales & Folklore",
+        badge: 'The Reminiscing Folklore • Book 7',
+        title: 'Beautiful Tezimola',
+        subtitle: 'Classic Assamese & Indian Folklore Retold',
+        description: 'Beloved traditional folklore retold with warmth and vivid storytelling for young readers.',
+        cover: 'https://m.media-amazon.com/images/I/81f6A1FSf4L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        amazonKdpUrl: 'https://www.amazon.com/dp/B0HH45CDZM'
+      },
+      {
+        id: 'B0HGZ2MNH2',
+        category: 'folklore',
+        genreLabel: "Children's Tales & Folklore",
+        badge: 'The Reminiscing Folklore • Book 6',
+        title: 'The Girl with the Forest Friends',
+        subtitle: 'The Reminiscing Folklore Series',
+        description: 'An enchanting folklore tale celebrating friendship with nature and kindness.',
+        cover: 'https://m.media-amazon.com/images/I/71Hxa+ZK4NL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        amazonKdpUrl: 'https://www.amazon.com/dp/B0HGZ2MNH2'
+      },
+      {
+        id: 'B0HGYSW99D',
+        category: 'folklore',
+        genreLabel: "Children's Tales & Folklore",
+        badge: 'The Reminiscing Folklore • Book 5',
+        title: "The Old Soldier's Lantern",
+        subtitle: 'The Reminiscing Folklore Series',
+        description: 'A timeless story of resilience, wisdom, and guiding light.',
+        cover: 'https://m.media-amazon.com/images/I/71mJsCqlTxL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        amazonKdpUrl: 'https://www.amazon.com/dp/B0HGYSW99D'
+      },
+      {
+        id: 'B0HGRTW2G8',
+        category: 'folklore',
+        genreLabel: "Children's Tales & Folklore",
+        badge: 'The Reminiscing Folklore • Book 4',
+        title: "The Snow Gardener's Gift",
+        subtitle: 'The Reminiscing Folklore Series',
+        description: 'A gentle tale of generosity, patience, and wonder.',
+        cover: 'https://m.media-amazon.com/images/I/71mf89c4qzL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        amazonKdpUrl: 'https://www.amazon.com/dp/B0HGRTW2G8'
+      },
+      {
+        id: 'B0HJ3NJJN9',
+        category: 'fiction',
+        genreLabel: 'Adventure Fiction',
+        badge: 'The Sunken Throne • Act I',
+        title: 'The Sunken Throne - I: Act One - The Discovery',
+        subtitle: 'Adventure Fiction Series',
+        description: 'The opening act of The Sunken Throne adventure trilogy—mystery, courage, and high-seas discovery.',
+        cover: 'https://m.media-amazon.com/images/I/81RSMlf5qbL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        amazonKdpUrl: 'https://www.amazon.com/dp/B0HJ3NJJN9'
+      },
+      {
+        id: 'B0HJNXZ7C6',
+        category: 'fiction',
+        genreLabel: 'Adventure Fiction',
+        badge: 'The Sunken Throne • Act II',
+        title: 'The Sunken Throne - II: Act Two - The Throne',
+        subtitle: 'Adventure Fiction Series',
+        description: 'The second thrilling installment of The Sunken Throne trilogy as hidden secrets come to light.',
+        cover: 'https://m.media-amazon.com/images/I/81buj+IwQ3L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        amazonKdpUrl: 'https://www.amazon.com/dp/B0HJNXZ7C6'
+      },
+      {
+        id: 'B0HJWXQQMY',
+        category: 'fiction',
+        genreLabel: 'Adventure Fiction',
+        badge: 'The Sunken Throne • Act III',
+        title: 'The Sunken Throne: Act III - The Throne Defended',
+        subtitle: 'Adventure Fiction Series Finale',
+        description: 'The epic conclusion to The Sunken Throne trilogy.',
+        cover: 'https://m.media-amazon.com/images/I/81VkbJHhorL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        amazonKdpUrl: 'https://www.amazon.com/dp/B0HJWXQQMY'
+      },
+      {
         id: 'B0HRG8W18H',
-        category: 'tales',
+        category: 'science',
+        genreLabel: 'Science & Knowledge',
         badge: 'Pictorial Science • Kindle & Paperback',
         title: 'Dinosaurs World: A Pictorial Book of Knowledge',
         subtitle: 'Written & Illustrated by Abhijit Kumar Misra',
@@ -106,6 +185,7 @@ class App {
       {
         id: 'B0HPPTRYCW',
         category: 'tech',
+        genreLabel: 'Computer Science & Design',
         badge: 'Computer Science • Kindle & Paperback',
         title: 'PROGRAMMING FUNDAMENTALS: The Basics of Computer Language',
         subtitle: 'Core Programming Logic & Concepts',
@@ -116,6 +196,7 @@ class App {
       {
         id: 'B0HNT2W6VC',
         category: 'tech',
+        genreLabel: 'Computer Science & Design',
         badge: 'Software Engineering • Kindle & Paperback',
         title: 'ADVANCED JAVA: A Practical Guide',
         subtitle: 'Collections, Generics, Lambdas, JSP, Spring & JDBC',
@@ -126,6 +207,7 @@ class App {
       {
         id: 'B0HNTB3ZBM',
         category: 'tech',
+        genreLabel: 'Computer Science & Design',
         badge: 'Computer Science • Kindle Edition',
         title: 'Operating System - Advanced Study',
         subtitle: 'System Architecture & Concurrency Concepts',
@@ -136,6 +218,7 @@ class App {
       {
         id: 'B0HQJGR5MD',
         category: 'tech',
+        genreLabel: 'Computer Science & Design',
         badge: 'The Magic of Photoshop • Book 1 of 2',
         title: 'Advanced Colouring Technique in Adobe Photoshop',
         subtitle: 'Colouring Black & White Photographs',
@@ -146,6 +229,7 @@ class App {
       {
         id: 'B0GX2TM5B8',
         category: 'tech',
+        genreLabel: 'Computer Science & Design',
         badge: 'The Magic of Photoshop • Book 2 of 2',
         title: 'Displacement Mapping Technique with Ripple Effect in Adobe Photoshop',
         subtitle: 'Realistic Water Reflection & Ripple Effects',
@@ -155,7 +239,8 @@ class App {
       },
       {
         id: 'B0HPCPXW3Q',
-        category: 'guides',
+        category: 'commerce-wellness',
+        genreLabel: 'Commerce & Wellness',
         badge: 'Commerce & Finance • Second Edition',
         title: 'Book-keeping: The Fundamentals of Book-keeping (Second Edition)',
         subtitle: 'Core Accounting Principles & Ledgers',
@@ -165,86 +250,18 @@ class App {
       },
       {
         id: 'B0HM2XN8TN',
-        category: 'guides',
+        category: 'commerce-wellness',
+        genreLabel: 'Commerce & Wellness',
         badge: 'Health & Wellness • Kindle & Paperback',
         title: 'THE FOUR PILLARS OF YOGA',
         subtitle: 'Science, History & Practice for Strength, Immunity & Peace',
         description: 'An international guide connecting classical yoga philosophy with practical daily routines for strength and mindfulness.',
         cover: 'https://m.media-amazon.com/images/I/71bqvWHnqML._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HM2XN8TN'
-      },
-      {
-        id: 'B0HJ3NJJN9',
-        category: 'tales',
-        badge: 'The Sunken Throne • Act I',
-        title: 'The Sunken Throne - I: Act One - The Discovery',
-        subtitle: 'Adventure Fiction Series',
-        description: 'The opening act of The Sunken Throne adventure trilogy—mystery, courage, and high-seas discovery.',
-        cover: 'https://m.media-amazon.com/images/I/81RSMlf5qbL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HJ3NJJN9'
-      },
-      {
-        id: 'B0HJNXZ7C6',
-        category: 'tales',
-        badge: 'The Sunken Throne • Act II',
-        title: 'The Sunken Throne - II: Act Two - The Throne',
-        subtitle: 'Adventure Fiction Series',
-        description: 'The second thrilling installment of The Sunken Throne trilogy as hidden secrets come to light.',
-        cover: 'https://m.media-amazon.com/images/I/81buj+IwQ3L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HJNXZ7C6'
-      },
-      {
-        id: 'B0HJWXQQMY',
-        category: 'tales',
-        badge: 'The Sunken Throne • Act III',
-        title: 'The Sunken Throne: Act III - The Throne Defended',
-        subtitle: 'Adventure Fiction Series Finale',
-        description: 'The epic conclusion to The Sunken Throne trilogy.',
-        cover: 'https://m.media-amazon.com/images/I/81VkbJHhorL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HJWXQQMY'
-      },
-      {
-        id: 'B0HH45CDZM',
-        category: 'tales',
-        badge: 'The Reminiscing Folklore • Book 7',
-        title: 'Beautiful Tezimola',
-        subtitle: 'Classic Assamese & Indian Folklore Retold',
-        description: 'Beloved traditional folklore retold with warmth and vivid storytelling for young readers.',
-        cover: 'https://m.media-amazon.com/images/I/81f6A1FSf4L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HH45CDZM'
-      },
-      {
-        id: 'B0HGZ2MNH2',
-        category: 'tales',
-        badge: 'The Reminiscing Folklore • Book 6',
-        title: 'The Girl with the Forest Friends',
-        subtitle: 'The Reminiscing Folklore Series',
-        description: 'An enchanting folklore tale celebrating friendship with nature and kindness.',
-        cover: 'https://m.media-amazon.com/images/I/71Hxa+ZK4NL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HGZ2MNH2'
-      },
-      {
-        id: 'B0HGYSW99D',
-        category: 'tales',
-        badge: 'The Reminiscing Folklore • Book 5',
-        title: "The Old Soldier's Lantern",
-        subtitle: 'The Reminiscing Folklore Series',
-        description: 'A timeless story of resilience, wisdom, and guiding light.',
-        cover: 'https://m.media-amazon.com/images/I/71mJsCqlTxL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HGYSW99D'
-      },
-      {
-        id: 'B0HGRTW2G8',
-        category: 'tales',
-        badge: 'The Reminiscing Folklore • Book 4',
-        title: "The Snow Gardener's Gift",
-        subtitle: 'The Reminiscing Folklore Series',
-        description: 'A gentle tale of generosity, patience, and wonder.',
-        cover: 'https://m.media-amazon.com/images/I/71mf89c4qzL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HGRTW2G8'
       }
     ];
     this.activeLibraryCategory = 'all';
+    this.activeBookstoreGenre = 'all';
 
     // Registration state
     this.regUserType = 'student'; // 'student' | 'other'
@@ -667,6 +684,7 @@ class App {
     this.initCountryDropdown();
     this.initMiniQuiz();
     this.initOlympiadCountdown();
+    this.renderBookstoreShowcase();
 
     // Check user session
     try {
@@ -1266,7 +1284,7 @@ class App {
     // Update count badges
     const countAll = document.getElementById('count-all');
     if (countAll) countAll.textContent = this.libraryBooks.length;
-    ['tales', 'tech', 'guides'].forEach(cat => {
+    ['folklore', 'fiction', 'science', 'tech', 'commerce-wellness'].forEach(cat => {
       const el = document.getElementById(`count-${cat}`);
       if (el) el.textContent = this.libraryBooks.filter(b => b.category === cat).length;
     });
@@ -1389,6 +1407,53 @@ class App {
   setLibraryBooks(books = []) {
     this.libraryBooks = Array.isArray(books) ? books : [];
     this.renderDigitalLibraryCatalogue();
+    this.renderBookstoreShowcase();
+  }
+
+  filterBookstoreGenre(genre) {
+    if (window.soundFX) window.soundFX.playClick();
+    this.activeBookstoreGenre = genre;
+    document.querySelectorAll('#bookstore-genre-tabs .cat-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-genre') === genre);
+    });
+    this.renderBookstoreShowcase();
+  }
+
+  renderBookstoreShowcase() {
+    const grid = document.getElementById('bookstore-showcase-grid');
+    if (!grid) return;
+
+    const genres = ['folklore', 'fiction', 'science', 'tech', 'commerce-wellness'];
+    const allEl = document.getElementById('bs-count-all');
+    if (allEl) allEl.textContent = this.libraryBooks.length;
+    genres.forEach(g => {
+      const el = document.getElementById(`bs-count-${g}`);
+      if (el) el.textContent = this.libraryBooks.filter(b => b.category === g).length;
+    });
+
+    const filtered = this.activeBookstoreGenre === 'all'
+      ? this.libraryBooks
+      : this.libraryBooks.filter(b => b.category === this.activeBookstoreGenre);
+
+    grid.innerHTML = filtered.map(book => `
+      <article class="showcase-book-card">
+        <div>
+          <div class="showcase-book-header">
+            <span class="book-tag">${book.genreLabel || book.category}</span>
+            <span class="book-amazon-badge">Amazon KDP</span>
+          </div>
+          ${book.cover ? `<img src="${book.cover}" alt="${book.title}" class="live-book-cover" loading="lazy" onerror="this.style.display='none'">` : ''}
+          <h3 class="showcase-book-title">${book.title}</h3>
+          <p class="showcase-book-author">${book.badge || 'By Abhijit Kumar Misra'}</p>
+          <p class="showcase-book-desc">${book.description || ''}</p>
+        </div>
+        <div>
+          <a href="${book.amazonKdpUrl}" target="_blank" rel="noopener noreferrer" class="amazon-book-link">
+            <span>🛒</span> View on Amazon &rarr;
+          </a>
+        </div>
+      </article>
+    `).join('');
   }
 
   openSettingsModal() {
@@ -3183,8 +3248,8 @@ class App {
       if (selectedAns !== undefined && q.explanation) {
         explanationBox.style.display = 'block';
         const isCorrect = selectedAns === q.correct_option;
-        const statusBadge = isCorrect 
-          ? '<span class="sol-badge-correct">✓ Correct Choice</span>' 
+        const statusBadge = isCorrect
+          ? '<span class="sol-badge-correct">✓ Correct Choice</span>'
           : '<span class="sol-badge-wrong">✕ Incorrect — Review Rule</span>';
         explanationBox.innerHTML = `
           <div class="solution-header">
@@ -3584,7 +3649,7 @@ class App {
     if (canvas.width > 0 && canvas.height > 0) {
       try {
         prevData = canvas.toDataURL();
-      } catch (e) {}
+      } catch (e) { }
     }
 
     canvas.width = rect.width * dpr;
@@ -3633,7 +3698,7 @@ class App {
       isDrawing = true;
       try {
         canvas.setPointerCapture(e.pointerId);
-      } catch (err) {}
+      } catch (err) { }
       const pos = getPos(e);
       lastX = pos.x;
       lastY = pos.y;
@@ -3679,7 +3744,7 @@ class App {
         isDrawing = false;
         try {
           canvas.releasePointerCapture(e.pointerId);
-        } catch (err) {}
+        } catch (err) { }
       }
     };
 
@@ -3712,8 +3777,8 @@ class App {
     this.spWidth = width;
     document.querySelectorAll('.sp-size-btn').forEach(btn => {
       const isMatch = (width === 2 && btn.textContent.includes('Fine')) ||
-                      (width === 4 && btn.textContent.includes('Medium')) ||
-                      (width === 8 && btn.textContent.includes('Bold'));
+        (width === 4 && btn.textContent.includes('Medium')) ||
+        (width === 8 && btn.textContent.includes('Bold'));
       btn.classList.toggle('active', isMatch);
     });
     if (window.soundFX) window.soundFX.playClick();
@@ -3771,7 +3836,7 @@ class App {
       if (window.antiCheating) {
         try {
           window.antiCheating.endSession();
-        } catch (e) {}
+        } catch (e) { }
       }
       this.toggleScratchpad(false);
       this.eliminatedOptions = {};
@@ -3923,8 +3988,8 @@ class App {
           <h4 style="margin: 0 0 12px 0; color: var(--navy); text-align: center;">📊 Sectional Performance Analysis</h4>
           <div class="exam-section-pills-grid">
             ${entries.map(([secName, secData]) => {
-              const secPercent = secData.max_points > 0 ? Math.round((secData.points_earned / secData.max_points) * 100) : 0;
-              return `
+          const secPercent = secData.max_points > 0 ? Math.round((secData.points_earned / secData.max_points) * 100) : 0;
+          return `
                 <div class="exam-section-pill-card">
                   <div class="exam-section-pill-title">${this.escapeHtml(secName)}</div>
                   <div class="exam-section-pill-score">${secData.points_earned} / ${secData.max_points} pts <span style="font-size:0.85rem; color:#64748b; font-weight:600;">(${secPercent}%)</span></div>
@@ -3933,7 +3998,7 @@ class App {
                   </div>
                 </div>
               `;
-            }).join('')}
+        }).join('')}
           </div>
         `;
       } else {
@@ -4911,14 +4976,14 @@ class App {
     tbody.innerHTML = questions.map((q, idx) => {
       const globalNum = offsetIndex + idx + 1;
       const gradeBadge = `<span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:700; padding:2px 8px; border-radius:12px; font-size:0.78rem;">Class ${q.grade || '3'}</span>`;
-      
+
       let subjColor = '#6d28d9';
       let subjName = 'General';
       if ((q.subject_id || '').includes('math')) { subjColor = '#1d4ed8'; subjName = 'Mathematics'; }
       else if ((q.subject_id || '').includes('science')) { subjColor = '#15803d'; subjName = 'Science'; }
       else if ((q.subject_id || '').includes('english')) { subjColor = '#7c3aed'; subjName = 'English'; }
       else if ((q.subject_id || '').includes('aptitude')) { subjColor = '#b45309'; subjName = 'Aptitude'; }
-      
+
       const subjBadge = `<span class="badge" style="background:${subjColor}15; color:${subjColor}; font-weight:700; padding:2px 8px; border-radius:12px; font-size:0.78rem;">${subjName}</span>`;
 
       const letters = ['A', 'B', 'C', 'D', 'E'];
@@ -4928,8 +4993,8 @@ class App {
         const letter = letters[i] || String(i + 1);
         const optStr = String(opt).trim().toLowerCase();
         const isCorrect = optStr === ansTrimmed ||
-                          letter.toLowerCase() === ansTrimmed ||
-                          (ansTrimmed && (optStr.includes(ansTrimmed) || ansTrimmed.includes(optStr)));
+          letter.toLowerCase() === ansTrimmed ||
+          (ansTrimmed && (optStr.includes(ansTrimmed) || ansTrimmed.includes(optStr)));
         return `
           <div style="margin: 3px 0; padding: 4px 8px; border-radius: 6px; font-size: 0.83rem; ${isCorrect ? 'background: #dcfce7; border: 1px solid #86efac; font-weight: 600; color: #15803d;' : 'background: #f8fafc; border: 1px solid #e2e8f0;'}">
             <span style="font-weight: 700; margin-right: 4px;">(${letter})</span> ${opt}
@@ -6044,7 +6109,7 @@ class App {
     if (isCorrect) {
       qState.score += 10;
       qState.streak += 1;
-      try { if (window.soundFX) window.soundFX.playCorrect(); } catch (e) {}
+      try { if (window.soundFX) window.soundFX.playCorrect(); } catch (e) { }
 
       if (feedbackEl) {
         feedbackEl.style.display = 'block';
@@ -6060,7 +6125,7 @@ class App {
       }
     } else {
       qState.streak = 0;
-      try { if (window.soundFX) window.soundFX.playWrong(); } catch (e) {}
+      try { if (window.soundFX) window.soundFX.playWrong(); } catch (e) { }
 
       if (feedbackEl) {
         feedbackEl.style.display = 'block';
@@ -6105,17 +6170,17 @@ class App {
       rankTitle = '👑 Grand Grammar Master';
       rankColor = '#6b21a8';
       icon = '🏆';
-      try { if (window.soundFX) window.soundFX.playFanfare(); } catch (e) {}
+      try { if (window.soundFX) window.soundFX.playFanfare(); } catch (e) { }
     } else if (pct >= 80) {
       rankTitle = '🥇 Syntax Scholar Distinction';
       rankColor = '#15803d';
       icon = '🥇';
-      try { if (window.soundFX) window.soundFX.playFanfare(); } catch (e) {}
+      try { if (window.soundFX) window.soundFX.playFanfare(); } catch (e) { }
     } else if (pct >= 60) {
       rankTitle = '🥈 Proficient Linguist';
       rankColor = '#1d4ed8';
       icon = '🥈';
-      try { if (window.soundFX) window.soundFX.playCorrect(); } catch (e) {}
+      try { if (window.soundFX) window.soundFX.playCorrect(); } catch (e) { }
     }
 
     container.innerHTML = `
@@ -6142,8 +6207,8 @@ class App {
 
         <p style="color: var(--ink); font-size: 0.96rem; max-width: 520px; margin: 0 auto 24px; line-height: 1.6;">
           ${pct >= 80
-            ? 'Outstanding syntax mastery! You have demonstrated conceptual command of these grammar principles and rules.'
-            : 'Good effort! Review the detailed rules and traps tab to strengthen your weak spots, then try the quiz again.'}
+        ? 'Outstanding syntax mastery! You have demonstrated conceptual command of these grammar principles and rules.'
+        : 'Good effort! Review the detailed rules and traps tab to strengthen your weak spots, then try the quiz again.'}
         </p>
 
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
