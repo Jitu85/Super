@@ -2951,8 +2951,11 @@ class App {
                       <button class="diff-pill-btn diff-pill-medium" onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'medium')" title="Standard Curriculum drill (Medium)">🟡 Medium</button>
                       <button class="diff-pill-btn diff-pill-hard" onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'hard')" title="Olympiad HOTS drill (Hard)">🔴 Hard</button>
                     </div>
-                    <button class="btn btn-gold btn-sm" onclick="window.app.startUnitPractice('${u.id}', '${subject.id}')" title="Practice high-yield questions from across this unit">
-                      🎯 All Qs
+                    <button class="btn btn-gold btn-sm" onclick="window.app.startUnitPractice('${u.id}', '${subject.id}')" title="Tier 1: Quick untimed Topic Practice Drill">
+                      🎯 Drill
+                    </button>
+                    <button class="btn btn-primary btn-sm" onclick="window.app.startUnitMasteryTest('${u.id}', '${subject.id}')" title="Tier 2: Chapter Mastery Test (25 Qs • 30 Min)">
+                      ⏱️ Mastery (25 Qs)
                     </button>
                   </div>
                 </div>
@@ -3138,6 +3141,16 @@ class App {
     this.startPractice(url);
   }
 
+  startUnitMasteryTest(unitId, subjectId) {
+    const courseId = this.resolveCourseIdFromSubject(subjectId);
+    if (!this.isEnrolled(courseId)) {
+      this.showEnrolModal(courseId);
+      return;
+    }
+    const url = `${unitId}?subjectId=${encodeURIComponent(subjectId)}&mode=mastery`;
+    this.startPractice(url);
+  }
+
   async startPractice(topicId, subjectId) {
     if (!this.isUserRegistered()) {
       this.showRegistrationNotice('Registration required to access interactive practice quizzes and earn XP.');
@@ -3150,6 +3163,7 @@ class App {
       const quizObj = data.quiz || data;
       this.currentQuiz = {
         type: 'practice',
+        mode: data.mode || 'drill',
         title: quizObj.title || data.topic?.title || 'Practice Quiz',
         id: quizObj.id || data.topic?.id || topicId,
         topicId: topicId,
@@ -3160,6 +3174,35 @@ class App {
 
       const titleEl = document.getElementById('practice-quiz-title');
       if (titleEl) titleEl.textContent = this.currentQuiz.title;
+
+      // Clear any previous practice timer and start Tier 2 timer if timed (e.g., 30m Mastery Test)
+      if (this.practiceTimerInterval) {
+        clearInterval(this.practiceTimerInterval);
+        this.practiceTimerInterval = null;
+      }
+      const timerBadge = document.getElementById('practice-timer-badge');
+      const durSec = quizObj.duration_seconds || null;
+      if (timerBadge) {
+        if (durSec && durSec > 0) {
+          let remaining = durSec;
+          const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+          timerBadge.textContent = `⏱️ ${fmt(remaining)}`;
+          timerBadge.style.display = 'inline-flex';
+          this.practiceTimerInterval = setInterval(() => {
+            remaining--;
+            if (remaining <= 0) {
+              clearInterval(this.practiceTimerInterval);
+              this.practiceTimerInterval = null;
+              timerBadge.textContent = '⏱️ 00:00';
+              this.submitPracticeMastery();
+              return;
+            }
+            timerBadge.textContent = `⏱️ ${fmt(remaining)}`;
+          }, 1000);
+        } else {
+          timerBadge.style.display = 'none';
+        }
+      }
 
       if (window.antiCheating) {
         window.antiCheating.startSession('practice');
@@ -3810,6 +3853,43 @@ class App {
         this.renderOlympiadQuestion();
       }
     } else if (this.currentQuiz.type === 'practice') {
+      if (this.practiceTimerInterval) {
+        clearInterval(this.practiceTimerInterval);
+        this.practiceTimerInterval = null;
+      }
+      if (this.currentQuiz.mode === 'mastery') {
+        this.submitPracticeMastery();
+      } else {
+        this.navigateTo('subject-detail', { subjectId: this.activeSubject?.id });
+      }
+    }
+  }
+
+  async submitPracticeMastery() {
+    if (this.practiceTimerInterval) {
+      clearInterval(this.practiceTimerInterval);
+      this.practiceTimerInterval = null;
+    }
+    if (!this.currentQuiz) return;
+    const formattedAnswers = {};
+    for (const q of this.currentQuiz.questions) {
+      if (this.studentAnswers[q.id] !== undefined) {
+        formattedAnswers[q.id] = q.options[this.studentAnswers[q.id]];
+      } else {
+        formattedAnswers[q.id] = '';
+      }
+    }
+    try {
+      const results = await window.api.submitQuiz({
+        quiz_type: 'practice',
+        quiz_id: this.currentQuiz.id,
+        quiz_title: this.currentQuiz.title,
+        answers: formattedAnswers,
+        time_taken_seconds: 0
+      });
+      this.navigateTo('results', results);
+    } catch (e) {
+      console.error('Mastery submit error:', e);
       this.navigateTo('subject-detail', { subjectId: this.activeSubject?.id });
     }
   }
@@ -3827,6 +3907,10 @@ class App {
   }
 
   exitRunningQuiz() {
+    if (this.practiceTimerInterval) {
+      clearInterval(this.practiceTimerInterval);
+      this.practiceTimerInterval = null;
+    }
     const isOlympiad = this.currentQuiz && this.currentQuiz.type !== 'practice';
     const examName = this.currentQuiz?.title || (isOlympiad ? 'Olympiad Exam' : 'Practice Quiz');
     const confirmMsg = `Are you sure you want to close and exit ${examName} in the middle of the test?\n\nYour current progress will not be submitted, and you will return to the practice arena.`;

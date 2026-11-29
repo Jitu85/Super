@@ -180,6 +180,9 @@ async function importMasterQuestions(options = {}) {
   console.log(`✅ Questions imported: ${inserted} newly inserted, ${updated} updated (Total: ${questions.length})`);
 
   // 3. Register Olympiad Exams in olympiad_exams table for every grade and subject
+  // Purge legacy non-standardized Olympiad rows (10-Q/15-min and 20-Q/10-min mocks)
+  await dbAdapter.execute("DELETE FROM olympiad_exams WHERE id LIKE 'olympiad-mcq-%' OR id LIKE 'olympiad-aptitude-class%'");
+
   // Group questions by grade and subject
   const gradeSubjCounts = {};
   for (const q of questions) {

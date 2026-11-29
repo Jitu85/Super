@@ -2432,24 +2432,8 @@ async function ensureMcqOlympiadsSeeded() {
       'UPDATE questions SET olympiad_grade = 3 WHERE is_olympiad = 1 AND olympiad_grade IS NULL'
     );
 
-    for (const exam of mcqOlympiadExams) {
-      const existing = await dbAdapter.queryOne('SELECT id FROM olympiad_exams WHERE id = ? OR code = ?', [exam.id, exam.code]);
-      if (existing) {
-        await dbAdapter.execute(
-          `UPDATE olympiad_exams
-           SET id = ?, code = ?, title = ?, subject_id = ?, grade = ?, total_questions = ?, duration_minutes = ?,
-               total_marks = ?, description = ?, sections_json = ?
-           WHERE id = ?`,
-          [exam.id, exam.code, exam.title, exam.subject_id, exam.grade, exam.total_questions, exam.duration_minutes, exam.total_marks, exam.description, exam.sections_json, existing.id]
-        );
-      } else {
-        await dbAdapter.execute(
-          `INSERT INTO olympiad_exams (id, code, title, subject_id, grade, total_questions, duration_minutes, total_marks, description, sections_json)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          [exam.id, exam.code, exam.title, exam.subject_id, exam.grade, exam.total_questions, exam.duration_minutes, exam.total_marks, exam.description, exam.sections_json]
-        );
-      }
-    }
+    // Purge legacy non-standardized 10-Q/15m and 20-Q/10m Olympiad exam rows so standardized 35/50-Q 60m exams remain canonical
+    await dbAdapter.execute("DELETE FROM olympiad_exams WHERE id LIKE 'olympiad-mcq-%' OR id LIKE 'olympiad-aptitude-class%'");
 
     for (const q of mcqOlympiadQuestions) {
       const optionsJson = JSON.stringify(q.o);

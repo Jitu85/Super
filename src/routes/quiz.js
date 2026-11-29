@@ -71,7 +71,8 @@ async function resolveCourseForPracticeTopic(topicId, subjectId) {
 router.get('/practice/:topicId', requireRegisteredUser, async (req, res) => {
   try {
     const { topicId } = req.params;
-    const { subjectId, difficulty } = req.query;
+    const { subjectId, difficulty, mode } = req.query;
+    const isMasteryMode = String(mode || '').toLowerCase() === 'mastery';
 
     // Commercial Enrolment Guard
     const courseId = await resolveCourseForPracticeTopic(topicId, subjectId);
@@ -261,9 +262,9 @@ router.get('/practice/:topicId', requireRegisteredUser, async (req, res) => {
       return res.status(404).json({ error: 'No questions available yet for this topic.' });
     }
 
-    // Bite-sized child-friendly drill cap:
-    // Class 3 & 4: 10 questions per drill. Class 5 to 10: 15 questions per drill.
-    const maxDrillCount = (targetGrade && targetGrade <= 4) ? 10 : 15;
+    // Tier 1 (Drill): Class 3-4 = 10 Qs, Class 5-10 = 15 Qs (untimed)
+    // Tier 2 (Chapter Mastery Test): 25 Qs, 30 Minutes timed
+    const maxDrillCount = isMasteryMode ? 25 : ((targetGrade && targetGrade <= 4) ? 10 : 15);
     if (rawQuestions.length > maxDrillCount) {
       rawQuestions = shuffleArray(rawQuestions).slice(0, maxDrillCount);
     }
@@ -306,17 +307,23 @@ router.get('/practice/:topicId', requireRegisteredUser, async (req, res) => {
       };
     });
 
+    const quizTitle = isMasteryMode ? `${topic.title} • Chapter Mastery Test` : topic.title;
     res.json({
       type: 'practice',
+      tier: isMasteryMode ? 2 : 1,
+      mode: isMasteryMode ? 'mastery' : 'drill',
       topic: {
         id: topic.id,
-        title: topic.title,
+        title: quizTitle,
         icon: topic.icon
       },
       quiz: {
         id: topic.id,
-        title: topic.title,
+        title: quizTitle,
         icon: topic.icon,
+        tier: isMasteryMode ? 2 : 1,
+        duration_minutes: isMasteryMode ? 30 : null,
+        duration_seconds: isMasteryMode ? 1800 : null,
         total_questions: formattedQuestions.length,
         questions: formattedQuestions
       },
@@ -335,11 +342,15 @@ router.get('/olympiad/:olympiadId', requireRegisteredUser, async (req, res) => {
     const { olympiadId } = req.params;
     let exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [olympiadId]);
     if (!exam) {
-      // Try alias pattern, e.g. olympiad-math-class3 -> olympiad-c3-math, or vice-versa
+      // Try alias patterns, e.g. olympiad-math-class3 -> olympiad-c3-math, olympiad-mcq-class8 -> olympiad-c8-math
       const m1 = olympiadId.match(/^olympiad-([a-z]+)-class(\d+)$/);
       const m2 = olympiadId.match(/^olympiad-c(\d+)-([a-z]+)$/);
       if (m1) {
-        exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [`olympiad-c${m1[2]}-${m1[1]}`]);
+        const subAlias = m1[1] === 'mcq' ? 'math' : m1[1];
+        exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [`olympiad-c${m1[2]}-${subAlias}`]);
+        if (!exam && m1[1] === 'aptitude') {
+          exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [`olympiad-c${m1[2]}-math`]);
+        }
       } else if (m2) {
         exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [`olympiad-${m2[2]}-class${m2[1]}`]);
       }
