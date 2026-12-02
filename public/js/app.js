@@ -1,4 +1,4 @@
-/**
+﻿/**
    TalentHunt Application Controller
    Designed and Developed by Abhijit Kumar Misra.
    ========================================================================== */
@@ -91,7 +91,8 @@ class App {
         title: "Grandma's Famous Tales: Timeless Tales of Wisdom, Courage & Kindness",
         subtitle: 'Little Stories. Big Lessons. Lifelong Values.',
         description: 'Heartwarming illustrated moral fables crafted to build reading fluency, empathy, and timeless values in young learners.',
-        cover: 'https://m.media-amazon.com/images/I/71PdDEfptoL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0GX3B67JR.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/71PdDEfptoL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0GX3B67JR'
       },
       {
@@ -102,7 +103,8 @@ class App {
         title: 'Beautiful Tezimola',
         subtitle: 'Classic Assamese & Indian Folklore Retold',
         description: 'Beloved traditional folklore retold with warmth and vivid storytelling for young readers.',
-        cover: 'https://m.media-amazon.com/images/I/81f6A1FSf4L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HH45CDZM.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/81f6A1FSf4L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HH45CDZM'
       },
       {
@@ -113,7 +115,8 @@ class App {
         title: 'The Girl with the Forest Friends',
         subtitle: 'The Reminiscing Folklore Series',
         description: 'An enchanting folklore tale celebrating friendship with nature and kindness.',
-        cover: 'https://m.media-amazon.com/images/I/71Hxa+ZK4NL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HGZ2MNH2.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/71Hxa+ZK4NL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HGZ2MNH2'
       },
       {
@@ -124,7 +127,8 @@ class App {
         title: "The Old Soldier's Lantern",
         subtitle: 'The Reminiscing Folklore Series',
         description: 'A timeless story of resilience, wisdom, and guiding light.',
-        cover: 'https://m.media-amazon.com/images/I/71mJsCqlTxL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HGYSW99D.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/71mJsCqlTxL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HGYSW99D'
       },
       {
@@ -135,7 +139,8 @@ class App {
         title: "The Snow Gardener's Gift",
         subtitle: 'The Reminiscing Folklore Series',
         description: 'A gentle tale of generosity, patience, and wonder.',
-        cover: 'https://m.media-amazon.com/images/I/71mf89c4qzL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HGRTW2G8.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/71mf89c4qzL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HGRTW2G8'
       },
       {
@@ -146,7 +151,8 @@ class App {
         title: 'The Sunken Throne - I: Act One - The Discovery',
         subtitle: 'Adventure Fiction Series',
         description: 'The opening act of The Sunken Throne adventure trilogy—mystery, courage, and high-seas discovery.',
-        cover: 'https://m.media-amazon.com/images/I/81RSMlf5qbL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HJ3NJJN9.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/81RSMlf5qbL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HJ3NJJN9'
       },
       {
@@ -157,7 +163,8 @@ class App {
         title: 'The Sunken Throne - II: Act Two - The Throne',
         subtitle: 'Adventure Fiction Series',
         description: 'The second thrilling installment of The Sunken Throne trilogy as hidden secrets come to light.',
-        cover: 'https://m.media-amazon.com/images/I/81buj+IwQ3L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HJNXZ7C6.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/81buj+IwQ3L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HJNXZ7C6'
       },
       {
@@ -168,7 +175,8 @@ class App {
         title: 'The Sunken Throne: Act III - The Throne Defended',
         subtitle: 'Adventure Fiction Series Finale',
         description: 'The epic conclusion to The Sunken Throne trilogy.',
-        cover: 'https://m.media-amazon.com/images/I/81VkbJHhorL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HJWXQQMY.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/81VkbJHhorL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HJWXQQMY'
       },
       {
@@ -179,7 +187,8 @@ class App {
         title: 'Dinosaurs World: A Pictorial Book of Knowledge',
         subtitle: 'Written & Illustrated by Abhijit Kumar Misra',
         description: 'An illustrated journey through prehistoric species, habitats, and scientific facts for curious students.',
-        cover: 'https://m.media-amazon.com/images/I/81wQWoXNS5L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HRG8W18H.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/81wQWoXNS5L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HRG8W18H'
       },
       {
@@ -190,7 +199,8 @@ class App {
         title: 'PROGRAMMING FUNDAMENTALS: The Basics of Computer Language',
         subtitle: 'Core Programming Logic & Concepts',
         description: 'Step-by-step introduction to computer languages, syntax, and logical problem solving for beginners and students.',
-        cover: 'https://m.media-amazon.com/images/I/71BsMJPbOGL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HPPTRYCW.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/71BsMJPbOGL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HPPTRYCW'
       },
       {
@@ -201,7 +211,8 @@ class App {
         title: 'ADVANCED JAVA: A Practical Guide',
         subtitle: 'Collections, Generics, Lambdas, JSP, Spring & JDBC',
         description: 'Comprehensive practical guide to modern enterprise Java development, frameworks, and backend architecture.',
-        cover: 'https://m.media-amazon.com/images/I/61vB-kL4n8L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HNT2W6VC.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/61vB-kL4n8L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HNT2W6VC'
       },
       {
@@ -212,7 +223,8 @@ class App {
         title: 'Operating System - Advanced Study',
         subtitle: 'System Architecture & Concurrency Concepts',
         description: 'In-depth study of operating system internals, process scheduling, memory management, and file systems.',
-        cover: 'https://m.media-amazon.com/images/I/7165W80oefL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HNTB3ZBM.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/7165W80oefL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HNTB3ZBM'
       },
       {
@@ -223,7 +235,8 @@ class App {
         title: 'Advanced Colouring Technique in Adobe Photoshop',
         subtitle: 'Colouring Black & White Photographs',
         description: 'Master professional photo restoration and realistic colourisation workflows in Adobe Photoshop.',
-        cover: 'https://m.media-amazon.com/images/I/819k6YGgNVL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HQJGR5MD.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/819k6YGgNVL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HQJGR5MD'
       },
       {
@@ -234,7 +247,8 @@ class App {
         title: 'Displacement Mapping Technique with Ripple Effect in Adobe Photoshop',
         subtitle: 'Realistic Water Reflection & Ripple Effects',
         description: 'Step-by-step advanced image editing tutorial for creating realistic water reflections and displacement maps.',
-        cover: 'https://m.media-amazon.com/images/I/81S-s4tWZqL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0GX2TM5B8.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/81S-s4tWZqL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0GX2TM5B8'
       },
       {
@@ -245,7 +259,8 @@ class App {
         title: 'Book-keeping: The Fundamentals of Book-keeping (Second Edition)',
         subtitle: 'Core Accounting Principles & Ledgers',
         description: 'Clear, structured guide to double-entry book-keeping, journals, ledgers, and financial statements.',
-        cover: 'https://m.media-amazon.com/images/I/613Xhpyw+eL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HPCPXW3Q.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/613Xhpyw+eL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HPCPXW3Q'
       },
       {
@@ -256,7 +271,8 @@ class App {
         title: 'THE FOUR PILLARS OF YOGA',
         subtitle: 'Science, History & Practice for Strength, Immunity & Peace',
         description: 'An international guide connecting classical yoga philosophy with practical daily routines for strength and mindfulness.',
-        cover: 'https://m.media-amazon.com/images/I/71bqvWHnqML._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
+        cover: '/assets/books/B0HM2XN8TN.jpg',
+        amazonCover: 'https://m.media-amazon.com/images/I/71bqvWHnqML._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
         amazonKdpUrl: 'https://www.amazon.com/dp/B0HM2XN8TN'
       }
     ];
@@ -1016,6 +1032,7 @@ class App {
   }
 
   openDigitalLibraryView() {
+    const cameFromPortfolio = this.topView === 'portfolio';
     this.topView = 'digital-library';
     if (window.soundFX) window.soundFX.playClick();
     const stayInStudentApp = this.isUserRegistered();
@@ -1029,6 +1046,9 @@ class App {
       if (stayInStudentApp) {
         backBtn.innerHTML = '<span>←</span> Back to Dashboard';
         backBtn.onclick = () => this.navigateTo('home');
+      } else if (cameFromPortfolio) {
+        backBtn.innerHTML = '<span>←</span> Back to Home';
+        backBtn.onclick = () => this.openPortfolioHome();
       } else {
         backBtn.innerHTML = '<span>←</span> Back to Licence &amp; Policies';
         backBtn.onclick = () => this.openLicencePortal();
@@ -1372,7 +1392,7 @@ class App {
         ${filtered.map(book => `
           <article class="live-book-card" id="book-${book.id || ''}">
             <div>
-              ${book.cover ? `<img src="${book.cover}" alt="${book.title}" class="live-book-cover" onerror="this.style.display='none'">` : ''}
+              ${book.cover ? `<img src="${book.cover}" alt="${book.title}" class="live-book-cover" loading="lazy" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;}else{this.style.display='none';}" data-fallback="${book.amazonCover || ''}">` : ''}
               ${book.badge ? `<span class="book-badge">${book.badge}</span>` : ''}
               <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 8px 0 4px;">${book.title}</h3>
               ${book.subtitle ? `<p style="color: var(--gold-hover); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px;">${book.subtitle}</p>` : ''}
@@ -1423,26 +1443,23 @@ class App {
     const grid = document.getElementById('bookstore-showcase-grid');
     if (!grid) return;
 
-    const genres = ['folklore', 'fiction', 'science', 'tech', 'commerce-wellness'];
-    const allEl = document.getElementById('bs-count-all');
-    if (allEl) allEl.textContent = this.libraryBooks.length;
-    genres.forEach(g => {
-      const el = document.getElementById(`bs-count-${g}`);
-      if (el) el.textContent = this.libraryBooks.filter(b => b.category === g).length;
-    });
+    // Show only 4 curated featured tiles on the Home landing page (full catalog lives in Digital Library)
+    const featuredIds = ['B0GX3B67JR', 'B0HJ3NJJN9', 'B0HRG8W18H', 'B0HPPTRYCW'];
+    let featured = featuredIds
+      .map(id => this.libraryBooks.find(b => b.id === id))
+      .filter(Boolean);
+    if (featured.length < 4) {
+      featured = this.libraryBooks.slice(0, 4);
+    }
 
-    const filtered = this.activeBookstoreGenre === 'all'
-      ? this.libraryBooks
-      : this.libraryBooks.filter(b => b.category === this.activeBookstoreGenre);
-
-    grid.innerHTML = filtered.map(book => `
+    grid.innerHTML = featured.map(book => `
       <article class="showcase-book-card">
         <div>
           <div class="showcase-book-header">
             <span class="book-tag">${book.genreLabel || book.category}</span>
             <span class="book-amazon-badge">Amazon KDP</span>
           </div>
-          ${book.cover ? `<img src="${book.cover}" alt="${book.title}" class="live-book-cover" loading="lazy" onerror="this.style.display='none'">` : ''}
+          ${book.cover ? `<img src="${book.cover}" alt="${book.title}" class="live-book-cover" loading="lazy" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;}else{this.style.display='none';}" data-fallback="${book.amazonCover || ''}">` : ''}
           <h3 class="showcase-book-title">${book.title}</h3>
           <p class="showcase-book-author">${book.badge || 'By Abhijit Kumar Misra'}</p>
           <p class="showcase-book-desc">${book.description || ''}</p>

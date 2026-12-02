@@ -28,7 +28,7 @@ function securityHeaders(req, res, next) {
       "script-src 'self' 'unsafe-inline'",       // unsafe-inline required for inline event handlers in legacy markup; tighten progressively
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: blob:",
+      "img-src 'self' data: blob: https://m.media-amazon.com",
       "connect-src 'self'",
       "media-src 'self' blob:",
       "object-src 'none'",

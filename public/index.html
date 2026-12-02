@@ -262,49 +262,33 @@
           </div>
         </div>
 
-        <!-- 3. BOOKSTORE SHOWCASE (AMAZON KDP EDITIONS) -->
+        <!-- 3. BOOKSTORE SHOWCASE (FEATURED PREVIEW — FULL CATALOG IN DIGITAL LIBRARY) -->
         <div id="section-bookstore">
           <div class="section-header-block">
-            <span class="section-tag-pill">The Bookstore &bull; Amazon KDP</span>
-            <h2 class="section-h2">Published Author Catalog on Amazon KDP</h2>
+            <span class="section-tag-pill">Featured Publications &bull; Amazon KDP</span>
+            <h2 class="section-h2">Featured Books by Abhijit Kumar Misra</h2>
             <p class="section-subtitle-text">
-              Authored by <strong>Abhijit Kumar Misra</strong>. Discover a curated catalog of published books across diverse subjects and disciplines, available worldwide in high-quality paperback and Kindle editions directly on Amazon KDP.
+              A curated 4-book preview across folklore, adventure fiction, science, and technology—available in paperback and Kindle editions. Explore the complete catalog in our dedicated Digital Library.
             </p>
-          </div>
-
-          <div class="catalogue-categories" id="bookstore-genre-tabs" role="tablist" aria-label="Bookstore Genres" style="justify-content: center; margin-bottom: 22px;">
-            <button class="cat-pill active" type="button" data-genre="all" onclick="window.app.filterBookstoreGenre('all')">
-              All Genres <span class="cat-count" id="bs-count-all">16</span>
-            </button>
-            <button class="cat-pill" type="button" data-genre="folklore" onclick="window.app.filterBookstoreGenre('folklore')">
-              Children's Tales &amp; Folklore <span class="cat-count" id="bs-count-folklore">5</span>
-            </button>
-            <button class="cat-pill" type="button" data-genre="fiction" onclick="window.app.filterBookstoreGenre('fiction')">
-              Adventure Fiction <span class="cat-count" id="bs-count-fiction">3</span>
-            </button>
-            <button class="cat-pill" type="button" data-genre="science" onclick="window.app.filterBookstoreGenre('science')">
-              Science &amp; Knowledge <span class="cat-count" id="bs-count-science">1</span>
-            </button>
-            <button class="cat-pill" type="button" data-genre="tech" onclick="window.app.filterBookstoreGenre('tech')">
-              Computer Science &amp; Design <span class="cat-count" id="bs-count-tech">5</span>
-            </button>
-            <button class="cat-pill" type="button" data-genre="commerce-wellness" onclick="window.app.filterBookstoreGenre('commerce-wellness')">
-              Commerce &amp; Wellness <span class="cat-count" id="bs-count-commerce-wellness">2</span>
-            </button>
           </div>
 
           <div id="bookstore-showcase-grid" class="bookstore-showcase-grid"></div>
 
-          <!-- Champion Bundle Cross-Sell Banner -->
+          <!-- Champion Bundle & Digital Library Cross-Sell Banner -->
           <div class="champion-bundle-card" style="margin-top: 24px;">
             <div class="bundle-info">
-              <span class="stage-badge" style="background: #25a78b; color: #ffffff; margin-bottom: 8px;">★ 28 Published Titles</span>
-              <h3>Explore the Complete 28-Book Amazon KDP Author Storefront</h3>
-              <p>From children's fables and pictorial science to programming, accounting, and yoga—browse every published title directly on Amazon.</p>
+              <span class="stage-badge" style="background: #25a78b; color: #ffffff; margin-bottom: 8px;">★ Complete Catalog &bull; 28 Published Titles</span>
+              <h3>Explore the Full Book Catalog in the Digital Library</h3>
+              <p>Filter by genre, search all titles, and browse every published paperback and Kindle edition on Amazon KDP.</p>
             </div>
-            <a href="https://www.amazon.com/stores/author/B0HBX9R3DQ/allbooks" target="_blank" rel="noopener noreferrer" class="amazon-book-link" style="margin-top: 0;">
-              <span>📖</span> Visit Official Amazon Storefront &rarr;
-            </a>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+              <button type="button" class="btn-amazon-kdp" style="width: auto; padding: 11px 22px;" onclick="window.app.openDigitalLibraryView()">
+                <span>📚</span> Open Digital Library &rarr;
+              </button>
+              <a href="https://www.amazon.com/stores/author/B0HBX9R3DQ/allbooks" target="_blank" rel="noopener noreferrer" class="amazon-book-link" style="margin-top: 0;">
+                <span>📖</span> Visit Amazon Storefront &rarr;
+              </a>
+            </div>
           </div>
         </div>
 
