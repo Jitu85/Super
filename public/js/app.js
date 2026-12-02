@@ -1,4 +1,4 @@
-﻿/**
+/**
    TalentHunt Application Controller
    Designed and Developed by Abhijit Kumar Misra.
    ========================================================================== */
@@ -81,201 +81,8 @@ class App {
     this.userEnrolments = new Set();
     this.pendingEnrolCourseId = null;
 
-    // Digital Library & Bookstore state (Synced with Amazon Author Store B0HBX9R3DQ, categorised by genre)
-    this.libraryBooks = [
-      {
-        id: 'B0GX3B67JR',
-        category: 'folklore',
-        genreLabel: "Children's Tales & Folklore",
-        badge: "Children's Tales • Kindle & Paperback",
-        title: "Grandma's Famous Tales: Timeless Tales of Wisdom, Courage & Kindness",
-        subtitle: 'Little Stories. Big Lessons. Lifelong Values.',
-        description: 'Heartwarming illustrated moral fables crafted to build reading fluency, empathy, and timeless values in young learners.',
-        cover: '/assets/books/B0GX3B67JR.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/71PdDEfptoL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0GX3B67JR'
-      },
-      {
-        id: 'B0HH45CDZM',
-        category: 'folklore',
-        genreLabel: "Children's Tales & Folklore",
-        badge: 'The Reminiscing Folklore • Book 7',
-        title: 'Beautiful Tezimola',
-        subtitle: 'Classic Assamese & Indian Folklore Retold',
-        description: 'Beloved traditional folklore retold with warmth and vivid storytelling for young readers.',
-        cover: '/assets/books/B0HH45CDZM.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/81f6A1FSf4L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HH45CDZM'
-      },
-      {
-        id: 'B0HGZ2MNH2',
-        category: 'folklore',
-        genreLabel: "Children's Tales & Folklore",
-        badge: 'The Reminiscing Folklore • Book 6',
-        title: 'The Girl with the Forest Friends',
-        subtitle: 'The Reminiscing Folklore Series',
-        description: 'An enchanting folklore tale celebrating friendship with nature and kindness.',
-        cover: '/assets/books/B0HGZ2MNH2.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/71Hxa+ZK4NL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HGZ2MNH2'
-      },
-      {
-        id: 'B0HGYSW99D',
-        category: 'folklore',
-        genreLabel: "Children's Tales & Folklore",
-        badge: 'The Reminiscing Folklore • Book 5',
-        title: "The Old Soldier's Lantern",
-        subtitle: 'The Reminiscing Folklore Series',
-        description: 'A timeless story of resilience, wisdom, and guiding light.',
-        cover: '/assets/books/B0HGYSW99D.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/71mJsCqlTxL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HGYSW99D'
-      },
-      {
-        id: 'B0HGRTW2G8',
-        category: 'folklore',
-        genreLabel: "Children's Tales & Folklore",
-        badge: 'The Reminiscing Folklore • Book 4',
-        title: "The Snow Gardener's Gift",
-        subtitle: 'The Reminiscing Folklore Series',
-        description: 'A gentle tale of generosity, patience, and wonder.',
-        cover: '/assets/books/B0HGRTW2G8.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/71mf89c4qzL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HGRTW2G8'
-      },
-      {
-        id: 'B0HJ3NJJN9',
-        category: 'fiction',
-        genreLabel: 'Adventure Fiction',
-        badge: 'The Sunken Throne • Act I',
-        title: 'The Sunken Throne - I: Act One - The Discovery',
-        subtitle: 'Adventure Fiction Series',
-        description: 'The opening act of The Sunken Throne adventure trilogy—mystery, courage, and high-seas discovery.',
-        cover: '/assets/books/B0HJ3NJJN9.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/81RSMlf5qbL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HJ3NJJN9'
-      },
-      {
-        id: 'B0HJNXZ7C6',
-        category: 'fiction',
-        genreLabel: 'Adventure Fiction',
-        badge: 'The Sunken Throne • Act II',
-        title: 'The Sunken Throne - II: Act Two - The Throne',
-        subtitle: 'Adventure Fiction Series',
-        description: 'The second thrilling installment of The Sunken Throne trilogy as hidden secrets come to light.',
-        cover: '/assets/books/B0HJNXZ7C6.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/81buj+IwQ3L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HJNXZ7C6'
-      },
-      {
-        id: 'B0HJWXQQMY',
-        category: 'fiction',
-        genreLabel: 'Adventure Fiction',
-        badge: 'The Sunken Throne • Act III',
-        title: 'The Sunken Throne: Act III - The Throne Defended',
-        subtitle: 'Adventure Fiction Series Finale',
-        description: 'The epic conclusion to The Sunken Throne trilogy.',
-        cover: '/assets/books/B0HJWXQQMY.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/81VkbJHhorL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HJWXQQMY'
-      },
-      {
-        id: 'B0HRG8W18H',
-        category: 'science',
-        genreLabel: 'Science & Knowledge',
-        badge: 'Pictorial Science • Kindle & Paperback',
-        title: 'Dinosaurs World: A Pictorial Book of Knowledge',
-        subtitle: 'Written & Illustrated by Abhijit Kumar Misra',
-        description: 'An illustrated journey through prehistoric species, habitats, and scientific facts for curious students.',
-        cover: '/assets/books/B0HRG8W18H.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/81wQWoXNS5L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HRG8W18H'
-      },
-      {
-        id: 'B0HPPTRYCW',
-        category: 'tech',
-        genreLabel: 'Computer Science & Design',
-        badge: 'Computer Science • Kindle & Paperback',
-        title: 'PROGRAMMING FUNDAMENTALS: The Basics of Computer Language',
-        subtitle: 'Core Programming Logic & Concepts',
-        description: 'Step-by-step introduction to computer languages, syntax, and logical problem solving for beginners and students.',
-        cover: '/assets/books/B0HPPTRYCW.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/71BsMJPbOGL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HPPTRYCW'
-      },
-      {
-        id: 'B0HNT2W6VC',
-        category: 'tech',
-        genreLabel: 'Computer Science & Design',
-        badge: 'Software Engineering • Kindle & Paperback',
-        title: 'ADVANCED JAVA: A Practical Guide',
-        subtitle: 'Collections, Generics, Lambdas, JSP, Spring & JDBC',
-        description: 'Comprehensive practical guide to modern enterprise Java development, frameworks, and backend architecture.',
-        cover: '/assets/books/B0HNT2W6VC.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/61vB-kL4n8L._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HNT2W6VC'
-      },
-      {
-        id: 'B0HNTB3ZBM',
-        category: 'tech',
-        genreLabel: 'Computer Science & Design',
-        badge: 'Computer Science • Kindle Edition',
-        title: 'Operating System - Advanced Study',
-        subtitle: 'System Architecture & Concurrency Concepts',
-        description: 'In-depth study of operating system internals, process scheduling, memory management, and file systems.',
-        cover: '/assets/books/B0HNTB3ZBM.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/7165W80oefL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HNTB3ZBM'
-      },
-      {
-        id: 'B0HQJGR5MD',
-        category: 'tech',
-        genreLabel: 'Computer Science & Design',
-        badge: 'The Magic of Photoshop • Book 1 of 2',
-        title: 'Advanced Colouring Technique in Adobe Photoshop',
-        subtitle: 'Colouring Black & White Photographs',
-        description: 'Master professional photo restoration and realistic colourisation workflows in Adobe Photoshop.',
-        cover: '/assets/books/B0HQJGR5MD.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/819k6YGgNVL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HQJGR5MD'
-      },
-      {
-        id: 'B0GX2TM5B8',
-        category: 'tech',
-        genreLabel: 'Computer Science & Design',
-        badge: 'The Magic of Photoshop • Book 2 of 2',
-        title: 'Displacement Mapping Technique with Ripple Effect in Adobe Photoshop',
-        subtitle: 'Realistic Water Reflection & Ripple Effects',
-        description: 'Step-by-step advanced image editing tutorial for creating realistic water reflections and displacement maps.',
-        cover: '/assets/books/B0GX2TM5B8.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/81S-s4tWZqL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0GX2TM5B8'
-      },
-      {
-        id: 'B0HPCPXW3Q',
-        category: 'commerce-wellness',
-        genreLabel: 'Commerce & Wellness',
-        badge: 'Commerce & Finance • Second Edition',
-        title: 'Book-keeping: The Fundamentals of Book-keeping (Second Edition)',
-        subtitle: 'Core Accounting Principles & Ledgers',
-        description: 'Clear, structured guide to double-entry book-keeping, journals, ledgers, and financial statements.',
-        cover: '/assets/books/B0HPCPXW3Q.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/613Xhpyw+eL._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HPCPXW3Q'
-      },
-      {
-        id: 'B0HM2XN8TN',
-        category: 'commerce-wellness',
-        genreLabel: 'Commerce & Wellness',
-        badge: 'Health & Wellness • Kindle & Paperback',
-        title: 'THE FOUR PILLARS OF YOGA',
-        subtitle: 'Science, History & Practice for Strength, Immunity & Peace',
-        description: 'An international guide connecting classical yoga philosophy with practical daily routines for strength and mindfulness.',
-        cover: '/assets/books/B0HM2XN8TN.jpg',
-        amazonCover: 'https://m.media-amazon.com/images/I/71bqvWHnqML._AC_CR0%2C0%2C0%2C0_SY315_.jpg',
-        amazonKdpUrl: 'https://www.amazon.com/dp/B0HM2XN8TN'
-      }
-    ];
+    // Digital Library & Bookstore state (loaded from /js/booksCatalog.js)
+    this.libraryBooks = Array.isArray(window.TALENTHUNT_BOOKS) ? window.TALENTHUNT_BOOKS : [];
     this.activeLibraryCategory = 'all';
     this.activeBookstoreGenre = 'all';
 
@@ -2171,26 +1978,53 @@ class App {
       btn.disabled = true;
     }
     try {
-      const res = await window.api.enrolCourse(courseId);
-      if (res && res.enrolments) {
-        this.userEnrolments = new Set(res.enrolments);
-      } else {
-        this.userEnrolments.add(courseId);
-      }
-      document.getElementById('course-enrol-modal')?.close();
-      this.updateGradeSwitcherOptions();
-      if (this.studentSubView === 'famous-tales') {
-        this.renderFamousTales();
-      }
-      await this.loadCockpitSubjects(this.selectedGrade);
+      const order = await window.api.createUnlockOrder('course', courseId, this.selectedGrade);
 
-      if (window.soundFX) window.soundFX.playFanfare();
-      const friendlyName = courseId.startsWith('class-')
-        ? `Class ${courseId.replace('class-', '')}`
-        : (courseId === 'vedic-maths' ? 'Vedic Mathematics Academy' : 'English Grammar Masterclass');
-      alert(`🎉 Congratulations! You have successfully enrolled in ${friendlyName}. Full access is now unlocked!`);
+      const finalizeUnlock = async (payResp = {}) => {
+        const res = await window.api.verifyUnlock({
+          razorpay_order_id: order.order_id,
+          razorpay_payment_id: payResp.razorpay_payment_id,
+          razorpay_signature: payResp.razorpay_signature
+        });
+        if (res && res.enrolments) {
+          this.userEnrolments = new Set(res.enrolments);
+        } else {
+          this.userEnrolments.add(courseId);
+        }
+        document.getElementById('course-enrol-modal')?.close();
+        this.updateGradeSwitcherOptions();
+        if (this.studentSubView === 'famous-tales') {
+          this.renderFamousTales();
+        }
+        await this.loadCockpitSubjects(this.selectedGrade);
+
+        if (window.soundFX) window.soundFX.playFanfare();
+        const friendlyName = courseId.startsWith('class-')
+          ? `Class ${courseId.replace('class-', '')}`
+          : (courseId === 'vedic-maths' ? 'Vedic Mathematics Academy' : 'English Grammar Masterclass');
+        alert(`🎉 Payment verified (₹${order.amount_inr})! ${friendlyName} is now unlocked!`);
+      };
+
+      if (order.mode === 'live' && typeof window.Razorpay === 'function' && order.key_id) {
+        const rzp = new window.Razorpay({
+          key: order.key_id,
+          amount: order.amount_paise,
+          currency: order.currency,
+          name: 'Talent Hunt',
+          description: order.label,
+          order_id: order.order_id,
+          handler: async (response) => {
+            await finalizeUnlock(response);
+          }
+        });
+        rzp.open();
+      } else {
+        const ok = window.confirm(`Sandbox Checkout:\nUnlock ${order.label} for ₹${order.amount_inr}?`);
+        if (!ok) return;
+        await finalizeUnlock({});
+      }
     } catch (err) {
-      alert(err.message || 'Failed to complete enrolment. Please try again.');
+      alert(err.message || 'Failed to complete unlock payment. Please try again.');
     } finally {
       if (btn) {
         btn.innerHTML = originalText;
@@ -4567,6 +4401,159 @@ class App {
 
       if (qualGroup) qualGroup.style.display = 'none';
     }
+    this.updateRegistrationPlatformFee();
+  }
+
+  resetEmailVerificationState() {
+    this.regEmailVerificationToken = null;
+    this.regPlatformPaymentToken = null;
+    const otpStatus = document.getElementById('reg-otp-status');
+    if (otpStatus) otpStatus.innerHTML = '';
+    const feeStatus = document.getElementById('reg-platform-fee-status');
+    if (feeStatus) {
+      feeStatus.textContent = 'Pending payment';
+      feeStatus.style.color = '#b45309';
+    }
+  }
+
+  getSelectedPlatformFeeInr() {
+    if (this.regUserType === 'other') return 10;
+    const divVal = document.getElementById('reg-class-div')?.value || 'Class 3';
+    const m = String(divVal).match(/\d+/);
+    const grade = m ? parseInt(m[0], 10) : 3;
+    if (grade >= 9) return 20;
+    if (grade >= 6) return 15;
+    return 10;
+  }
+
+  updateRegistrationPlatformFee() {
+    const amt = this.getSelectedPlatformFeeInr();
+    const badge = document.getElementById('reg-platform-fee-badge');
+    const btnAmt = document.getElementById('reg-platform-fee-btn-amt');
+    if (badge) badge.textContent = `₹${amt}`;
+    if (btnAmt) btnAmt.textContent = `₹${amt}`;
+    // If fee tier changed after payment, reset payment token if paid amount is insufficient
+    if (this.regPlatformPaidAmount && this.regPlatformPaidAmount < amt) {
+      this.regPlatformPaymentToken = null;
+      const feeStatus = document.getElementById('reg-platform-fee-status');
+      if (feeStatus) {
+        feeStatus.textContent = `Tier changed to ₹${amt} — please pay updated fee`;
+        feeStatus.style.color = '#b45309';
+      }
+    }
+  }
+
+  async sendRegistrationOtp() {
+    const email = (document.getElementById('reg-email')?.value || '').trim();
+    const statusEl = document.getElementById('reg-otp-status');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (statusEl) {
+        statusEl.style.color = '#dc2626';
+        statusEl.textContent = 'Please enter a valid email address first.';
+      }
+      return;
+    }
+    try {
+      if (statusEl) {
+        statusEl.style.color = '#17477f';
+        statusEl.textContent = 'Sending verification OTP...';
+      }
+      const res = await window.api.sendEmailOtp(email);
+      if (statusEl) {
+        statusEl.style.color = '#0f766e';
+        statusEl.innerHTML = res.dev_preview_otp
+          ? `✅ ${res.message} <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:6px;margin-left:6px;">Dev OTP: <strong>${res.dev_preview_otp}</strong></span>`
+          : `✅ ${res.message}`;
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.style.color = '#dc2626';
+        statusEl.textContent = err.message || 'Failed to send OTP.';
+      }
+    }
+  }
+
+  async verifyRegistrationOtp() {
+    const email = (document.getElementById('reg-email')?.value || '').trim();
+    const otp = (document.getElementById('reg-email-otp')?.value || '').trim();
+    const statusEl = document.getElementById('reg-otp-status');
+    if (!email || !otp) {
+      if (statusEl) {
+        statusEl.style.color = '#dc2626';
+        statusEl.textContent = 'Enter both your email and the 6-digit OTP code.';
+      }
+      return;
+    }
+    try {
+      const res = await window.api.verifyEmailOtp(email, otp);
+      this.regEmailVerificationToken = res.email_verification_token;
+      if (statusEl) {
+        statusEl.style.color = '#15803d';
+        statusEl.textContent = '✓ Email verified successfully!';
+      }
+      if (window.soundFX) window.soundFX.playCorrect();
+    } catch (err) {
+      this.regEmailVerificationToken = null;
+      if (statusEl) {
+        statusEl.style.color = '#dc2626';
+        statusEl.textContent = err.message || 'Invalid OTP code.';
+      }
+    }
+  }
+
+  async payRegistrationPlatformFee() {
+    const feeStatus = document.getElementById('reg-platform-fee-status');
+    if (!this.regEmailVerificationToken) {
+      this.showRegMsg('Please verify your email with the OTP code before paying the Platform Fee.', 'error');
+      return;
+    }
+    const classDivision = document.getElementById('reg-class-div')?.value || 'Class 3';
+    try {
+      const order = await window.api.createPlatformFeeOrder({
+        email_verification_token: this.regEmailVerificationToken,
+        user_type: this.regUserType,
+        class_division: classDivision
+      });
+
+      const completeVerify = async (payResp = {}) => {
+        const verified = await window.api.verifyPlatformFee({
+          razorpay_order_id: order.order_id,
+          razorpay_payment_id: payResp.razorpay_payment_id,
+          razorpay_signature: payResp.razorpay_signature,
+          email_verification_token: this.regEmailVerificationToken
+        });
+        this.regPlatformPaymentToken = verified.platform_payment_token;
+        this.regPlatformPaidAmount = verified.amount_inr;
+        if (feeStatus) {
+          feeStatus.style.color = '#15803d';
+          feeStatus.textContent = `✓ Paid ₹${verified.amount_inr} (${order.mode === 'live' ? 'Razorpay' : 'Sandbox'})`;
+        }
+        if (window.soundFX) window.soundFX.playFanfare();
+      };
+
+      if (order.mode === 'live' && typeof window.Razorpay === 'function' && order.key_id) {
+        const rzp = new window.Razorpay({
+          key: order.key_id,
+          amount: order.amount_paise,
+          currency: order.currency,
+          name: 'Talent Hunt',
+          description: `Mandatory Platform Registration Fee (${order.tier_label})`,
+          order_id: order.order_id,
+          handler: async (response) => {
+            await completeVerify(response);
+          }
+        });
+        rzp.open();
+      } else {
+        const ok = window.confirm(
+          `Sandbox Checkout:\nPay mandatory Platform Registration Fee of ₹${order.amount_inr} (${order.tier_label})?`
+        );
+        if (!ok) return;
+        await completeVerify({});
+      }
+    } catch (err) {
+      this.showRegMsg(err.message || 'Platform fee payment failed.', 'error');
+    }
   }
 
   async handleRegistration(event) {
@@ -4626,6 +4613,17 @@ class App {
       return;
     }
 
+    if (!this.regEmailVerificationToken) {
+      this.showRegMsg('Please verify your Email ID using the 6-digit OTP code before registering.', 'error');
+      return;
+    }
+
+    if (!this.regPlatformPaymentToken) {
+      const amt = this.getSelectedPlatformFeeInr();
+      this.showRegMsg(`Please pay the mandatory Platform Registration Fee of ₹${amt} before completing registration.`, 'error');
+      return;
+    }
+
     const payload = {
       user_type: this.regUserType,
       first_name: firstName,
@@ -4639,7 +4637,9 @@ class App {
       pin,
       address_details: addressDetails,
       security_city: secCity,
-      security_pet: secPet
+      security_pet: secPet,
+      email_verification_token: this.regEmailVerificationToken,
+      platform_payment_token: this.regPlatformPaymentToken
     };
 
     if (this.regUserType === 'student') {
@@ -4667,6 +4667,7 @@ class App {
         'success'
       );
       document.getElementById('registration-form').reset();
+      this.resetEmailVerificationState();
       this.initCountryDropdown();
       this.setRegistrationType('student');
 

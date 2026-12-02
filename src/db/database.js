@@ -397,11 +397,39 @@ async function initSchema() {
         user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
         course_id TEXT NOT NULL,
         course_type TEXT DEFAULT 'class_suite',
+        scope TEXT DEFAULT 'course',
         status TEXT DEFAULT 'active',
         enrolled_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
         expires_at TIMESTAMP WITH TIME ZONE
       );
       CREATE INDEX IF NOT EXISTS idx_user_enrolments_user ON user_enrolments(user_id);
+
+      CREATE TABLE IF NOT EXISTS email_otps (
+        id TEXT PRIMARY KEY,
+        email TEXT NOT NULL,
+        otp_hash TEXT NOT NULL,
+        expires_at TIMESTAMP WITH TIME ZONE NOT NULL,
+        attempts INTEGER DEFAULT 0,
+        verified INTEGER DEFAULT 0,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_email_otps_email ON email_otps(email);
+
+      CREATE TABLE IF NOT EXISTS payments (
+        id TEXT PRIMARY KEY,
+        user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        email TEXT,
+        payment_type TEXT NOT NULL,
+        item_id TEXT NOT NULL,
+        amount_inr INTEGER NOT NULL,
+        currency TEXT DEFAULT 'INR',
+        razorpay_order_id TEXT,
+        razorpay_payment_id TEXT,
+        razorpay_signature TEXT,
+        status TEXT DEFAULT 'created',
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_payments_order ON payments(razorpay_order_id);
 
       -- Safe column additions for PostgreSQL
       ALTER TABLE users ADD COLUMN IF NOT EXISTS target_olympiad TEXT;
@@ -413,6 +441,11 @@ async function initSchema() {
       ALTER TABLE users ADD COLUMN IF NOT EXISTS streak_last_date TEXT;
       ALTER TABLE users ADD COLUMN IF NOT EXISTS parent_notification_enabled INTEGER DEFAULT 1;
       ALTER TABLE users ADD COLUMN IF NOT EXISTS admin_visible_pwd TEXT;
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified INTEGER DEFAULT 0;
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS platform_fee_paid INTEGER DEFAULT 0;
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS platform_fee_amount INTEGER DEFAULT 0;
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS platform_payment_id TEXT;
+      ALTER TABLE user_enrolments ADD COLUMN IF NOT EXISTS scope TEXT DEFAULT 'course';
 
       ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS integrity_score INTEGER DEFAULT 100;
       ALTER TABLE quiz_attempts ADD COLUMN IF NOT EXISTS tab_switches INTEGER DEFAULT 0;
@@ -590,12 +623,41 @@ async function initSchema() {
         user_id INTEGER NOT NULL,
         course_id TEXT NOT NULL,
         course_type TEXT DEFAULT 'class_suite',
+        scope TEXT DEFAULT 'course',
         status TEXT DEFAULT 'active',
         enrolled_at TEXT DEFAULT (datetime('now')),
         expires_at TEXT,
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
       );
       CREATE INDEX IF NOT EXISTS idx_user_enrolments_user ON user_enrolments(user_id);
+
+      CREATE TABLE IF NOT EXISTS email_otps (
+        id TEXT PRIMARY KEY,
+        email TEXT NOT NULL,
+        otp_hash TEXT NOT NULL,
+        expires_at TEXT NOT NULL,
+        attempts INTEGER DEFAULT 0,
+        verified INTEGER DEFAULT 0,
+        created_at TEXT DEFAULT (datetime('now'))
+      );
+      CREATE INDEX IF NOT EXISTS idx_email_otps_email ON email_otps(email);
+
+      CREATE TABLE IF NOT EXISTS payments (
+        id TEXT PRIMARY KEY,
+        user_id INTEGER,
+        email TEXT,
+        payment_type TEXT NOT NULL,
+        item_id TEXT NOT NULL,
+        amount_inr INTEGER NOT NULL,
+        currency TEXT DEFAULT 'INR',
+        razorpay_order_id TEXT,
+        razorpay_payment_id TEXT,
+        razorpay_signature TEXT,
+        status TEXT DEFAULT 'created',
+        created_at TEXT DEFAULT (datetime('now')),
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_payments_order ON payments(razorpay_order_id);
     `);
 
     // Column migrations for SQLite
@@ -625,7 +687,11 @@ async function initSchema() {
       "academic_weaknesses TEXT",
       "streak_last_date TEXT",
       "parent_notification_enabled INTEGER DEFAULT 1",
-      "admin_visible_pwd TEXT"
+      "admin_visible_pwd TEXT",
+      "email_verified INTEGER DEFAULT 0",
+      "platform_fee_paid INTEGER DEFAULT 0",
+      "platform_fee_amount INTEGER DEFAULT 0",
+      "platform_payment_id TEXT"
     ];
 
     for (const col of extraCols) {
@@ -636,6 +702,14 @@ async function initSchema() {
         if (!err.message || !err.message.includes('duplicate column name')) {
           console.warn(`[SQLite Migration] Unexpected error adding column "${col}":`, err.message);
         }
+      }
+    }
+
+    try {
+      await runSqliteExec(`ALTER TABLE user_enrolments ADD COLUMN scope TEXT DEFAULT 'course';`);
+    } catch (err) {
+      if (!err.message || !err.message.includes('duplicate column name')) {
+        console.warn(`[SQLite Migration] Unexpected error adding scope to user_enrolments:`, err.message);
       }
     }
 

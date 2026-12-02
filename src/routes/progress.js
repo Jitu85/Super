@@ -472,8 +472,8 @@ router.get('/my-certificate', requireRegisteredUser, async (req, res) => {
   }
 });
 
-// 7. Get Certificate by ID or Attempt ID
-router.get('/certificate/:attemptId', async (req, res) => {
+// 7. Get Certificate by ID or Attempt ID (Authenticated owner or admin only)
+router.get('/certificate/:attemptId', requireRegisteredUser, async (req, res) => {
   try {
     const { attemptId } = req.params;
     const cert = await dbAdapter.queryOne(
@@ -483,6 +483,10 @@ router.get('/certificate/:attemptId', async (req, res) => {
 
     if (!cert) {
       return res.status(404).json({ error: 'Certificate not found' });
+    }
+
+    if (cert.user_id !== req.user.id && !req.user.is_admin) {
+      return res.status(403).json({ error: 'Access denied to this certificate.' });
     }
 
     res.json({ certificate: cert });

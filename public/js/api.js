@@ -443,6 +443,53 @@ class ApiClient {
   async getRecentMistakes() {
     return this.request('/api/quiz/mistakes/recent');
   }
+
+  async sendEmailOtp(email) {
+    return this.request('/api/auth/send-email-otp', {
+      method: 'POST',
+      body: JSON.stringify({ email })
+    });
+  }
+
+  async verifyEmailOtp(email, otp) {
+    return this.request('/api/auth/verify-email-otp', {
+      method: 'POST',
+      body: JSON.stringify({ email, otp })
+    });
+  }
+
+  async getPricing(params = {}) {
+    const q = new URLSearchParams(params).toString();
+    return this.request(`/api/payments/pricing${q ? `?${q}` : ''}`);
+  }
+
+  async createPlatformFeeOrder(payload) {
+    return this.request('/api/payments/platform-fee/create-order', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  }
+
+  async verifyPlatformFee(payload) {
+    return this.request('/api/payments/platform-fee/verify', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  }
+
+  async createUnlockOrder(itemType, itemId, grade) {
+    return this.request('/api/payments/unlock/create-order', {
+      method: 'POST',
+      body: JSON.stringify({ item_type: itemType, item_id: itemId, grade })
+    });
+  }
+
+  async verifyUnlock(payload) {
+    return this.request('/api/payments/unlock/verify', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  }
 }
 
 window.api = new ApiClient();

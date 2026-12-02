@@ -739,16 +739,40 @@ describe('Security Remediation Suite', () => {
         const express = require('express');
         const { initSchema, dbAdapter } = require('./src/db/database');
         const authRoutes = require('./src/routes/auth');
+        const paymentRoutes = require('./src/routes/payments');
 
         async function run() {
           await initSchema();
           const app = express();
           app.use(express.json());
           app.use('/api/auth', authRoutes);
+          app.use('/api/payments', paymentRoutes);
 
           const server = app.listen(0, '127.0.0.1', async () => {
             const port = server.address().port;
             const url = 'http://127.0.0.1:' + port;
+
+            // 0. Verify email OTP and pay mandatory platform fee
+            const otpSend = await fetch(url + '/api/auth/send-email-otp', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: 'test_student_reg@example.com' })
+            }).then(r => r.json());
+            const otpVer = await fetch(url + '/api/auth/verify-email-otp', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: 'test_student_reg@example.com', otp: otpSend.dev_preview_otp })
+            }).then(r => r.json());
+            const platOrder = await fetch(url + '/api/payments/platform-fee/create-order', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email_verification_token: otpVer.email_verification_token, user_type: 'student', class_division: '3-A' })
+            }).then(r => r.json());
+            const platVer = await fetch(url + '/api/payments/platform-fee/verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ razorpay_order_id: platOrder.order_id, email_verification_token: otpVer.email_verification_token })
+            }).then(r => r.json());
 
             // 1. Register student
             const regRes = await fetch(url + '/api/auth/register', {
@@ -773,7 +797,9 @@ describe('Security Remediation Suite', () => {
                 qualification: 'Primary',
                 security_city: 'Delhi',
                 security_pet: 'Buddy',
-                avatar: 'tiger'
+                avatar: 'tiger',
+                email_verification_token: otpVer.email_verification_token,
+                platform_payment_token: platVer.platform_payment_token
               })
             });
 

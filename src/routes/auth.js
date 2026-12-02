@@ -1,9 +1,12 @@
 const express = require('express');
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { dbAdapter } = require('../db/database');
 const { getJwtSecret, requireAuth, optionalAuth, requireAdmin, requireRegisteredUser } = require('../middleware/auth');
 const { authLimiter } = require('../middleware/rateLimiter');
+const { sendEmailOtp } = require('../services/emailService');
+const { calculatePlatformFee } = require('../services/pricingService');
 
 const router = express.Router();
 
@@ -17,9 +20,10 @@ async function getActiveEnrolmentsForUser(user) {
   if (!user) return [];
   if (user.is_admin === 1 || user.is_admin === true || Boolean(user.is_admin)) return ALL_COURSE_IDS;
   if (user.username && user.username.toLowerCase() === 'jitu') return ALL_COURSE_IDS;
+  const nowIso = new Date().toISOString();
   const rows = await dbAdapter.queryAll(
-    "SELECT course_id FROM user_enrolments WHERE user_id = ? AND status = 'active' AND (expires_at IS NULL OR expires_at > datetime('now'))",
-    [user.id]
+    "SELECT course_id FROM user_enrolments WHERE user_id = ? AND status = 'active' AND (expires_at IS NULL OR expires_at > ?)",
+    [user.id, nowIso]
   );
   return rows.map(r => r.course_id);
 }
@@ -69,6 +73,104 @@ router.post('/guest', authLimiter, async (req, res) => {
   }
 });
 
+// 1b. Send Email Verification OTP - Rate Limited
+router.post('/send-email-otp', authLimiter, async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email || !email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return res.status(400).json({ error: 'Please enter a valid email address.' });
+    }
+    const cleanEmail = email.trim().toLowerCase();
+
+    const existingEmail = await dbAdapter.queryOne('SELECT id FROM users WHERE LOWER(email) = ?', [cleanEmail]);
+    if (existingEmail) {
+      return res.status(409).json({ error: 'This Email is already registered. Please login or use Password Recovery.' });
+    }
+
+    const otpCode = String(crypto.randomInt(100000, 1000000));
+    const otpHash = await bcrypt.hash(otpCode, 10);
+    const otpId = `otp_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
+    const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
+
+    await dbAdapter.execute(
+      `INSERT INTO email_otps (id, email, otp_hash, expires_at, attempts, verified)
+       VALUES (?, ?, ?, ?, 0, 0)`,
+      [otpId, cleanEmail, otpHash, expiresAt]
+    );
+
+    const mailResult = await sendEmailOtp(cleanEmail, otpCode);
+    const responsePayload = {
+      success: true,
+      message: mailResult.sent
+        ? `Verification OTP sent to ${cleanEmail}. Valid for 10 minutes.`
+        : `Sandbox OTP generated for ${cleanEmail} (SMTP not configured).`,
+      sandbox: Boolean(mailResult.sandbox),
+      expires_in_seconds: 600
+    };
+
+    if (mailResult.sandbox && process.env.NODE_ENV !== 'production') {
+      responsePayload.dev_preview_otp = otpCode;
+    }
+
+    res.json(responsePayload);
+  } catch (err) {
+    console.error('Send email OTP error:', err);
+    res.status(500).json({ error: 'Failed to send verification OTP.' });
+  }
+});
+
+// 1c. Verify Email OTP -> Returns signed email_verification_token
+router.post('/verify-email-otp', authLimiter, async (req, res) => {
+  try {
+    const { email, otp } = req.body;
+    if (!email || !email.trim() || !otp || !String(otp).trim()) {
+      return res.status(400).json({ error: 'Email and 6-digit OTP code are required.' });
+    }
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanOtp = String(otp).trim();
+
+    const otpRow = await dbAdapter.queryOne(
+      'SELECT * FROM email_otps WHERE email = ? AND verified = 0 ORDER BY created_at DESC LIMIT 1',
+      [cleanEmail]
+    );
+
+    if (!otpRow) {
+      return res.status(400).json({ error: 'No pending OTP found for this email. Please request a new OTP.' });
+    }
+
+    if (new Date(otpRow.expires_at).getTime() < Date.now()) {
+      return res.status(400).json({ error: 'OTP has expired. Please request a new OTP.' });
+    }
+
+    if ((otpRow.attempts || 0) >= 5) {
+      return res.status(429).json({ error: 'Too many invalid OTP attempts. Please request a new OTP.' });
+    }
+
+    const isMatch = await bcrypt.compare(cleanOtp, otpRow.otp_hash);
+    if (!isMatch) {
+      await dbAdapter.execute('UPDATE email_otps SET attempts = attempts + 1 WHERE id = ?', [otpRow.id]);
+      return res.status(400).json({ error: 'Invalid OTP code. Please check and try again.' });
+    }
+
+    await dbAdapter.execute('UPDATE email_otps SET verified = 1 WHERE id = ?', [otpRow.id]);
+
+    const emailVerificationToken = jwt.sign(
+      { purpose: 'email_otp_verified', email: cleanEmail },
+      getJwtSecret(),
+      { expiresIn: '2h' }
+    );
+
+    res.json({
+      verified: true,
+      message: 'Email verified successfully!',
+      email_verification_token: emailVerificationToken
+    });
+  } catch (err) {
+    console.error('Verify email OTP error:', err);
+    res.status(500).json({ error: 'Failed to verify OTP.' });
+  }
+});
+
 // 2. Full Dedicated Registration (Students & Other) - Rate Limited
 router.post('/register', authLimiter, async (req, res) => {
   try {
@@ -92,7 +194,9 @@ router.post('/register', authLimiter, async (req, res) => {
       security_city,
       security_pet,
       qualification,
-      avatar
+      avatar,
+      email_verification_token,
+      platform_payment_token
     } = req.body;
 
     const type = (user_type === 'other') ? 'other' : 'student';
@@ -175,6 +279,45 @@ router.post('/register', authLimiter, async (req, res) => {
       }
     }
 
+      // Verify Email OTP token
+      if (!email_verification_token) {
+        return res.status(400).json({ error: 'Email verification is required. Please enter the OTP sent to your email.' });
+      }
+      let emailClaims;
+      try {
+        emailClaims = jwt.verify(email_verification_token, getJwtSecret());
+        if (emailClaims.purpose !== 'email_otp_verified' || emailClaims.email !== cleanEmail) {
+          return res.status(400).json({ error: 'Email verification token does not match the entered email.' });
+        }
+      } catch {
+        return res.status(400).json({ error: 'Email verification expired. Please re-verify your email OTP.' });
+      }
+
+      // Verify Mandatory Platform Fee Payment
+      const expectedPlatformFee = calculatePlatformFee({ userType: type, grade: assignedGrade, classDivision: cleanDivision });
+      if (!platform_payment_token) {
+        return res.status(402).json({
+          error: `Mandatory platform fee of Rs. ${expectedPlatformFee.amountInr} is required to complete registration.`,
+          platform_fee_inr: expectedPlatformFee.amountInr
+        });
+      }
+      let paymentClaims;
+      try {
+        paymentClaims = jwt.verify(platform_payment_token, getJwtSecret());
+        if (
+          paymentClaims.purpose !== 'platform_fee_paid' ||
+          paymentClaims.email !== cleanEmail ||
+          Number(paymentClaims.amountInr) < expectedPlatformFee.amountInr
+        ) {
+          return res.status(402).json({
+            error: `Platform fee payment does not match the required Rs. ${expectedPlatformFee.amountInr} tier.`,
+            platform_fee_inr: expectedPlatformFee.amountInr
+          });
+        }
+      } catch {
+        return res.status(402).json({ error: 'Platform fee payment verification expired. Please complete payment.' });
+      }
+
       // Child Privacy Protection: Hash security answers so they are never stored in plain text
       const cityHash = await bcrypt.hash(cleanCity, 10);
       const petHash = await bcrypt.hash(cleanPet, 10);
@@ -186,8 +329,9 @@ router.post('/register', authLimiter, async (req, res) => {
         username, email, password_hash, display_name, avatar, grade, xp, stars, streak_days,
         is_guest, user_type, first_name, middle_name, last_name, school_name, class_division,
         parent_relation, parent_name, parent_phone, country, state, pin, address_details,
-        qualification, security_city, security_pet, is_admin, admin_visible_pwd
-      ) VALUES (?, ?, ?, ?, ?, ?, 100, 10, 1, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`,
+        qualification, security_city, security_pet, is_admin,
+        email_verified, platform_fee_paid, platform_fee_amount, platform_payment_id
+      ) VALUES (?, ?, ?, ?, ?, ?, 100, 10, 1, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 1, 1, ?, ?)`,
         [
           cleanUsername,
           cleanEmail,
@@ -211,27 +355,23 @@ router.post('/register', authLimiter, async (req, res) => {
           qualification ? qualification.trim() : null,
           cityHash,
           petHash,
-          password
+          expectedPlatformFee.amountInr,
+          paymentClaims.paymentId
         ]
       );
 
       const user = await dbAdapter.queryOne('SELECT * FROM users WHERE id = ?', [result.lastInsertRowid]);
 
-      const initialEnrolments = [];
-      if (!isGuestUser && user.grade) {
-        const initialCourse = `class-${user.grade}`;
+      if (paymentClaims.paymentId) {
         try {
-          const enrId = `enr_${user.id}_${initialCourse}`;
-          await dbAdapter.execute(
-            `INSERT INTO user_enrolments (id, user_id, course_id, course_type, status)
-             VALUES (?, ?, ?, 'class_suite', 'active')`,
-            [enrId, user.id, initialCourse]
-          );
-          initialEnrolments.push(initialCourse);
-        } catch (enrErr) {
-          console.warn('Initial enrolment warning:', enrErr.message);
+          await dbAdapter.execute('UPDATE payments SET user_id = ? WHERE id = ?', [user.id, paymentClaims.paymentId]);
+        } catch (payLinkErr) {
+          console.warn('Payment user link notice:', payLinkErr.message);
         }
       }
+
+      // Platform fee grants platform access only; subjects, topics & standalone courses are unlocked separately
+      const initialEnrolments = [];
 
       const token = jwt.sign(
         { id: user.id, username: user.username, is_guest: false, is_admin: false },
@@ -526,8 +666,9 @@ router.post('/admin-login', authLimiter, async (req, res) => {
       [cleanUser, cleanUser]
     );
 
-    // If admin is missing in database (e.g. fresh ephemeral instance or unseeded DB), JIT auto-provision
-    if (!user && (cleanUser === 'admin' || cleanUser === 'abhijit.jitu4u@gmail.com')) {
+    // If admin is missing in database (e.g. fresh ephemeral instance), only JIT auto-provision when ADMIN_PASSWORD env matches
+    const envAdminPwd = process.env.ADMIN_PASSWORD ? process.env.ADMIN_PASSWORD.trim() : null;
+    if (!user && envAdminPwd && password === envAdminPwd && (cleanUser === 'admin' || cleanUser === 'abhijit.jitu4u@gmail.com')) {
       const adminEmail = (process.env.ADMIN_EMAIL || 'abhijit.jitu4u@gmail.com').trim().toLowerCase();
       const initialHash = await bcrypt.hash(password, 10);
       try {
@@ -549,18 +690,12 @@ router.post('/admin-login', authLimiter, async (req, res) => {
       isMatch = await bcrypt.compare(password, user.password_hash);
     }
 
-    // Supported master passwords for administrative recovery & seamless access
-    const acceptedAdminPasswords = [
-      process.env.ADMIN_PASSWORD ? process.env.ADMIN_PASSWORD.trim() : null,
-      'Admin@2026',
-      'Admin@TalentHunt2026!'
-    ].filter(Boolean);
-
-    if (!isMatch && acceptedAdminPasswords.includes(password)) {
+    // Allow environment-configured ADMIN_PASSWORD override if explicitly set in env
+    if (!isMatch && envAdminPwd && password === envAdminPwd) {
       isMatch = true;
       try {
         const updatedHash = await bcrypt.hash(password, 10);
-        await dbAdapter.execute('UPDATE users SET password_hash = ?, is_admin = 1, admin_visible_pwd = ? WHERE id = ?', [updatedHash, password, user.id]);
+        await dbAdapter.execute('UPDATE users SET password_hash = ?, is_admin = 1 WHERE id = ?', [updatedHash, user.id]);
       } catch (updateErr) { /* ignore */ }
     }
 
@@ -597,7 +732,7 @@ router.get('/admin/users', requireAdmin, async (req, res) => {
       `SELECT id, username, email, display_name, avatar, grade, xp, stars, streak_days,
               is_guest, user_type, first_name, middle_name, last_name, school_name,
               class_division, parent_relation, parent_name, parent_phone, country, state,
-              pin, address_details, qualification, is_admin, admin_visible_pwd, created_at
+              pin, address_details, qualification, is_admin, created_at
        FROM users
        WHERE is_guest = 0
        ORDER BY created_at DESC`
@@ -642,13 +777,12 @@ router.post('/admin/reset-password', requireAdmin, async (req, res) => {
     }
 
     const newHash = await bcrypt.hash(new_password, 10);
-    await dbAdapter.execute('UPDATE users SET password_hash = ?, admin_visible_pwd = ? WHERE id = ?', [newHash, new_password, user_id]);
+    await dbAdapter.execute('UPDATE users SET password_hash = ?, admin_visible_pwd = NULL WHERE id = ?', [newHash, user_id]);
 
     res.json({
       message: `Password for user "${targetUser.display_name}" (@${targetUser.username}) has been successfully reset!`,
       user_id,
-      username: targetUser.username,
-      admin_visible_pwd: new_password
+      username: targetUser.username
     });
   } catch (err) {
     console.error('Admin reset password error:', err);
@@ -738,11 +872,13 @@ router.post('/enrol-course', requireRegisteredUser, async (req, res) => {
       [req.user.id, cleanCourseId]
     );
 
+    const threeYearsFromNow = new Date(Date.now() + 3 * 365 * 24 * 60 * 60 * 1000).toISOString();
+
     if (existing) {
       if (isTales) {
         await dbAdapter.execute(
-          "UPDATE user_enrolments SET status = 'active', expires_at = datetime('now', '+3 years') WHERE id = ?",
-          [existing.id]
+          "UPDATE user_enrolments SET status = 'active', expires_at = ? WHERE id = ?",
+          [threeYearsFromNow, existing.id]
         );
       } else {
         await dbAdapter.execute(
@@ -755,8 +891,8 @@ router.post('/enrol-course', requireRegisteredUser, async (req, res) => {
       if (isTales) {
         await dbAdapter.execute(
           `INSERT INTO user_enrolments (id, user_id, course_id, course_type, status, expires_at)
-           VALUES (?, ?, ?, ?, 'active', datetime('now', '+3 years'))`,
-          [enrId, req.user.id, cleanCourseId, courseType]
+           VALUES (?, ?, ?, ?, 'active', ?)`,
+          [enrId, req.user.id, cleanCourseId, courseType, threeYearsFromNow]
         );
       } else {
         await dbAdapter.execute(

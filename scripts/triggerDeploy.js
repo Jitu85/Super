@@ -1,10 +1,15 @@
 /**
  * Automated Render Deployment Trigger
- * Pings the private Render Deploy Hook to immediately deploy the latest commit.
+ * Pings the private Render Deploy Hook (configured via RENDER_DEPLOY_HOOK env var) to deploy the latest commit.
  */
 const https = require('https');
+require('dotenv').config();
 
-const DEPLOY_HOOK = 'https://api.render.com/deploy/srv-dbe5a4i9lscs73a149tg?key=fCbpiJ_6fVE';
+const DEPLOY_HOOK = (process.env.RENDER_DEPLOY_HOOK || '').trim();
+if (!DEPLOY_HOOK) {
+  console.error('❌ RENDER_DEPLOY_HOOK environment variable is not set. Add it to .env or your shell environment.');
+  process.exit(1);
+}
 
 console.log('🚀 Triggering Render Deployment via private deploy hook...');
 

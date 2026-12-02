@@ -3,22 +3,60 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const express = require('express');
 const jwt = require('jsonwebtoken');
-const { dbAdapter } = require('../src/db/database');
+const { initSchema, dbAdapter } = require('../src/db/database');
 const { getJwtSecret } = require('../src/middleware/auth');
 const authRouter = require('../src/routes/auth');
 const quizRouter = require('../src/routes/quiz');
 const contentRouter = require('../src/routes/content');
+const paymentsRouter = require('../src/routes/payments');
 
 describe('Course-Wise Enrolment & Commercial Locking Security Suite', () => {
   let server;
   let baseUrl;
 
+  async function verifyEmailAndPayPlatformFee(email, classDivision = 'Class 3', userType = 'student') {
+    const otpSend = await fetch(`${baseUrl}/api/auth/send-email-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    }).then(r => r.json());
+    const otpVer = await fetch(`${baseUrl}/api/auth/verify-email-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, otp: otpSend.dev_preview_otp })
+    }).then(r => r.json());
+    const platOrder = await fetch(`${baseUrl}/api/payments/platform-fee/create-order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email_verification_token: otpVer.email_verification_token,
+        user_type: userType,
+        class_division: classDivision
+      })
+    }).then(r => r.json());
+    const platVer = await fetch(`${baseUrl}/api/payments/platform-fee/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        razorpay_order_id: platOrder.order_id,
+        email_verification_token: otpVer.email_verification_token
+      })
+    }).then(r => r.json());
+    return {
+      email_verification_token: otpVer.email_verification_token,
+      platform_payment_token: platVer.platform_payment_token,
+      platform_fee_inr: platOrder.amount_inr
+    };
+  }
+
   before(async () => {
+    await initSchema();
     const app = express();
     app.use(express.json());
     app.use('/api/auth', authRouter);
     app.use('/api/quiz', quizRouter);
     app.use('/api/content', contentRouter);
+    app.use('/api/payments', paymentsRouter);
 
     server = http.createServer(app);
     await new Promise((resolve) => server.listen(0, resolve));
@@ -32,18 +70,31 @@ describe('Course-Wise Enrolment & Commercial Locking Security Suite', () => {
     }
   });
 
-  it('should auto-enrol a new student into their registered class on registration', async () => {
+  it('should require Email OTP + tiered Platform Fee (Rs 10/15/20) on registration without auto-enrolling paid classes', async () => {
     const unique = Date.now() + Math.floor(Math.random() * 1000);
+    const email = `student${unique}@talenthunt.com`;
+    const authTokens = await verifyEmailAndPayPlatformFee(email, 'Class 5', 'student');
+    assert.equal(authTokens.platform_fee_inr, 10);
+
+    // Also verify Class 6-8 = Rs 15 and Class 9-10 = Rs 20
+    const p6 = await fetch(`${baseUrl}/api/payments/pricing?user_type=student&class_division=Class%207`).then(r => r.json());
+    const p9 = await fetch(`${baseUrl}/api/payments/pricing?user_type=student&class_division=Class%209`).then(r => r.json());
+    const pOther = await fetch(`${baseUrl}/api/payments/pricing?user_type=other`).then(r => r.json());
+    assert.equal(p6.platform_fee.amountInr, 15);
+    assert.equal(p9.platform_fee.amountInr, 20);
+    assert.equal(pOther.platform_fee.amountInr, 10);
+
     const regPayload = {
       username: `student${unique}`,
-      email: `student${unique}@talenthunt.com`,
+      email,
       password: 'Password@123',
       security_city: 'Delhi',
       security_pet: 'Tom',
       first_name: 'Test',
       last_name: 'Enrollee',
       class_division: 'Class 5',
-      user_type: 'student'
+      user_type: 'student',
+      ...authTokens
     };
 
     const res = await fetch(`${baseUrl}/api/auth/register`, {
@@ -56,15 +107,15 @@ describe('Course-Wise Enrolment & Commercial Locking Security Suite', () => {
     const data = await res.json();
     assert.ok(data.token, 'Token must be present in response');
     assert.equal(data.user.grade, 5);
-    assert.deepEqual(data.user.enrolments, ['class-5']);
+    assert.deepEqual(data.user.enrolments, []);
 
-    // Verify in database table user_enrolments
-    const dbEnr = await dbAdapter.queryAll(
-      "SELECT course_id, status FROM user_enrolments WHERE user_id = ? AND status = 'active'",
+    const dbUser = await dbAdapter.queryOne(
+      'SELECT email_verified, platform_fee_paid, platform_fee_amount FROM users WHERE id = ?',
       [data.user.id]
     );
-    assert.equal(dbEnr.length, 1);
-    assert.equal(dbEnr[0].course_id, 'class-5');
+    assert.equal(dbUser.email_verified, 1);
+    assert.equal(dbUser.platform_fee_paid, 1);
+    assert.equal(dbUser.platform_fee_amount, 10);
   });
 
   it('should return user active enrolments from GET /api/auth/enrolments and all courses for admin', async () => {
@@ -139,21 +190,23 @@ describe('Course-Wise Enrolment & Commercial Locking Security Suite', () => {
     assert.ok(data2.enrolments.includes('vedic-maths'), 'Enrolments must now include vedic-maths');
   });
 
-  it('should block non-enrolled students from practice quizzes with 403 enrolment_required', async () => {
-    // Create an isolated user who is ONLY enrolled in class-3
+  it('should block non-enrolled students from practice quizzes with 403 enrolment_required and allow access after topic or subject unlock', async () => {
     const unique = Date.now() + Math.floor(Math.random() * 1000);
+    const email = `locktest${unique}@talenthunt.com`;
+    const authTokens = await verifyEmailAndPayPlatformFee(email, 'Class 3', 'student');
     const regRes = await fetch(`${baseUrl}/api/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         username: `locktest${unique}`,
-        email: `locktest${unique}@talenthunt.com`,
+        email,
         password: 'Password@123',
         security_city: 'Kolkata',
         security_pet: 'Dog',
         first_name: 'Locked',
         class_division: 'Class 3',
-        user_type: 'student'
+        user_type: 'student',
+        ...authTokens
       })
     });
     assert.equal(regRes.status, 200);
@@ -168,31 +221,54 @@ describe('Course-Wise Enrolment & Commercial Locking Security Suite', () => {
     const errData = await resForbidden.json();
     assert.equal(errData.error, 'enrolment_required');
     assert.equal(errData.course_id, 'class-7');
+    assert.ok(errData.topic_price_inr > 0 && errData.subject_price_inr > 0);
 
-    // 2. Attempt to access Class 3 practice questions -> Must return 200 OK
+    // 2. Class 3 practice is also locked until topic/subject/course is unlocked
+    const resLockedC3 = await fetch(`${baseUrl}/api/quiz/practice/unit-numbers?subjectId=math-class3`, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    assert.equal(resLockedC3.status, 403);
+
+    // 3. Unlock single topic 'unit-numbers' via /api/payments/unlock/*
+    const ord = await fetch(`${baseUrl}/api/payments/unlock/create-order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ item_type: 'topic', item_id: 'unit-numbers', grade: 3 })
+    }).then(r => r.json());
+    const ver = await fetch(`${baseUrl}/api/payments/unlock/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ razorpay_order_id: ord.order_id })
+    }).then(r => r.json());
+    assert.equal(ver.success, true);
+    assert.equal(ver.unlocked_type, 'topic');
+
+    // 4. Now unit-numbers is accessible, while other Class 3 topics remain locked
     const resAllowed = await fetch(`${baseUrl}/api/quiz/practice/unit-numbers?subjectId=math-class3`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     assert.equal(resAllowed.status, 200);
     const allowedData = await resAllowed.json();
-    assert.ok(Array.isArray(allowedData.questions) && allowedData.questions.length > 0, 'Enrolled user must receive questions array');
+    assert.ok(Array.isArray(allowedData.questions) && allowedData.questions.length > 0, 'Unlocked topic user must receive questions array');
   });
 
   it('should block non-enrolled students from entering Olympiad mock exam hall with 403 enrolment_required', async () => {
-    // Isolated user enrolled only in Class 3
     const unique = Date.now() + Math.floor(Math.random() * 1000);
+    const email = `olymlock${unique}@talenthunt.com`;
+    const authTokens = await verifyEmailAndPayPlatformFee(email, 'Class 3', 'student');
     const regRes = await fetch(`${baseUrl}/api/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         username: `olymlock${unique}`,
-        email: `olymlock${unique}@talenthunt.com`,
+        email,
         password: 'Password@123',
         security_city: 'Mumbai',
         security_pet: 'Cat',
         first_name: 'Olympian',
         class_division: 'Class 3',
-        user_type: 'student'
+        user_type: 'student',
+        ...authTokens
       })
     });
     const regData = await regRes.json();
@@ -207,7 +283,18 @@ describe('Course-Wise Enrolment & Commercial Locking Security Suite', () => {
     assert.equal(errData.error, 'enrolment_required');
     assert.equal(errData.course_id, 'class-8');
 
-    // Attempt to access Class 3 Olympiad Mock -> Must return 200 OK
+    // Unlock Class 3 course suite, then access Class 3 Olympiad Mock -> Must return 200 OK
+    const ord = await fetch(`${baseUrl}/api/payments/unlock/create-order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ item_type: 'course', item_id: 'class-3', grade: 3 })
+    }).then(r => r.json());
+    await fetch(`${baseUrl}/api/payments/unlock/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ razorpay_order_id: ord.order_id })
+    });
+
     const resAllowed = await fetch(`${baseUrl}/api/quiz/olympiad/olympiad-c3-math`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
@@ -237,19 +324,22 @@ describe('Course-Wise Enrolment & Commercial Locking Security Suite', () => {
 
   it('should register a Guest User with grade = null, no initial class enrolments, and locked dashboard access', async () => {
     const unique = Date.now() + Math.floor(Math.random() * 1000);
+    const email = `guestusr${unique}@talenthunt.com`;
+    const authTokens = await verifyEmailAndPayPlatformFee(email, 'Guest User', 'student');
     const regRes = await fetch(`${baseUrl}/api/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         username: `guestusr${unique}`,
-        email: `guestusr${unique}@talenthunt.com`,
+        email,
         password: 'Password@123',
         security_city: 'Bhubaneswar',
         security_pet: 'Puppy',
         first_name: 'Guest',
         last_name: 'Explorer',
         class_division: 'Guest User',
-        user_type: 'student'
+        user_type: 'student',
+        ...authTokens
       })
     });
 

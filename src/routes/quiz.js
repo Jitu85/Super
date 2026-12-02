@@ -1,5 +1,6 @@
 const express = require('express');
 const { dbAdapter } = require('../db/database');
+const { getItemPricing } = require('../services/pricingService');
 const { optionalAuth, requireRegisteredUser, requireAdmin } = require('../middleware/auth');
 const { CBSE_UNIT_TEMPLATES } = require('../services/curriculumCluster');
 
@@ -74,18 +75,28 @@ router.get('/practice/:topicId', requireRegisteredUser, async (req, res) => {
     const { subjectId, difficulty, mode } = req.query;
     const isMasteryMode = String(mode || '').toLowerCase() === 'mastery';
 
-    // Commercial Enrolment Guard
+    // Commercial Enrolment & Granular Subject/Topic Unlock Guard
     const courseId = await resolveCourseForPracticeTopic(topicId, subjectId);
     if (courseId && req.user && req.user.is_admin !== 1 && req.user.is_admin !== true && req.user.username?.toLowerCase() !== 'jitu') {
+      const candidateIds = Array.from(new Set(
+        [courseId, subjectId, topicId].filter(Boolean).map(s => String(s).trim().toLowerCase())
+      ));
+      const placeholders = candidateIds.map(() => '?').join(', ');
       const enr = await dbAdapter.queryOne(
-        "SELECT id FROM user_enrolments WHERE user_id = ? AND course_id = ? AND status = 'active'",
-        [req.user.id, courseId]
+        `SELECT id FROM user_enrolments WHERE user_id = ? AND status = 'active' AND LOWER(course_id) IN (${placeholders})`,
+        [req.user.id, ...candidateIds]
       );
       if (!enr) {
+        const subjectPricing = subjectId ? getItemPricing('subject', subjectId, courseId) : null;
+        const topicPricing = getItemPricing('topic', topicId, courseId);
         return res.status(403).json({
           error: 'enrolment_required',
           course_id: courseId,
-          message: `Enrolment required to access practice questions for ${courseId.replace('class-', 'Class ')}.`
+          subject_id: subjectId || null,
+          topic_id: topicId,
+          subject_price_inr: subjectPricing ? subjectPricing.amountInr : null,
+          topic_price_inr: topicPricing ? topicPricing.amountInr : 29,
+          message: `Unlock required to practice this topic (${courseId.replace('class-', 'Class ')}). Unlock this topic or full subject to continue.`
         });
       }
     }

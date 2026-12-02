@@ -25,11 +25,12 @@ function securityHeaders(req, res, next) {
     'Content-Security-Policy',
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'",       // unsafe-inline required for inline event handlers in legacy markup; tighten progressively
+      "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com",       // unsafe-inline required for inline event handlers in legacy markup; tighten progressively
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: blob: https://m.media-amazon.com",
-      "connect-src 'self'",
+      "connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com",
+      "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com",
       "media-src 'self' blob:",
       "object-src 'none'",
       "base-uri 'self'",

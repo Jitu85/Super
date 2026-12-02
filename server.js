@@ -18,6 +18,7 @@ const quizRoutes = require('./src/routes/quiz');
 const progressRoutes = require('./src/routes/progress');
 const communityRoutes = require('./src/routes/community');
 const aiRoutes = require('./src/routes/ai');
+const paymentRoutes = require('./src/routes/payments');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -126,8 +127,16 @@ app.get('/assets/options/:file', (req, res, next) => {
   next();
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
-app.use('/data', express.static(path.join(__dirname, 'data')));
+app.use(express.static(path.join(__dirname, 'public'), {
+  maxAge: '1h',
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    } else if (/\.(svg|jpg|jpeg|png|webp|woff2?)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+    }
+  }
+}));
 
 // 5. Mount API Routes
 app.use('/api/auth', authRoutes);
@@ -136,6 +145,7 @@ app.use('/api/quiz', quizRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api/community', communityRoutes);
 app.use('/api/ai', aiRoutes);
+app.use('/api/payments', paymentRoutes);
 
 // 6. System Health Check & Performance Monitoring Endpoint
 app.get('/api/health', async (req, res) => {
@@ -202,32 +212,10 @@ async function startServer() {
     // 2. Ensure JWT configuration is securely initialized
     getJwtSecret();
 
-    // 3. Ensure administrator password is configured
-    if (!process.env.ADMIN_PASSWORD || !process.env.ADMIN_PASSWORD.trim()) {
-      process.env.ADMIN_PASSWORD = 'Admin@TalentHunt2026!';
-      console.log('🔑 Administrator password configured to default: Admin@TalentHunt2026!');
-    }
-
-    // 4. Initialize schema and seed data safely
+    // 3. Initialize schema and seed data safely (admin provisioning is handled by seedDatabase using env ADMIN_PASSWORD)
     try {
       await initSchema();
       await seedDatabase();
-
-      if (process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD.trim()) {
-        try {
-          const { dbAdapter } = require('./src/db/database');
-          const bcrypt = require('bcryptjs');
-          const adminEmail = (process.env.ADMIN_EMAIL || 'abhijit.jitu4u@gmail.com').trim().toLowerCase();
-          const adminHash = await bcrypt.hash(process.env.ADMIN_PASSWORD.trim(), 10);
-          await dbAdapter.execute(
-            `UPDATE users SET password_hash = ?, is_admin = 1 WHERE LOWER(username) = 'admin' OR LOWER(email) = ?`,
-            [adminHash, adminEmail]
-          );
-          console.log('🔑 Administrator credentials verified and synchronized.');
-        } catch (adminSyncErr) {
-          console.warn('Admin credential sync notice:', adminSyncErr.message);
-        }
-      }
     } catch (dbErr) {
       console.error('⚠️ Database initialization error:', dbErr.message);
     }
