@@ -353,17 +353,19 @@ router.get('/olympiad/:olympiadId', requireRegisteredUser, async (req, res) => {
     const { olympiadId } = req.params;
     let exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [olympiadId]);
     if (!exam) {
-      // Try alias patterns, e.g. olympiad-math-class3 -> olympiad-c3-math, olympiad-mcq-class8 -> olympiad-c8-math
-      const m1 = olympiadId.match(/^olympiad-([a-z]+)-class(\d+)$/);
-      const m2 = olympiadId.match(/^olympiad-c(\d+)-([a-z]+)$/);
+      // Try alias patterns, e.g. olympiad-imo-class3 -> olympiad-c3-math, olympiad-ieo-class3 -> olympiad-c3-english
+      const m1 = olympiadId.match(/^olympiad-([a-z]+)-class(\d+)$/i);
+      const m2 = olympiadId.match(/^olympiad-c(\d+)-([a-z]+)$/i);
       if (m1) {
-        const subAlias = m1[1] === 'mcq' ? 'math' : m1[1];
+        const rawSub = m1[1].toLowerCase();
+        const aliasMap = { mcq: 'math', imo: 'math', ieo: 'english', nso: 'science', nco: 'computer' };
+        const subAlias = aliasMap[rawSub] || rawSub;
         exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [`olympiad-c${m1[2]}-${subAlias}`]);
-        if (!exam && m1[1] === 'aptitude') {
+        if (!exam && rawSub === 'aptitude') {
           exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [`olympiad-c${m1[2]}-math`]);
         }
       } else if (m2) {
-        exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [`olympiad-${m2[2]}-class${m2[1]}`]);
+        exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [`olympiad-${m2[2].toLowerCase()}-class${m2[1]}`]);
       }
     }
 

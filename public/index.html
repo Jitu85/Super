@@ -2516,7 +2516,10 @@
               <button class="btn btn-sm btn-outline" id="tab-olympiad-c4" onclick="window.app.switchOlympiadTab('4')" style="white-space: nowrap; font-weight: 700;">🏅 Class IV (4 Tests)</button>
               <button class="btn btn-sm btn-outline" id="tab-olympiad-c5" onclick="window.app.switchOlympiadTab('5')" style="white-space: nowrap; font-weight: 700;">🎖️ Class V (4 Tests)</button>
               <button class="btn btn-sm btn-outline" id="tab-olympiad-c6" onclick="window.app.switchOlympiadTab('6')" style="white-space: nowrap; font-weight: 700;">🏆 Class VI (4 Tests)</button>
-              <button class="btn btn-sm btn-outline" id="tab-olympiad-c710" onclick="window.app.switchOlympiadTab('710')" style="white-space: nowrap; font-weight: 700;">🎓 Classes VII–X</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c7" onclick="window.app.switchOlympiadTab('7')" style="white-space: nowrap; font-weight: 700;">📘 Class VII (4 Tests)</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c8" onclick="window.app.switchOlympiadTab('8')" style="white-space: nowrap; font-weight: 700;">📗 Class VIII (4 Tests)</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c9" onclick="window.app.switchOlympiadTab('9')" style="white-space: nowrap; font-weight: 700;">📙 Class IX (4 Tests)</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c10" onclick="window.app.switchOlympiadTab('10')" style="white-space: nowrap; font-weight: 700;">👑 Class X (4 Tests)</button>
             </div>
 
             <div class="dh-olympiad-grid olympiad-mcq-grid">
@@ -2733,67 +2736,222 @@
                 </div>
               </div>
 
-              <!-- ==================== CLASSES VII TO X ==================== -->
-              <!-- Class VII -->
-              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c710" style="display: none;">
+              <!-- ==================== CLASS VII (4 TESTS) ==================== -->
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c7" style="display: none;">
                 <div class="dh-olympiad-top">
-                  <span class="dh-olympiad-pill">Class VII · MCQ</span>
-                  <span class="dh-olympiad-icon">🏆</span>
+                  <span class="dh-olympiad-pill" style="background:#dcfce7; color:#15803d;">Class VII · Science</span>
+                  <span class="dh-olympiad-icon">🔬</span>
                 </div>
-                <h3 class="dh-olympiad-title">Class VII Olympiad MCQ</h3>
-                <p class="dh-olympiad-desc">Exponents, percentage, simple interest, triangle angles, reported speech and determinants.</p>
-                <div class="dh-olympiad-chips"><span>📐 Maths</span><span>📖 English</span><span>🧠 Reasoning</span></div>
+                <h3 class="dh-olympiad-title">Class VII Science Olympiad</h3>
+                <p class="dh-olympiad-desc">Nutrition, heat, acids &amp; bases, respiration, electric current, light &amp; motion.</p>
+                <div class="dh-olympiad-chips"><span>🔬 Physics</span><span>🧪 Chemistry</span><span>🌱 Biology</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.openOlympiadTrack(7)">Start Class VII MCQ Test →</button>
+                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c7-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
-              <!-- Class VIII -->
-              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c710" style="display: none;">
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c7" style="display: none;">
                 <div class="dh-olympiad-top">
-                  <span class="dh-olympiad-pill">Class VIII · MCQ</span>
-                  <span class="dh-olympiad-icon">🏆</span>
+                  <span class="dh-olympiad-pill" style="background:#ede9fe; color:#6d28d9;">Class VII · English</span>
+                  <span class="dh-olympiad-icon">📖</span>
                 </div>
-                <h3 class="dh-olympiad-title">Class VIII Olympiad MCQ</h3>
-                <p class="dh-olympiad-desc">Square roots, linear equations, quadrilaterals, compound interest, volume, conditionals and probability.</p>
-                <div class="dh-olympiad-chips"><span>📐 Maths</span><span>📖 English</span><span>🧠 Reasoning</span></div>
+                <h3 class="dh-olympiad-title">Class VII English Olympiad</h3>
+                <p class="dh-olympiad-desc">Reported speech, determiners, active/passive voice, clauses, idioms &amp; comprehension.</p>
+                <div class="dh-olympiad-chips"><span>📖 Grammar</span><span>🗣️ Speech</span><span>📝 Reading</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.openOlympiadTrack(8)">Start Class VIII MCQ Test →</button>
+                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c7-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
-              <!-- Class IX -->
-              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c710" style="display: none;">
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c7" style="display: none;">
                 <div class="dh-olympiad-top">
-                  <span class="dh-olympiad-pill">Class IX · MCQ</span>
-                  <span class="dh-olympiad-icon">🏆</span>
+                  <span class="dh-olympiad-pill" style="background:#dbeafe; color:#1e40af;">Class VII · Mathematics</span>
+                  <span class="dh-olympiad-icon">📐</span>
                 </div>
-                <h3 class="dh-olympiad-title">Class IX Olympiad MCQ</h3>
-                <p class="dh-olympiad-desc">Polynomials, coordinate geometry, triangle theorems, spheres, statistics, reported speech and probability.</p>
-                <div class="dh-olympiad-chips"><span>📐 Maths</span><span>📖 English</span><span>🧠 Reasoning</span></div>
+                <h3 class="dh-olympiad-title">Class VII Mathematics Olympiad</h3>
+                <p class="dh-olympiad-desc">Integers, exponents, simple equations, triangle properties, percentage &amp; simple interest.</p>
+                <div class="dh-olympiad-chips"><span>🔢 Exponents</span><span>📐 Triangles</span><span>📊 Percent</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.openOlympiadTrack(9)">Start Class IX MCQ Test →</button>
+                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c7-math' })">Start Mathematics Olympiad (40 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
-              <!-- Class X -->
-              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c710" style="display: none;">
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c7" style="display: none;">
                 <div class="dh-olympiad-top">
-                  <span class="dh-olympiad-pill dh-pill-board">Class X · MCQ</span>
-                  <span class="dh-olympiad-icon">👑</span>
+                  <span class="dh-olympiad-pill" style="background:#fef3c7; color:#b45309;">Class VII · MCQ Sprint</span>
+                  <span class="dh-olympiad-icon">🏆</span>
                 </div>
-                <h3 class="dh-olympiad-title">Class X Olympiad MCQ</h3>
-                <p class="dh-olympiad-desc">HCF, quadratic roots, arithmetic progressions, trigonometry, probability, statistics and English grammar.</p>
-                <div class="dh-olympiad-chips"><span>📐 Maths</span><span>📖 English</span><span>🧠 Reasoning</span></div>
+                <h3 class="dh-olympiad-title">Class VII Olympiad Arena</h3>
+                <p class="dh-olympiad-desc">Choose any Class VII Olympiad paper or start a timed mixed-topic mock examination.</p>
+                <div class="dh-olympiad-chips"><span>📐 Maths</span><span>🔬 Science</span><span>📖 English</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.openOlympiadTrack(10)">Start Class X MCQ Test →</button>
+                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.openOlympiadTrack(7)">Open Class VII Exam Selector →</button>
+                </div>
+              </div>
+
+              <!-- ==================== CLASS VIII (4 TESTS) ==================== -->
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c8" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill" style="background:#dcfce7; color:#15803d;">Class VIII · Science</span>
+                  <span class="dh-olympiad-icon">🔬</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class VIII Science Olympiad</h3>
+                <p class="dh-olympiad-desc">Microorganisms, metals &amp; non-metals, force &amp; pressure, sound, light &amp; chemical effects.</p>
+                <div class="dh-olympiad-chips"><span>⚡ Force</span><span>🔊 Sound</span><span>🧪 Metals</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c8-science' })">Start Science Olympiad (30 Qs | 60 Mins) →</button>
+                </div>
+              </div>
+
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c8" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill" style="background:#ede9fe; color:#6d28d9;">Class VIII · English</span>
+                  <span class="dh-olympiad-icon">📖</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class VIII English Olympiad</h3>
+                <p class="dh-olympiad-desc">Conditionals, participles, synthesis of sentences, vocabulary &amp; analytical reading.</p>
+                <div class="dh-olympiad-chips"><span>📖 Conditionals</span><span>🔤 Syntax</span><span>📝 Reading</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c8-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
+                </div>
+              </div>
+
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c8" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill" style="background:#dbeafe; color:#1e40af;">Class VIII · Mathematics</span>
+                  <span class="dh-olympiad-icon">📐</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class VIII Mathematics Olympiad</h3>
+                <p class="dh-olympiad-desc">Square roots, linear equations, quadrilaterals, compound interest, mensuration &amp; probability.</p>
+                <div class="dh-olympiad-chips"><span>📐 Quadrilaterals</span><span>💰 Interest</span><span>🎲 Probability</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c8-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
+                </div>
+              </div>
+
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c8" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill" style="background:#fef3c7; color:#b45309;">Class VIII · MCQ Sprint</span>
+                  <span class="dh-olympiad-icon">🏆</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class VIII Olympiad Arena</h3>
+                <p class="dh-olympiad-desc">Choose any Class VIII Olympiad paper or start a timed mixed-topic mock examination.</p>
+                <div class="dh-olympiad-chips"><span>📐 Maths</span><span>🔬 Science</span><span>📖 English</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.openOlympiadTrack(8)">Open Class VIII Exam Selector →</button>
+                </div>
+              </div>
+
+              <!-- ==================== CLASS IX (4 TESTS) ==================== -->
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c9" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill" style="background:#dcfce7; color:#15803d;">Class IX · Science</span>
+                  <span class="dh-olympiad-icon">🔬</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class IX Science Olympiad</h3>
+                <p class="dh-olympiad-desc">Laws of motion, gravitation, atoms &amp; molecules, cell biology, tissues &amp; work/energy.</p>
+                <div class="dh-olympiad-chips"><span>🚀 Gravitation</span><span>⚛️ Atoms</span><span>🧬 Cells</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c9-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
+                </div>
+              </div>
+
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c9" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill" style="background:#ede9fe; color:#6d28d9;">Class IX · English</span>
+                  <span class="dh-olympiad-icon">📖</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class IX English Olympiad</h3>
+                <p class="dh-olympiad-desc">Integrated grammar editing, modals, reported speech, gap filling &amp; unseen passages.</p>
+                <div class="dh-olympiad-chips"><span>📖 Editing</span><span>🗣️ Reported Speech</span><span>📝 Reading</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c9-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
+                </div>
+              </div>
+
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c9" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill" style="background:#dbeafe; color:#1e40af;">Class IX · Mathematics</span>
+                  <span class="dh-olympiad-icon">📐</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class IX Mathematics Olympiad</h3>
+                <p class="dh-olympiad-desc">Polynomials, coordinate geometry, triangle congruence, spheres, statistics &amp; probability.</p>
+                <div class="dh-olympiad-chips"><span>✖️ Polynomials</span><span>📐 Theorems</span><span>📊 Statistics</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c9-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
+                </div>
+              </div>
+
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c9" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill" style="background:#fef3c7; color:#b45309;">Class IX · MCQ Sprint</span>
+                  <span class="dh-olympiad-icon">🏆</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class IX Olympiad Arena</h3>
+                <p class="dh-olympiad-desc">Choose any Class IX Olympiad paper or start a timed mixed-topic mock examination.</p>
+                <div class="dh-olympiad-chips"><span>📐 Maths</span><span>🔬 Science</span><span>📖 English</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.openOlympiadTrack(9)">Open Class IX Exam Selector →</button>
+                </div>
+              </div>
+
+              <!-- ==================== CLASS X (4 TESTS) ==================== -->
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c10" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill dh-pill-board" style="background:#dcfce7; color:#15803d;">Class X · Science</span>
+                  <span class="dh-olympiad-icon">🔬</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class X Science Olympiad</h3>
+                <p class="dh-olympiad-desc">Chemical reactions, carbon compounds, optics, electricity, magnetism &amp; heredity.</p>
+                <div class="dh-olympiad-chips"><span>⚡ Electricity</span><span>🔭 Optics</span><span>🧬 Heredity</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
+                </div>
+              </div>
+
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c10" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill dh-pill-board" style="background:#ede9fe; color:#6d28d9;">Class X · English</span>
+                  <span class="dh-olympiad-icon">📖</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class X English Olympiad</h3>
+                <p class="dh-olympiad-desc">Board-level grammar, concord, analytical passages, reported speech &amp; editing.</p>
+                <div class="dh-olympiad-chips"><span>📖 Concord</span><span>🔤 Editing</span><span>📝 Passages</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
+                </div>
+              </div>
+
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c10" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill dh-pill-board" style="background:#dbeafe; color:#1e40af;">Class X · Mathematics</span>
+                  <span class="dh-olympiad-icon">📐</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class X Mathematics Olympiad</h3>
+                <p class="dh-olympiad-desc">Quadratic roots, arithmetic progressions, trigonometry, circles, statistics &amp; probability.</p>
+                <div class="dh-olympiad-chips"><span>📐 Trigonometry</span><span>🔢 Quadratic</span><span>📊 Stats</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
+                </div>
+              </div>
+
+              <div class="dh-olympiad-card olympiad-card-group olympiad-card-c10" style="display: none;">
+                <div class="dh-olympiad-top">
+                  <span class="dh-olympiad-pill dh-pill-board" style="background:#fef3c7; color:#b45309;">Class X · Computer</span>
+                  <span class="dh-olympiad-icon">💻</span>
+                </div>
+                <h3 class="dh-olympiad-title">Class X Computer Olympiad</h3>
+                <p class="dh-olympiad-desc">Networking, HTML/CSS fundamentals, cyber ethics &amp; computer applications.</p>
+                <div class="dh-olympiad-chips"><span>💻 Networking</span><span>🌐 HTML</span><span>🔒 Cyber</span></div>
+                <div class="dh-olympiad-actions">
+                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-computer' })">Start Computer Olympiad →</button>
                 </div>
               </div>
 
             </div>
 
-            <!-- Existing Class III full-length mocks remain available -->
-            <div class="olympiad-extra-mocks">
+            <!-- Existing Class III full-length mocks remain available (Class III tab only) -->
+            <div class="olympiad-extra-mocks olympiad-card-group olympiad-card-c3">
               <div>
                 <span class="dh-section-tag dh-tag-blue">Class III Extras</span>
                 <h3>Full-Length Class III Olympiad Mocks</h3>

@@ -2003,6 +2003,11 @@ class App {
           ? `Class ${courseId.replace('class-', '')}`
           : (courseId === 'vedic-maths' ? 'Vedic Mathematics Academy' : 'English Grammar Masterclass');
         alert(`🎉 Payment verified (₹${order.amount_inr})! ${friendlyName} is now unlocked!`);
+        if (this.pendingOlympiadId) {
+          const resumeId = this.pendingOlympiadId;
+          this.pendingOlympiadId = null;
+          this.startOlympiadExam(resumeId);
+        }
       };
 
       if (order.mode === 'live' && typeof window.Razorpay === 'function' && order.key_id) {
@@ -3228,6 +3233,7 @@ class App {
 
       const modal = document.getElementById('exam-instructions-modal');
       if (modal && typeof modal.showModal === 'function') {
+        if (modal.open) modal.close();
         modal.showModal();
       } else {
         this.confirmStartExamNow();
@@ -3235,6 +3241,7 @@ class App {
     } catch (e) {
       console.error(e);
       if (e.data && e.data.error === 'enrolment_required') {
+        this.pendingOlympiadId = olympiadId;
         this.showEnrolModal(e.data.course_id || `class-${this.selectedGrade}`);
         return;
       }
@@ -6348,7 +6355,7 @@ class App {
 
   switchOlympiadTab(classNum) {
     if (window.soundFX) window.soundFX.playClick();
-    ['3', '4', '5', '6', '710'].forEach(c => {
+    ['3', '4', '5', '6', '7', '8', '9', '10'].forEach(c => {
       const tab = document.getElementById(`tab-olympiad-c${c}`);
       if (tab) {
         if (c === String(classNum)) {
