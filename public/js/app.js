@@ -1757,6 +1757,7 @@ class App {
         break;
       case 'grammar':
         document.getElementById('grammar-view').style.display = 'block';
+        if (window.grammarStudio) window.grammarStudio.init();
         break;
       case 'olympiads-hub':
         document.getElementById('olympiads-hub-view').style.display = 'block';

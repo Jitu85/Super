@@ -494,6 +494,25 @@ class ApiClient {
       body: JSON.stringify(payload)
     });
   }
+
+  async getGrammarBook() {
+    return this.request('/api/content/grammar');
+  }
+
+  async getGrammarRandomQuiz(count = 10) {
+    return this.request(`/api/content/grammar/random-quiz?count=${count}`);
+  }
+
+  async getGrammarProgress() {
+    return this.request('/api/content/grammar/progress');
+  }
+
+  async saveGrammarProgress(progress) {
+    return this.request('/api/content/grammar/progress', {
+      method: 'POST',
+      body: JSON.stringify({ progress })
+    });
+  }
 }
 
 window.api = new ApiClient();

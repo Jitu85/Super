@@ -851,9 +851,66 @@ router.get('/vedic', (req, res) => {
   res.json({ success: true, course });
 });
 
+const grammarBookData = require('../data/grammarBookData');
+
 router.get('/grammar', (req, res) => {
   const course = standaloneMasterclasses.find(c => c.id === 'english-grammar');
-  res.json({ success: true, course });
+  res.json({
+    success: true,
+    course: { ...course, status: 'live' },
+    book: {
+      bookTitle: grammarBookData.bookTitle,
+      author: grammarBookData.author,
+      part1: grammarBookData.part1,
+      part2: grammarBookData.part2,
+      part4: grammarBookData.part4,
+      daily: grammarBookData.getDailyChallenges()
+    }
+  });
+});
+
+router.get('/grammar/random-quiz', (req, res) => {
+  const count = Math.min(25, Math.max(5, parseInt(req.query.count || '10', 10) || 10));
+  res.json({
+    success: true,
+    title: 'Part IV Free Quick Quiz (Appendices A–E)',
+    questions: grammarBookData.generateAppendixRandomQuiz(count)
+  });
+});
+
+router.get('/grammar/progress', requireRegisteredUser, async (req, res) => {
+  try {
+    const row = await dbAdapter.queryOne('SELECT progress_json, updated_at FROM grammar_progress WHERE user_id = ?', [req.user.id]);
+    res.json({
+      success: true,
+      progress: row && row.progress_json ? JSON.parse(row.progress_json) : null,
+      updated_at: row?.updated_at || null
+    });
+  } catch (err) {
+    console.error('Get grammar progress error:', err);
+    res.status(500).json({ error: 'Failed to load grammar progress' });
+  }
+});
+
+router.post('/grammar/progress', requireRegisteredUser, async (req, res) => {
+  try {
+    const { progress } = req.body;
+    if (!progress || typeof progress !== 'object') {
+      return res.status(400).json({ error: 'Valid progress object is required.' });
+    }
+    const jsonStr = JSON.stringify(progress);
+    const nowIso = new Date().toISOString();
+    const existing = await dbAdapter.queryOne('SELECT user_id FROM grammar_progress WHERE user_id = ?', [req.user.id]);
+    if (existing) {
+      await dbAdapter.execute('UPDATE grammar_progress SET progress_json = ?, updated_at = ? WHERE user_id = ?', [jsonStr, nowIso, req.user.id]);
+    } else {
+      await dbAdapter.execute('INSERT INTO grammar_progress (user_id, progress_json, updated_at) VALUES (?, ?, ?)', [req.user.id, jsonStr, nowIso]);
+    }
+    res.json({ success: true, updated_at: nowIso });
+  } catch (err) {
+    console.error('Save grammar progress error:', err);
+    res.status(500).json({ error: 'Failed to save grammar progress' });
+  }
 });
 
 module.exports = router;

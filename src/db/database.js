@@ -431,6 +431,12 @@ async function initSchema() {
       );
       CREATE INDEX IF NOT EXISTS idx_payments_order ON payments(razorpay_order_id);
 
+      CREATE TABLE IF NOT EXISTS grammar_progress (
+        user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        progress_json TEXT NOT NULL,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      );
+
       -- Safe column additions for PostgreSQL
       ALTER TABLE users ADD COLUMN IF NOT EXISTS target_olympiad TEXT;
       ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_subjects TEXT;
@@ -658,6 +664,13 @@ async function initSchema() {
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
       );
       CREATE INDEX IF NOT EXISTS idx_payments_order ON payments(razorpay_order_id);
+
+      CREATE TABLE IF NOT EXISTS grammar_progress (
+        user_id INTEGER PRIMARY KEY,
+        progress_json TEXT NOT NULL,
+        updated_at TEXT DEFAULT (datetime('now')),
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+      );
     `);
 
     // Column migrations for SQLite

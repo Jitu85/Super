@@ -11676,3 +11676,213 @@ body.student-mode .student-app-header {
     margin: 8mm;
   }
 }
+
+/* ==========================================================================
+   ENGLISH GRAMMAR & COMPOSITION STUDIO (Parts I, II & IV)
+   ========================================================================== */
+.gs-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-gold);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.gs-nav-btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gs-nav-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.gs-square-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.gs-square-card {
+  background: #ffffff;
+  border: 2px solid var(--border-gold);
+  border-radius: 22px;
+  padding: 28px 24px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.gs-square-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(23, 71, 127, 0.14);
+}
+
+.gs-daily-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.gs-daily-card {
+  background: #fffdf7;
+  border: 1.5px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.gs-road-unit {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.gs-road-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.gs-level-node {
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.gs-level-node.unlocked {
+  background: #ffffff;
+  border-color: var(--gold);
+  cursor: pointer;
+}
+
+.gs-level-node.unlocked:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.gs-level-node.locked {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.gs-rhythm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.gs-step-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+.gs-step-pill.active {
+  background: var(--gold);
+  border-color: var(--gold-hover);
+  color: #111827;
+}
+
+/* Colour-coded Parts of Speech */
+.pos-token {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin: 2px 3px;
+  font-size: 0.96rem;
+}
+.pos-noun { background: #dbeafe; color: #1e40af; }
+.pos-verb { background: #fee2e2; color: #b91c1c; }
+.pos-adj { background: #dcfce7; color: #15803d; }
+.pos-adv { background: #f3e8ff; color: #6b21a8; }
+.pos-prep { background: #ffedd5; color: #c2410c; }
+.pos-conj { background: #ccfbf1; color: #0f766e; }
+.pos-pron { background: #e0e7ff; color: #3730a3; }
+.pos-plain { background: #f1f5f9; color: #334155; }
+
+/* Flippable Rule Card */
+.gs-rule-card {
+  background: linear-gradient(135deg, #17477f 0%, #0f2d52 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 26px 24px;
+  cursor: pointer;
+  border: 2px solid var(--gold);
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.gs-word-chip {
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 4px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.gs-word-chip.selected {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+.gs-ring {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--navy);
+}
+
+@media print {
+  .gs-no-print, .student-app-header, .dedicated-view-topbar, .gs-nav-bar {
+    display: none !important;
+  }
+}
