@@ -493,7 +493,7 @@ class GrammarStudio {
       this.part4QuizAnswered = null;
       this.render();
     } catch (err) {
-      alert('Could not generate Part IV quiz: ' + err.message);
+      alert('Could not generate Appendices quiz: ' + err.message);
     }
   }
 
@@ -547,7 +547,7 @@ class GrammarStudio {
         <button type="button" class="gs-chapter-link ${this.subPage === 'hub' ? 'active' : ''}" data-gs-action="nav" data-gs-val="hub"><span>🏠 Grammar Hub</span></button>
         <button type="button" class="gs-chapter-link ${this.subPage === 'part1' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part1"><span>🗺️ Learning Path</span></button>
         <button type="button" class="gs-chapter-link ${this.subPage === 'part2' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part2"><span>✍️ Part II: Composition</span></button>
-        <button type="button" class="gs-chapter-link ${this.subPage === 'part4' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part4"><span>📚 Part IV: Appendices</span></button>
+        <button type="button" class="gs-chapter-link ${this.subPage === 'part4' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part4"><span>📚 Part III: Appendices (A–E)</span></button>
         <button type="button" class="gs-chapter-link ${this.subPage === 'parent' ? 'active' : ''}" data-gs-action="nav" data-gs-val="parent"><span>👩‍🏫 Parent Report</span></button>
         <hr style="border:none;border-top:1px dotted var(--border);margin:12px 0;">
         <strong style="font-size:0.82rem;color:var(--ink-soft);display:block;margin-bottom:8px;">PART I CHAPTERS</strong>
@@ -649,16 +649,16 @@ class GrammarStudio {
         </div>
       </div>
 
-      <!-- Third Clickable Topic: Part IV (Appendices A–E) + Free Random Quiz -->
+      <!-- Third Clickable Topic: Part III — Appendices (A–E) + Free Random Quiz -->
       <div class="champion-bundle-card" style="margin-bottom:24px;">
         <div class="bundle-info">
-          <span class="stage-badge" style="background:#25a78b;color:#fff;margin-bottom:6px;">Part IV &bull; Appendices A–E &bull; Free Quiz</span>
+          <span class="stage-badge" style="background:#25a78b;color:#fff;margin-bottom:6px;">Part III &bull; Appendices A–E &bull; Free Quiz</span>
           <h3>📚 Appendices Reference &amp; Free Random Quiz Generator</h3>
           <p>Explore Punctuation Marks, 26 Idioms &amp; Phrases, 28 One-Word Substitutes, 41 Commonly Misspelt Words, and the Grammar Glossary—or launch a random free quiz right now!</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline" data-gs-action="nav" data-gs-val="part4">📖 Browse Appendices A–E</button>
-          <button type="button" class="btn-amazon-kdp" style="width:auto;padding:10px 20px;" data-gs-action="start-part4-quiz">🎲 Take Free Part IV Quiz &rarr;</button>
+          <button type="button" class="btn-amazon-kdp" style="width:auto;padding:10px 20px;" data-gs-action="start-part4-quiz">🎲 Take Free Appendices Quiz &rarr;</button>
         </div>
       </div>
 
@@ -977,7 +977,7 @@ class GrammarStudio {
       if (this.part4QuizIdx >= this.part4Quiz.length) {
         quizHtml = `
           <div class="gs-road-unit" style="text-align:center;">
-            <h3>🎉 Part IV Free Quiz Complete!</h3>
+            <h3>🎉 Appendices Free Quiz Complete!</h3>
             <p style="font-size:1.1rem;font-weight:700;color:var(--navy);">Score: ${this.part4QuizScore} / ${this.part4Quiz.length}</p>
             <button type="button" class="btn btn-gold btn-sm" data-gs-action="start-part4-quiz">🎲 Generate Another Random Quiz</button>
           </div>

@@ -21,7 +21,7 @@ module.exports = {
     chapters: PART_II_CHAPTERS
   },
   part4: {
-    title: 'Part IV — Appendices & Quick Reference',
+    title: 'Part III — Appendices & Quick Reference',
     subtitle: 'Punctuation, Idioms, One-Word Substitutes, Misspelt Words & Glossary',
     appendices: PART_IV_APPENDICES
   },

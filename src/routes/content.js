@@ -873,7 +873,7 @@ router.get('/grammar/random-quiz', (req, res) => {
   const count = Math.min(25, Math.max(5, parseInt(req.query.count || '10', 10) || 10));
   res.json({
     success: true,
-    title: 'Part IV Free Quick Quiz (Appendices A–E)',
+    title: 'Part III: Appendices Free Quick Quiz (A–E)',
     questions: grammarBookData.generateAppendixRandomQuiz(count)
   });
 });
