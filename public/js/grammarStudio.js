@@ -43,6 +43,8 @@ class GrammarStudio {
     this.sessionStartMs = Date.now();
     this.progress = this.loadLocalProgress();
     this._eventsBound = false;
+    this.drawerOpen = false;
+    this.theme = localStorage.getItem('gs_theme') || 'auto';
   }
 
   getStorageKey() {
@@ -156,10 +158,26 @@ class GrammarStudio {
     switch (action) {
       case 'nav':
         this.clearTestTimer();
+        this.drawerOpen = false;
         this.subPage = val;
         this.render();
         break;
+      case 'toggle-drawer':
+        this.drawerOpen = !this.drawerOpen;
+        this.render();
+        break;
+      case 'close-drawer':
+        this.drawerOpen = false;
+        this.render();
+        break;
+      case 'toggle-theme': {
+        this.theme = this.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('gs_theme', this.theme); } catch { /* ignore */ }
+        this.render();
+        break;
+      }
       case 'open-chapter':
+        this.drawerOpen = false;
         if (!this.isChapterUnlocked(val)) {
           alert('Complete the previous chapter test with 60% or more to unlock this chapter!');
           return;
@@ -493,15 +511,94 @@ class GrammarStudio {
     const root = document.getElementById('grammar-studio-root');
     if (!root || !this.book) return;
 
-    const navHtml = `
-      <div class="gs-nav-bar gs-no-print">
-        <button type="button" class="gs-nav-btn ${this.subPage === 'hub' ? 'active' : ''}" data-gs-action="nav" data-gs-val="hub">🏠 Grammar Hub</button>
-        <button type="button" class="gs-nav-btn ${this.subPage === 'part1' || this.subPage === 'chapter' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part1">📘 Part I: English Grammar</button>
-        <button type="button" class="gs-nav-btn ${this.subPage === 'part2' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part2">✍️ Part II: Writing &amp; Composition</button>
-        <button type="button" class="gs-nav-btn ${this.subPage === 'part4' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part4">📚 Part IV: Appendices &amp; Free Quiz</button>
-        <button type="button" class="gs-nav-btn ${this.subPage === 'dashboard' ? 'active' : ''}" data-gs-action="nav" data-gs-val="dashboard">📊 Progress &amp; Badges</button>
-        <button type="button" class="gs-nav-btn ${this.subPage === 'parent' ? 'active' : ''}" data-gs-action="nav" data-gs-val="parent">👩‍🏫 Parent / Teacher Report</button>
-      </div>
+    if (this.theme === 'dark' || this.theme === 'light') {
+      root.setAttribute('data-theme', this.theme);
+    } else {
+      root.removeAttribute('data-theme');
+    }
+
+    const chapters = this.book.part1.chapters;
+    const totalStars = Object.values(this.progress.chapterStars || {}).reduce((a, b) => a + b, 0);
+    const masteredCount = chapters.filter(c => (this.progress.chapterScores[c.id] || 0) >= 60).length;
+    const overallPct = Math.round((masteredCount / chapters.length) * 100);
+    const userAvatar = window.api?.currentUser?.avatar || '🦁';
+
+    const headerHtml = `
+      <header class="gs-header gs-no-print">
+        <div class="gs-logo">
+          <button type="button" class="gs-btn gs-btn-outline gs-drawer-btn" style="min-height:40px;padding:6px 10px;" data-gs-action="toggle-drawer" aria-label="Open chapter menu">☰</button>
+          <span>✍️ Grammar Studio</span>
+        </div>
+        <div class="gs-header-actions">
+          <span class="gs-star-pill" title="Total Stars Earned">⭐ ${totalStars}</span>
+          <button type="button" class="gs-btn gs-btn-outline" style="min-height:40px;padding:6px 10px;" data-gs-action="toggle-theme" aria-label="Toggle light or dark theme">${this.theme === 'dark' ? '☀️' : '🌙'}</button>
+          <button type="button" class="gs-btn gs-btn-outline" style="min-height:40px;padding:6px 10px;" data-gs-action="nav" data-gs-val="dashboard" aria-label="Learner profile and progress">👤</button>
+        </div>
+      </header>
+    `;
+
+    const sidebarHtml = `
+      <div class="gs-drawer-backdrop ${this.drawerOpen ? 'open' : ''}" data-gs-action="close-drawer"></div>
+      <aside class="gs-sidebar ${this.drawerOpen ? 'drawer-open' : ''} gs-no-print" aria-label="Chapters navigation">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:0.9rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.5px;">Navigation</strong>
+          ${this.drawerOpen ? `<button type="button" class="gs-btn gs-btn-outline" style="min-height:36px;padding:4px 10px;" data-gs-action="close-drawer">✕</button>` : ''}
+        </div>
+        <button type="button" class="gs-chapter-link ${this.subPage === 'hub' ? 'active' : ''}" data-gs-action="nav" data-gs-val="hub"><span>🏠 Grammar Hub</span></button>
+        <button type="button" class="gs-chapter-link ${this.subPage === 'part1' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part1"><span>🗺️ Learning Path</span></button>
+        <button type="button" class="gs-chapter-link ${this.subPage === 'part2' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part2"><span>✍️ Part II: Composition</span></button>
+        <button type="button" class="gs-chapter-link ${this.subPage === 'part4' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part4"><span>📚 Part IV: Appendices</span></button>
+        <button type="button" class="gs-chapter-link ${this.subPage === 'parent' ? 'active' : ''}" data-gs-action="nav" data-gs-val="parent"><span>👩‍🏫 Parent Report</span></button>
+        <hr style="border:none;border-top:1px dotted var(--border);margin:12px 0;">
+        <strong style="font-size:0.82rem;color:var(--ink-soft);display:block;margin-bottom:8px;">PART I CHAPTERS</strong>
+        ${chapters.map(ch => {
+          const unlocked = this.isChapterUnlocked(ch.id);
+          const isActive = this.subPage === 'chapter' && this.activeChapterId === ch.id;
+          return `
+            <button type="button" class="gs-chapter-link ${isActive ? 'active' : ''} ${!unlocked ? 'locked' : ''}" data-gs-action="open-chapter" data-gs-val="${ch.id}">
+              <span>${ch.number}. ${this.escapeHtml(ch.title)}</span>
+              <span>${unlocked ? ((this.progress.chapterStars[ch.id] || 0) > 0 ? '⭐' + this.progress.chapterStars[ch.id] : '→') : '🔒'}</span>
+            </button>
+          `;
+        }).join('')}
+      </aside>
+    `;
+
+    const rightPanelHtml = `
+      <aside class="gs-progress gs-no-print" aria-label="Progress summary">
+        <div class="gs-panel gs-panel--result" style="text-align:center;">
+          <div class="gs-progress-ring" data-label="${overallPct}%" style="margin:0 auto 10px;background:conic-gradient(var(--success) calc(${overallPct} * 1%), var(--surface-2) 0);">
+            <div class="gs-progress-ring-inner">${overallPct}%</div>
+          </div>
+          <h4 style="margin:0 0 4px;">Mastery Progress</h4>
+          <p style="font-size:var(--fs-sm);color:var(--ink-soft);margin:0;">${masteredCount} of ${chapters.length} Chapters Mastered</p>
+        </div>
+        <div class="gs-panel gs-panel--practice">
+          <h4 style="margin-top:0;">🔥 Streak &amp; Badges</h4>
+          <p style="margin:0 0 8px;font-weight:700;">Streak: ${this.progress.streakDays || 1} Day(s) &bull; ⭐ ${totalStars} Stars</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${(this.progress.badges || []).length ? this.progress.badges.map(b => `<span class="gs-badge-pill">🏅 ${this.escapeHtml(b)}</span>`).join('') : '<span style="font-size:0.84rem;color:var(--ink-soft);">Pass a Chapter Test (≥60%) to unlock badges!</span>'}
+          </div>
+        </div>
+        <div class="gs-panel gs-panel--rule">
+          <h4 style="margin-top:0;">🧠 Saved Rule Cards (${(this.progress.savedRuleCards || []).length})</h4>
+          ${(this.progress.savedRuleCards || []).length ? this.progress.savedRuleCards.slice(0, 3).map(c => `
+            <div class="gs-rule-card-dashed" style="margin-bottom:8px;padding:10px;text-align:left;font-size:0.82rem;">
+              <strong>${this.escapeHtml(c.title)}</strong>
+              <div style="white-space:pre-line;margin-top:4px;">${this.escapeHtml(c.back)}</div>
+            </div>
+          `).join('') : '<p style="font-size:0.84rem;color:var(--ink-soft);margin:0;">Save Rule Cards inside lessons for quick revision.</p>'}
+        </div>
+      </aside>
+    `;
+
+    const bottomNavHtml = `
+      <nav class="gs-bottom-nav gs-no-print" aria-label="Mobile grammar navigation">
+        <button type="button" class="${this.subPage === 'hub' ? 'active' : ''}" data-gs-action="nav" data-gs-val="hub"><span>🏠</span><span>Home</span></button>
+        <button type="button" class="${this.subPage === 'part1' || this.subPage === 'chapter' ? 'active' : ''}" data-gs-action="nav" data-gs-val="part1"><span>📘</span><span>Chapters</span></button>
+        <button type="button" class="${this.subPage === 'part4' ? 'active' : ''}" data-gs-action="start-part4-quiz"><span>⚡</span><span>Practice</span></button>
+        <button type="button" class="${this.subPage === 'dashboard' ? 'active' : ''}" data-gs-action="nav" data-gs-val="dashboard"><span>📊</span><span>Progress</span></button>
+      </nav>
     `;
 
     let bodyHtml = '';
@@ -513,7 +610,15 @@ class GrammarStudio {
     else if (this.subPage === 'dashboard') bodyHtml = this.renderDashboard();
     else if (this.subPage === 'parent') bodyHtml = this.renderParentReport();
 
-    root.innerHTML = navHtml + bodyHtml;
+    root.innerHTML = `
+      <div class="gs-app">
+        ${headerHtml}
+        ${sidebarHtml}
+        <main class="gs-main">${bodyHtml}</main>
+        ${rightPanelHtml}
+        ${bottomNavHtml}
+      </div>
+    `;
   }
 
   renderHub() {
@@ -640,47 +745,47 @@ class GrammarStudio {
     let content = '';
     if (this.activeStep === 'learn') {
       content = `
-        <div class="gs-road-unit">
-          <h3 style="font-family:Georgia,serif;color:var(--navy);margin-top:0;">${ch.icon} Chapter ${ch.number}: ${this.escapeHtml(ch.title)}</h3>
-          <p style="font-size:1.02rem;line-height:1.7;color:#1e293b;">${this.escapeHtml(ch.learn.summary)}</p>
-          <div style="background:#fffbeb;border-left:4px solid #f59e0b;padding:14px 16px;border-radius:10px;margin:16px 0;">
-            <strong style="color:#92400e;">📌 Core Rule:</strong> ${this.escapeHtml(ch.learn.rule)}
+        <div class="gs-panel">
+          <h3 style="margin-top:0;">${ch.icon} Chapter ${ch.number}: ${this.escapeHtml(ch.title)}</h3>
+          <p style="font-size:var(--fs-base);line-height:1.7;">${this.escapeHtml(ch.learn.summary)}</p>
+          <div class="gs-rule-card-dashed" style="text-align:left;margin:16px 0;cursor:default;">
+            <strong>📌 Core Rule:</strong> ${this.escapeHtml(ch.learn.rule)}
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" data-gs-action="speak-text" data-gs-val="${this.escapeHtml(ch.learn.summary + ' ' + ch.learn.rule)}">🎙️ Listen</button>
-            <button type="button" class="btn btn-gold btn-sm" data-gs-action="step" data-gs-val="see">Next: Colour-Coded Examples →</button>
+            <button type="button" class="gs-btn gs-btn-outline" data-gs-action="speak-text" data-gs-val="${this.escapeHtml(ch.learn.summary + ' ' + ch.learn.rule)}">🎙️ Listen</button>
+            <button type="button" class="gs-btn gs-btn-primary" data-gs-action="step" data-gs-val="see">Next: Colour-Coded Examples →</button>
           </div>
         </div>
       `;
     } else if (this.activeStep === 'see') {
       content = `
-        <div class="gs-road-unit">
-          <h3 style="font-family:Georgia,serif;color:var(--navy);margin-top:0;">🎨 Colour-Coded Examples</h3>
-          <div style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px;">
-            <span class="pos-token pos-noun">Noun</span>
-            <span class="pos-token pos-verb">Verb</span>
-            <span class="pos-token pos-adj">Adjective</span>
-            <span class="pos-token pos-adv">Adverb</span>
-            <span class="pos-token pos-prep">Preposition</span>
-            <span class="pos-token pos-conj">Conjunction</span>
-            <span class="pos-token pos-pron">Pronoun</span>
+        <div class="gs-panel">
+          <h3 style="margin-top:0;">🎨 Colour-Coded Examples</h3>
+          <div style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="pos pos-noun">Noun</span>
+            <span class="pos pos-verb">Verb</span>
+            <span class="pos pos-adjective">Adjective</span>
+            <span class="pos pos-adverb">Adverb</span>
+            <span class="pos pos-preposition">Preposition</span>
+            <span class="pos pos-conjunction">Conjunction</span>
+            <span class="pos pos-pronoun">Pronoun</span>
           </div>
           ${ch.see.map(ex => `
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:12px;">
-              <div>${ex.tokens.map(t => `<span class="pos-token pos-${t.pos || 'plain'}">${this.escapeHtml(t.text)}</span>`).join('')}</div>
-              <div style="font-size:0.84rem;color:#475569;margin-top:6px;">💡 ${this.escapeHtml(ex.note)}</div>
+            <div class="gs-example">
+              <div>${ex.tokens.map(t => `<span class="pos pos-${t.pos || 'plain'}">${this.escapeHtml(t.text)}</span> `).join('')}</div>
+              <div style="font-size:var(--fs-sm);color:var(--ink-soft);margin-top:6px;">💡 ${this.escapeHtml(ex.note)}</div>
             </div>
           `).join('')}
-          <button type="button" class="btn btn-gold btn-sm" data-gs-action="step" data-gs-val="try">Next: Try Mini-Exercises →</button>
+          <button type="button" class="gs-btn gs-btn-primary" data-gs-action="step" data-gs-val="try">Next: Try Mini-Exercises →</button>
         </div>
       `;
     } else if (this.activeStep === 'remember') {
       const saved = this.progress.savedRuleCards.some(c => c.id === ch.id);
       content = `
-        <div class="gs-road-unit">
-          <h3 style="font-family:Georgia,serif;color:var(--navy);margin-top:0;">🧠 Rule Card (Click to Flip)</h3>
-          <div class="gs-rule-card" data-gs-action="flip-card">
-            <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;opacity:0.85;margin-bottom:8px;">
+        <div class="gs-panel gs-panel--rule">
+          <h3 style="margin-top:0;">🧠 Rule Card (Click to Flip)</h3>
+          <div class="gs-rule-card-dashed" data-gs-action="flip-card">
+            <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--info);font-weight:800;margin-bottom:8px;">
               ${this.ruleCardFlipped ? 'Answer / Summary' : 'Rule Question — Tap to Flip'}
             </div>
             <div style="font-size:1.15rem;font-weight:700;white-space:pre-line;">
@@ -688,8 +793,8 @@ class GrammarStudio {
             </div>
           </div>
           <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" data-gs-action="save-card">${saved ? '✓ Saved to Revision Deck' : '💾 Save Rule Card'}</button>
-            <button type="button" class="btn btn-gold btn-sm" data-gs-action="step" data-gs-val="check">Next: Lesson Check →</button>
+            <button type="button" class="gs-btn gs-btn-outline" data-gs-action="save-card">${saved ? '✓ Saved to Revision Deck' : '💾 Save Rule Card'}</button>
+            <button type="button" class="gs-btn gs-btn-primary" data-gs-action="step" data-gs-val="check">Next: Lesson Check →</button>
           </div>
         </div>
       `;
@@ -699,12 +804,12 @@ class GrammarStudio {
 
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
-        <button type="button" class="btn btn-outline btn-sm" data-gs-action="nav" data-gs-val="part1">← Back to Learning Path</button>
-        <strong style="color:var(--navy);">${this.isFinalAssessment ? '🏆 Final Assessment (All Chapters)' : `Chapter ${ch.number}: ${this.escapeHtml(ch.title)}`}</strong>
+        <button type="button" class="gs-btn gs-btn-outline" style="min-height:42px;padding:6px 14px;" data-gs-action="nav" data-gs-val="part1">← Learning Path</button>
+        <strong>${this.isFinalAssessment ? '🏆 Final Assessment (All Chapters)' : `Chapter ${ch.number}: ${this.escapeHtml(ch.title)}`}</strong>
       </div>
       ${!this.isFinalAssessment ? `
-        <div class="gs-rhythm-bar">
-          ${steps.map(s => `<button type="button" class="gs-step-pill ${this.activeStep === s.id ? 'active' : ''}" data-gs-action="step" data-gs-val="${s.id}">${s.label}</button>`).join('')}
+        <div class="gs-tabs" role="tablist" aria-label="Lesson steps">
+          ${steps.map(s => `<button type="button" class="gs-tab" role="tab" aria-selected="${this.activeStep === s.id ? 'true' : 'false'}" data-gs-action="step" data-gs-val="${s.id}">${s.label}</button>`).join('')}
         </div>
       ` : ''}
       ${content}
