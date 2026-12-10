@@ -156,26 +156,72 @@ router.get('/topics/:subjectId', optionalAuth, async (req, res) => {
 router.get('/lesson/:topicId', requireRegisteredUser, async (req, res) => {
   try {
     const { topicId } = req.params;
+    const subjectIdHint = req.query.subjectId ? String(req.query.subjectId).trim() : null;
 
-    // Commercial Enrolment Guard
+    // Commercial Enrolment & Granular Subject/Topic Unlock Guard
     const courseId = await resolveCourseForContentTopic(topicId);
+    const topicRowForGuard = await dbAdapter.queryOne('SELECT subject_id FROM topics WHERE id = ?', [topicId]);
+    const effectiveSubjectId = subjectIdHint || topicRowForGuard?.subject_id || null;
+
     if (courseId && req.user && req.user.is_admin !== 1 && req.user.is_admin !== true && req.user.username?.toLowerCase() !== 'jitu') {
+      const candidateIds = Array.from(new Set(
+        [courseId, effectiveSubjectId, topicId].filter(Boolean).map(s => String(s).trim().toLowerCase())
+      ));
+      const placeholders = candidateIds.map(() => '?').join(', ');
       const enr = await dbAdapter.queryOne(
-        "SELECT id FROM user_enrolments WHERE user_id = ? AND course_id = ? AND status = 'active'",
-        [req.user.id, courseId]
+        `SELECT id FROM user_enrolments WHERE user_id = ? AND status = 'active' AND LOWER(course_id) IN (${placeholders})`,
+        [req.user.id, ...candidateIds]
       );
       if (!enr) {
         return res.status(403).json({
           error: 'enrolment_required',
           course_id: courseId,
-          message: `Enrolment required to access lessons for ${courseId.replace('class-', 'Class ')}.`
+          subject_id: effectiveSubjectId,
+          topic_id: topicId,
+          message: `Unlock required to access lessons for ${courseId.replace('class-', 'Class ')}.`
         });
       }
     }
 
     const topic = await dbAdapter.queryOne('SELECT * FROM topics WHERE id = ?', [topicId]);
     if (!topic) {
-      return res.status(404).json({ error: 'Topic not found' });
+      // Dynamic study guide fallback for unit-* and sec-* topics (Classes IV-X & Science/Aptitude)
+      let sectionName = topicId.startsWith('sec-') ? decodeURIComponent(topicId.slice(4)) : topicId.replace(/^unit-/, '').replace(/-/g, ' ');
+      let qQuery = 'SELECT section, hint, explanation FROM questions WHERE 1=1';
+      const qParams = [];
+      if (effectiveSubjectId) {
+        qQuery += ' AND subject_id = ?';
+        qParams.push(effectiveSubjectId);
+      }
+      if (topicId.startsWith('sec-')) {
+        qQuery += ' AND section = ?';
+        qParams.push(sectionName);
+      }
+      qQuery += ' LIMIT 12';
+      const sampleQs = await dbAdapter.queryAll(qQuery, qParams);
+      if (sampleQs.length === 0) {
+        return res.status(404).json({ error: 'Topic not found' });
+      }
+      const subject = effectiveSubjectId
+        ? await dbAdapter.queryOne('SELECT id, name, icon, color FROM subjects WHERE id = ?', [effectiveSubjectId])
+        : null;
+      const notesHtml = sampleQs
+        .filter(q => q.explanation || q.hint)
+        .slice(0, 6)
+        .map((q, idx) => `<div style="margin-bottom:12px;padding:12px;background:#fffdf7;border-left:4px solid #f2a51e;border-radius:8px;"><strong>Concept ${idx + 1}:</strong> ${q.explanation || q.hint}</div>`)
+        .join('') || '<p>Review the key formulas and rules, then launch the Practice Drill to test your mastery.</p>';
+
+      return res.json({
+        topic: { id: topicId, title: sectionName, subject_id: effectiveSubjectId, key_rules: [] },
+        subject,
+        lesson: {
+          id: `dyn-${topicId}`,
+          topic_id: topicId,
+          title: `${sectionName} — Study Notes & Key Concepts`,
+          content: `<p>Structured concept highlights curated from the <strong>${subject ? subject.name : 'Talent Hunt'}</strong> question bank:</p>${notesHtml}`,
+          examples: []
+        }
+      });
     }
 
     const lesson = await dbAdapter.queryOne('SELECT * FROM lessons WHERE topic_id = ?', [topicId]);

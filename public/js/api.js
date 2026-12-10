@@ -12,6 +12,10 @@ class ApiClient {
   setSession(token, user) {
     this.token = token;
     this.currentUser = user;
+    if (token && user && !user.is_admin) {
+      // Never retain a stale admin session when signing in as a student
+      this.setAdminSession(null, null);
+    }
     if (token) {
       localStorage.setItem('talenthunt_token', token);
     } else {

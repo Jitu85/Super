@@ -741,6 +741,8 @@ router.get('/admin/users', requireAdmin, async (req, res) => {
     const totalCount = users.length;
     const studentCount = users.filter(u => u.user_type === 'student').length;
     const otherCount = users.filter(u => u.user_type === 'other').length;
+    const qCountRow = await dbAdapter.queryOne('SELECT COUNT(*) as count FROM questions');
+    const totalQuestions = qCountRow ? parseInt(qCountRow.count, 10) : 0;
 
     res.json({
       stats: {
@@ -749,7 +751,8 @@ router.get('/admin/users', requireAdmin, async (req, res) => {
         other: otherCount,
         total_registered_users: totalCount,
         student_count: studentCount,
-        other_count: otherCount
+        other_count: otherCount,
+        total_questions: totalQuestions
       },
       users
     });

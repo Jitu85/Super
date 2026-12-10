@@ -746,14 +746,19 @@ class App {
     }
   }
 
-  openAdminDashboard() {
+  async openAdminDashboard() {
+    if (!window.api || !window.api.adminToken) {
+      this.openAdminPortal();
+      return;
+    }
+    const ok = await this.loadAdminUsers();
+    if (!ok) return;
     this.topView = 'admin-dashboard';
     document.body.classList.remove('student-mode');
     this.hideAllTopViews();
     const adminDashView = document.getElementById('view-admin-dashboard');
     if (adminDashView) adminDashView.style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    this.loadAdminUsers();
   }
 
   goToLicenceOrStudent() {
@@ -1677,6 +1682,10 @@ class App {
   }
 
   updateUserUI() {
+    const adminHeaderBtn = document.getElementById('student-header-admin-btn');
+    if (adminHeaderBtn) {
+      adminHeaderBtn.style.display = (window.api && window.api.adminToken) ? 'inline-flex' : 'none';
+    }
     const nameEl = document.getElementById('user-header-name');
     const avatarEl = document.getElementById('user-header-avatar');
     const starsEl = document.getElementById('user-header-stars');
@@ -1753,6 +1762,7 @@ class App {
         document.getElementById('olympiads-hub-view').style.display = 'block';
         break;
       case 'vedic':
+      case 'vedic-maths':
         document.getElementById('vedic-view').style.display = 'block';
         break;
       case 'famous-tales':
@@ -1807,7 +1817,7 @@ class App {
   }
 
   updateStudentHeaderActive(view) {
-    const practiceViews = ['classes', 'grammar', 'famous-tales', 'olympiads-hub', 'vedic', 'subjects', 'subject-detail', 'lesson', 'practice', 'olympiad-room', 'results'];
+    const practiceViews = ['classes', 'grammar', 'famous-tales', 'olympiads-hub', 'vedic', 'vedic-maths', 'subjects', 'subject-detail', 'lesson', 'practice', 'olympiad-room', 'results'];
     document.querySelectorAll('.student-app-nav-link').forEach(btn => {
       const nav = btn.getAttribute('data-nav');
       const isActive = nav === view || (nav === 'olympiads-hub' && practiceViews.includes(view));
@@ -2770,7 +2780,7 @@ class App {
 
       const units = data.units || [];
       const courseId = this.resolveCourseIdFromSubject(subject.id);
-      const isEnr = this.isEnrolled(courseId);
+      const isEnr = this.isEnrolled(courseId) || this.isEnrolled(subject.id);
 
       const lockedTeaserBanner = !isEnr ? `
         <div style="background: linear-gradient(135deg, #fffdf7, #fef3c7); border: 1.5px solid #f59e0b; border-radius: 14px; padding: 16px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
@@ -2955,7 +2965,7 @@ class App {
             <div style="font-size: 2.5rem; margin-bottom: 12px;">🔒</div>
             <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 0 0 8px;">Registration Required for Lessons</h3>
             <p style="color: var(--ink); font-size: 0.95rem; margin-bottom: 20px;">
-              Please register your free student account or log in to read full lesson chapters and explanations.
+              Please register your student account or log in to read full lesson chapters and explanations.
             </p>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
               <button class="btn btn-primary" onclick="window.app.openRegistrationView()">Register Free Account</button>
@@ -4851,7 +4861,10 @@ class App {
       if (usersTabCount) usersTabCount.textContent = (this.adminUsers || []).length;
 
       const statQuestions = document.getElementById('admin-stat-questions');
-      if (statQuestions) statQuestions.textContent = '1,421 Master Qs';
+      if (statQuestions) {
+        const totalQs = stats.total_questions ? Number(stats.total_questions).toLocaleString() : '2,175+';
+        statQuestions.textContent = `${totalQs} Master Qs`;
+      }
 
       if (statDb) {
         try {
@@ -4863,8 +4876,14 @@ class App {
       }
 
       this.renderAdminUsersTable(this.adminUsers);
+      return true;
     } catch (err) {
       console.error('Failed to load admin users:', err);
+      if (err && (err.status === 401 || err.status === 403 || String(err.message || '').toLowerCase().includes('admin'))) {
+        if (window.api) window.api.adminLogout();
+        this.openAdminPortal();
+      }
+      return false;
     } finally {
       if (refreshBtn) {
         setTimeout(() => refreshBtn.classList.remove('spinning'), 650);
