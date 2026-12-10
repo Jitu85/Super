@@ -945,7 +945,7 @@ class App {
     if (optionsGrid) {
       const letters = ['A', 'B', 'C', 'D'];
       optionsGrid.innerHTML = q.options.map((opt, i) => `
-        <button class="mini-opt-btn" onclick="window.app.selectMiniQuizOption(${i})">
+        <button class="mini-opt-btn" data-onclick="window.app.selectMiniQuizOption(${i})">
           <span>${letters[i]}.</span> ${opt}
         </button>
       `).join('');
@@ -1204,7 +1204,7 @@ class App {
         ${filtered.map(book => `
           <article class="live-book-card" id="book-${book.id || ''}">
             <div>
-              ${book.cover ? `<img src="${book.cover}" alt="${book.title}" class="live-book-cover" loading="lazy" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;}else{this.style.display='none';}" data-fallback="${book.amazonCover || ''}">` : ''}
+              ${book.cover ? `<img src="${book.cover}" alt="${book.title}" class="live-book-cover" loading="lazy" data-onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;}else{this.style.display='none';}" data-fallback="${book.amazonCover || ''}">` : ''}
               ${book.badge ? `<span class="book-badge">${book.badge}</span>` : ''}
               <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 8px 0 4px;">${book.title}</h3>
               ${book.subtitle ? `<p style="color: var(--gold-hover); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px;">${book.subtitle}</p>` : ''}
@@ -1271,7 +1271,7 @@ class App {
             <span class="book-tag">${book.genreLabel || book.category}</span>
             <span class="book-amazon-badge">Amazon KDP</span>
           </div>
-          ${book.cover ? `<img src="${book.cover}" alt="${book.title}" class="live-book-cover" loading="lazy" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;}else{this.style.display='none';}" data-fallback="${book.amazonCover || ''}">` : ''}
+          ${book.cover ? `<img src="${book.cover}" alt="${book.title}" class="live-book-cover" loading="lazy" data-onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;}else{this.style.display='none';}" data-fallback="${book.amazonCover || ''}">` : ''}
           <h3 class="showcase-book-title">${book.title}</h3>
           <p class="showcase-book-author">${book.badge || 'By Abhijit Kumar Misra'}</p>
           <p class="showcase-book-desc">${book.description || ''}</p>
@@ -1943,22 +1943,78 @@ class App {
     }
   }
 
-  showEnrolModal(courseId) {
+  showEnrolModal(courseOrPayload) {
     if (!this.isUserRegistered()) {
-      this.showRegistrationNotice('Please register or log in to enrol in courses.');
+      this.showRegistrationNotice('Please register or log in to unlock courses, subjects, or topics.');
       return;
     }
+
+    const opts = (typeof courseOrPayload === 'object' && courseOrPayload !== null)
+      ? courseOrPayload
+      : { course_id: courseOrPayload };
+
+    const courseId = opts.course_id || `class-${this.selectedGrade || 3}`;
+    const subjectId = opts.subject_id || null;
+    const topicId = opts.topic_id || null;
     this.pendingEnrolCourseId = courseId;
+    this.pendingResumePractice = opts.resumePractice || null;
+
+    // Default unlock selection: topic if triggered from a topic, else course
+    this.pendingUnlockSelection = topicId
+      ? { item_type: 'topic', item_id: topicId, grade: this.selectedGrade }
+      : { item_type: 'course', item_id: courseId, grade: this.selectedGrade };
+
     const modal = document.getElementById('course-enrol-modal');
     const title = document.getElementById('enrol-modal-title');
     const desc = document.getElementById('enrol-modal-description');
     const badge = document.getElementById('enrol-modal-badge');
+    const granularBox = document.getElementById('enrol-granular-options');
+
+    if (granularBox) {
+      if (topicId || subjectId) {
+        const topicPrice = opts.topic_price_inr || 29;
+        const subjectPrice = opts.subject_price_inr || 99;
+        const gNum = parseInt(String(courseId).replace(/\D+/g, ''), 10) || 3;
+        const coursePrice = gNum >= 9 ? 349 : (gNum >= 6 ? 299 : 249);
+        const choices = [];
+        if (topicId) {
+          choices.push({ type: 'topic', id: topicId, label: 'Unlock This Topic Only', sub: 'Instant access to this topic & practice drill', price: topicPrice });
+        }
+        if (subjectId) {
+          choices.push({ type: 'subject', id: subjectId, label: 'Unlock Subject Bundle', sub: `All topics & practice drills in ${subjectId.replace(/-/g, ' ')}`, price: subjectPrice });
+        }
+        choices.push({ type: 'course', id: courseId, label: `Unlock Full Class ${gNum} Suite`, sub: 'All subjects, topics & Olympiad mock exams', price: coursePrice });
+
+        granularBox.style.display = 'block';
+        granularBox.innerHTML = `
+          <div style="font-weight:700;color:var(--navy);font-size:0.9rem;margin-bottom:8px;">Choose Your Unlock Level:</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${choices.map((c, idx) => `
+              <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1.5px solid ${idx === 0 ? '#f59e0b' : '#e2e8f0'};background:${idx === 0 ? '#fffbeb' : '#ffffff'};border-radius:12px;cursor:pointer;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <input type="radio" name="enrol-unlock-tier" value="${c.type}:${c.id}" ${idx === 0 ? 'checked' : ''} data-onchange="window.app.selectUnlockTier('${c.type}', '${c.id}')">
+                  <div>
+                    <strong style="color:var(--navy);font-size:0.92rem;display:block;">${this.escapeHtml(c.label)}</strong>
+                    <span style="font-size:0.78rem;color:#64748b;">${this.escapeHtml(c.sub)}</span>
+                  </div>
+                </div>
+                <span class="book-badge" style="background:#17477f;color:#fff;font-size:0.88rem;white-space:nowrap;">₹${c.price}</span>
+              </label>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        granularBox.style.display = 'none';
+        granularBox.innerHTML = '';
+      }
+    }
+
     if (title && desc) {
       if (courseId.startsWith('class-')) {
         const g = courseId.replace('class-', '');
-        title.textContent = `Unlock Class ${g} Academic Suite`;
+        title.textContent = topicId ? `Unlock Class ${g} Practice` : `Unlock Class ${g} Academic Suite`;
         if (badge) badge.textContent = `✨ Class ${g} Comprehensive Access`;
-        desc.textContent = `Get unlimited full-year access to all Class ${g} subject question banks (Mathematics, Science, English, Aptitude), multi-tier drills, audio lessons, and timed National Olympiad mock exams.`;
+        desc.textContent = `Get unlimited access to Class ${g} subject question banks (Mathematics, Science, English, Aptitude), multi-tier drills, audio lessons, and timed Olympiad mock exams.`;
       } else if (courseId === 'vedic-maths') {
         title.textContent = 'Unlock Vedic Mathematics Academy';
         if (badge) badge.textContent = '✨ Ancient Speed Math';
@@ -1974,21 +2030,35 @@ class App {
       }
     }
     if (modal && typeof modal.showModal === 'function') {
+      if (modal.open) modal.close();
       modal.showModal();
     }
   }
 
+  selectUnlockTier(itemType, itemId) {
+    this.pendingUnlockSelection = {
+      item_type: itemType,
+      item_id: itemId,
+      grade: this.selectedGrade
+    };
+  }
+
   async confirmEnrolCourse() {
-    const courseId = this.pendingEnrolCourseId;
+    const sel = this.pendingUnlockSelection || {
+      item_type: 'course',
+      item_id: this.pendingEnrolCourseId,
+      grade: this.selectedGrade
+    };
+    const courseId = sel.item_id;
     if (!courseId) return;
     const btn = document.getElementById('btn-confirm-enrol');
     const originalText = btn ? btn.innerHTML : '';
     if (btn) {
-      btn.innerHTML = '⏳ Activating Enrolment...';
+      btn.innerHTML = '⏳ Processing Unlock...';
       btn.disabled = true;
     }
     try {
-      const order = await window.api.createUnlockOrder('course', courseId, this.selectedGrade);
+      const order = await window.api.createUnlockOrder(sel.item_type, sel.item_id, sel.grade || this.selectedGrade);
 
       const finalizeUnlock = async (payResp = {}) => {
         const res = await window.api.verifyUnlock({
@@ -2009,11 +2079,12 @@ class App {
         await this.loadCockpitSubjects(this.selectedGrade);
 
         if (window.soundFX) window.soundFX.playFanfare();
-        const friendlyName = courseId.startsWith('class-')
-          ? `Class ${courseId.replace('class-', '')}`
-          : (courseId === 'vedic-maths' ? 'Vedic Mathematics Academy' : 'English Grammar Masterclass');
-        alert(`🎉 Payment verified (₹${order.amount_inr})! ${friendlyName} is now unlocked!`);
-        if (this.pendingOlympiadId) {
+        alert(`🎉 Payment verified (₹${order.amount_inr})! ${order.label} is now unlocked!`);
+        if (this.pendingResumePractice) {
+          const p = this.pendingResumePractice;
+          this.pendingResumePractice = null;
+          this.startPractice(p.topicId, p.subjectId);
+        } else if (this.pendingOlympiadId) {
           const resumeId = this.pendingOlympiadId;
           this.pendingOlympiadId = null;
           this.startOlympiadExam(resumeId);
@@ -2085,10 +2156,10 @@ class App {
                 </div>
               </div>
               <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button class="btn btn-secondary" onclick="window.app.navigateTo('vedic-maths')" style="white-space: nowrap; font-weight: 700; padding: 12px 18px; font-size: 0.95rem;">
+                <button class="btn btn-secondary" data-onclick="window.app.navigateTo('vedic-maths')" style="white-space: nowrap; font-weight: 700; padding: 12px 18px; font-size: 0.95rem;">
                   ⚡ Vedic Maths Masterclass
                 </button>
-                <button class="btn btn-gold" onclick="window.app.showEnrolModal('${courseId}')" style="white-space: nowrap; font-weight: 700; padding: 12px 18px; font-size: 0.95rem; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);">
+                <button class="btn btn-gold" data-onclick="window.app.showEnrolModal('${courseId}')" style="white-space: nowrap; font-weight: 700; padding: 12px 18px; font-size: 0.95rem; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);">
                   🔓 Enrol in Class ${grade} &rarr;
                 </button>
               </div>
@@ -2110,7 +2181,7 @@ class App {
                 </div>
               </div>
               <div>
-                <button class="btn btn-gold" onclick="window.app.showEnrolModal('${courseId}')" style="white-space: nowrap; font-weight: 700; padding: 12px 22px; font-size: 0.95rem; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);">
+                <button class="btn btn-gold" data-onclick="window.app.showEnrolModal('${courseId}')" style="white-space: nowrap; font-weight: 700; padding: 12px 22px; font-size: 0.95rem; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);">
                   🔓 Enrol in Class ${grade} / Unlock Access &rarr;
                 </button>
               </div>
@@ -2220,7 +2291,7 @@ class App {
           `;
 
         return `
-          <div class="cockpit-subject-card" onclick="window.app.navigateTo('subject-detail', { subjectId: '${s.id}' })">
+          <div class="cockpit-subject-card" data-onclick="window.app.navigateTo('subject-detail', { subjectId: '${s.id}' })">
             <div class="sub-header">
               <div class="sub-icon">${s.icon || '📘'}</div>
               <div>
@@ -2335,7 +2406,7 @@ class App {
               </div>
             </div>
             <div class="floral-status-right">
-              <button class="btn btn-gold floral-unlock-btn" onclick="window.app.showEnrolModal('famous-tales')">
+              <button class="btn btn-gold floral-unlock-btn" data-onclick="window.app.showEnrolModal('famous-tales')">
                 🔓 Unlock 3-Year Pass &rarr;
               </button>
             </div>
@@ -2659,7 +2730,7 @@ class App {
       <div class="teaser-prompt">${teaser.prompt}</div>
       <div class="teaser-options-grid">
         ${teaser.options.map((opt, idx) => `
-          <button type="button" class="teaser-opt-btn" onclick="window.app.handleTeaserAnswer(${idx}, '${teaser.id}')">
+          <button type="button" class="teaser-opt-btn" data-onclick="window.app.handleTeaserAnswer(${idx}, '${teaser.id}')">
             <span class="teaser-opt-bubble">${letters[idx]}</span>
             <span>${opt}</span>
           </button>
@@ -2710,7 +2781,7 @@ class App {
     };
 
     container.innerHTML = this.subjects.map(s => `
-      <div class="subject-card ${s.slug === 'mathematics' ? 'subject-card-math' : (s.slug === 'english' ? 'subject-card-english' : (s.slug.includes('science') ? 'subject-card-science' : 'subject-card-aptitude'))}" onclick="window.app.navigateTo('subject-detail', { subjectId: '${s.id}' })">
+      <div class="subject-card ${s.slug === 'mathematics' ? 'subject-card-math' : (s.slug === 'english' ? 'subject-card-english' : (s.slug.includes('science') ? 'subject-card-science' : 'subject-card-aptitude'))}" data-onclick="window.app.navigateTo('subject-detail', { subjectId: '${s.id}' })">
         <div class="subject-card-header">
           <div class="subject-icon-box">${s.icon}</div>
           <div>
@@ -2772,7 +2843,7 @@ class App {
             <div style="font-size: 2.5rem; margin-bottom: 12px;">📚</div>
             <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 0 0 8px;">Chapters Coming Soon</h3>
             <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 18px;">The interactive chapters and practice modules for ${this.escapeHtml(subject.name)} are currently being prepared.</p>
-            <button class="btn btn-primary btn-sm" onclick="window.app.navigateTo('subjects')">← Back to Subjects</button>
+            <button class="btn btn-primary btn-sm" data-onclick="window.app.navigateTo('subjects')">← Back to Subjects</button>
           </div>
         `;
         return;
@@ -2791,7 +2862,7 @@ class App {
               <p style="margin: 2px 0 0; color: #78350f; font-size: 0.85rem;">You are exploring the chapter syllabus. Practice question sets and audio lectures are locked for enrolled learners.</p>
             </div>
           </div>
-          <button class="btn btn-gold btn-sm" onclick="window.app.showEnrolModal('${courseId}')" style="font-weight: 700; white-space: nowrap;">
+          <button class="btn btn-gold btn-sm" data-onclick="window.app.showEnrolModal('${courseId}')" style="font-weight: 700; white-space: nowrap;">
             🔓 Enrol &amp; Unlock All Units &rarr;
           </button>
         </div>
@@ -2813,14 +2884,14 @@ class App {
                   <div class="unit-header-actions">
                     <span class="unit-q-badge">${u.question_count} Questions</span>
                     <div class="unit-difficulty-picker">
-                      <button class="diff-pill-btn diff-pill-easy" onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'easy')" title="Foundation level drill (Easy)">🟢 Easy</button>
-                      <button class="diff-pill-btn diff-pill-medium" onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'medium')" title="Standard Curriculum drill (Medium)">🟡 Medium</button>
-                      <button class="diff-pill-btn diff-pill-hard" onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'hard')" title="Olympiad HOTS drill (Hard)">🔴 Hard</button>
+                      <button class="diff-pill-btn diff-pill-easy" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'easy')" title="Foundation level drill (Easy)">🟢 Easy</button>
+                      <button class="diff-pill-btn diff-pill-medium" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'medium')" title="Standard Curriculum drill (Medium)">🟡 Medium</button>
+                      <button class="diff-pill-btn diff-pill-hard" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'hard')" title="Olympiad HOTS drill (Hard)">🔴 Hard</button>
                     </div>
-                    <button class="btn btn-gold btn-sm" onclick="window.app.startUnitPractice('${u.id}', '${subject.id}')" title="Tier 1: Quick untimed Topic Practice Drill">
+                    <button class="btn btn-gold btn-sm" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}')" title="Tier 1: Quick untimed Topic Practice Drill">
                       🎯 Drill
                     </button>
-                    <button class="btn btn-primary btn-sm" onclick="window.app.startUnitMasteryTest('${u.id}', '${subject.id}')" title="Tier 2: Chapter Mastery Test (25 Qs • 30 Min)">
+                    <button class="btn btn-primary btn-sm" data-onclick="window.app.startUnitMasteryTest('${u.id}', '${subject.id}')" title="Tier 2: Chapter Mastery Test (25 Qs • 30 Min)">
                       ⏱️ Mastery (25 Qs)
                     </button>
                   </div>
@@ -2830,7 +2901,7 @@ class App {
                     ${u.sections.map(sec => `
                       <div class="subtopic-pill">
                         <span class="subtopic-name" title="${this.escapeHtml(sec.title)}">📘 ${this.escapeHtml(sec.title)}</span>
-                        <button class="subtopic-btn" onclick="window.app.navigateTo('practice', { topicId: '${sec.id}', subjectId: '${subject.id}' })">
+                        <button class="subtopic-btn" data-onclick="window.app.navigateTo('practice', { topicId: '${sec.id}', subjectId: '${subject.id}' })">
                           ${sec.count} Qs &rarr;
                         </button>
                       </div>
@@ -2853,14 +2924,14 @@ class App {
           <p class="topic-summary">${this.escapeHtml(t.summary || '')}</p>
           <div class="topic-actions">
             ${t.has_lesson ? `
-              <button class="btn btn-outline btn-sm" onclick="window.app.navigateTo('lesson', { topicId: '${t.id}' })">
+              <button class="btn btn-outline btn-sm" data-onclick="window.app.navigateTo('lesson', { topicId: '${t.id}' })">
                 📖 Lesson
               </button>
             ` : ''}
-            <button class="btn btn-primary btn-sm" onclick="window.app.openMultimodalLesson('${t.id}')" title="5-Pillar Multimodal Masterclass with Voice, Flashcards & Vedic Math">
+            <button class="btn btn-primary btn-sm" data-onclick="window.app.openMultimodalLesson('${t.id}')" title="5-Pillar Multimodal Masterclass with Voice, Flashcards & Vedic Math">
               🎙️ Multimodal
             </button>
-            <button class="btn btn-gold btn-sm" onclick="window.app.navigateTo('practice', { topicId: '${t.id}' })">
+            <button class="btn btn-gold btn-sm" data-onclick="window.app.navigateTo('practice', { topicId: '${t.id}' })">
               🎯 Practice
             </button>
           </div>
@@ -2880,8 +2951,8 @@ class App {
               Please register your free student account or log in to view the interactive syllabus and practice modules.
             </p>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="window.app.openRegistrationView()">Register Free Account</button>
-              <button class="btn btn-outline" onclick="window.app.openLoginView()">Sign In</button>
+              <button class="btn btn-primary" data-onclick="window.app.openRegistrationView()">Register Free Account</button>
+              <button class="btn btn-outline" data-onclick="window.app.openLoginView()">Sign In</button>
             </div>
           </div>
         `;
@@ -2891,7 +2962,7 @@ class App {
             <div style="font-size: 2.5rem; margin-bottom: 12px;">🔍</div>
             <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 0 0 8px;">Subject Not Found</h3>
             <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 18px;">We could not find the selected subject curriculum.</p>
-            <button class="btn btn-primary btn-sm" onclick="window.app.navigateTo('subjects')">← Back to Subjects</button>
+            <button class="btn btn-primary btn-sm" data-onclick="window.app.navigateTo('subjects')">← Back to Subjects</button>
           </div>
         `;
       } else {
@@ -2903,8 +2974,8 @@ class App {
               ${this.escapeHtml(e.message || 'A network error occurred while retrieving chapters.')}
             </p>
             <div style="display:flex; gap:10px; justify-content:center;">
-              <button class="btn btn-primary btn-sm" onclick="window.app.renderSubjectDetail('${targetId}')">🔄 Retry</button>
-              <button class="btn btn-outline btn-sm" onclick="window.app.navigateTo('subjects')">← Back to Subjects</button>
+              <button class="btn btn-primary btn-sm" data-onclick="window.app.renderSubjectDetail('${targetId}')">🔄 Retry</button>
+              <button class="btn btn-outline btn-sm" data-onclick="window.app.navigateTo('subjects')">← Back to Subjects</button>
             </div>
           </div>
         `;
@@ -2943,10 +3014,10 @@ class App {
             <p style="color: var(--ink); margin: 0;">${this.escapeHtml(topic?.title || '')} • Academic Standards</p>
           </div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button class="btn btn-primary btn-sm" onclick="window.app.openMultimodalLesson('${topic?.id || topicId}')">
+            <button class="btn btn-primary btn-sm" data-onclick="window.app.openMultimodalLesson('${topic?.id || topicId}')">
               🎙️ Launch Multimodal Masterclass
             </button>
-            <button class="btn btn-gold btn-sm" onclick="window.app.navigateTo('practice', { topicId: '${topic?.id || topicId}' })">
+            <button class="btn btn-gold btn-sm" data-onclick="window.app.navigateTo('practice', { topicId: '${topic?.id || topicId}' })">
               Test Your Knowledge ⚡
             </button>
           </div>
@@ -2968,8 +3039,8 @@ class App {
               Please register your student account or log in to read full lesson chapters and explanations.
             </p>
             <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="window.app.openRegistrationView()">Register Free Account</button>
-              <button class="btn btn-outline" onclick="window.app.openLoginView()">Sign In</button>
+              <button class="btn btn-primary" data-onclick="window.app.openRegistrationView()">Register Free Account</button>
+              <button class="btn btn-outline" data-onclick="window.app.openLoginView()">Sign In</button>
             </div>
           </div>
         `;
@@ -2981,7 +3052,7 @@ class App {
             <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 18px;">
               ${this.escapeHtml(e.message || 'This lesson is currently undergoing curriculum review.')}
             </p>
-            <button class="btn btn-primary btn-sm" onclick="window.app.navigateTo('subject-detail', { subjectId: window.app.activeSubject?.id })">
+            <button class="btn btn-primary btn-sm" data-onclick="window.app.navigateTo('subject-detail', { subjectId: window.app.activeSubject?.id })">
               ← Back to Chapters
             </button>
           </div>
@@ -3078,7 +3149,11 @@ class App {
     } catch (e) {
       console.error(e);
       if (e.data && e.data.error === 'enrolment_required') {
-        this.showEnrolModal(e.data.course_id || `class-${this.selectedGrade}`);
+        this.showEnrolModal({
+          ...e.data,
+          course_id: e.data.course_id || `class-${this.selectedGrade}`,
+          resumePractice: { topicId, subjectId: subId }
+        });
         return;
       }
       alert(e.message || 'Unable to load practice questions.');
@@ -3127,14 +3202,14 @@ class App {
 
         return `
           <div class="option-item ${extraClass} ${eliminatedClass}" 
-               onclick="window.app.selectPracticeOption(${idx})"
+               data-onclick="window.app.selectPracticeOption(${idx})"
                oncontextmenu="event.preventDefault(); window.app.toggleEliminateOption(${idx});">
             <div class="option-circle">${letters[idx]}</div>
             <div class="option-content-text">${opt}</div>
             <button type="button" 
                     class="option-eliminate-btn ${isEliminated ? 'active' : ''}" 
                     title="${isEliminated ? 'Restore option' : 'Eliminate option (Strikethrough)'}" 
-                    onclick="event.stopPropagation(); window.app.toggleEliminateOption(${idx});">
+                    data-onclick="event.stopPropagation(); window.app.toggleEliminateOption(${idx});">
               <span class="eliminate-icon">✕</span>
             </button>
           </div>
@@ -3366,14 +3441,14 @@ class App {
 
         return `
           <div class="option-item ${isSelected ? 'selected' : ''} ${extraClass} ${eliminatedClass}" 
-               onclick="window.app.selectOlympiadOption(${idx})"
+               data-onclick="window.app.selectOlympiadOption(${idx})"
                oncontextmenu="event.preventDefault(); window.app.toggleEliminateOption(${idx});">
             <div class="option-circle">${letters[idx]}</div>
             <div class="option-content-text" style="display:flex; align-items:center; flex:1; min-width:0;">${opt}</div>
             <button type="button" 
                     class="option-eliminate-btn ${isEliminated ? 'active' : ''}" 
                     title="${isEliminated ? 'Restore option' : 'Eliminate option (Strikethrough)'}" 
-                    onclick="event.stopPropagation(); window.app.toggleEliminateOption(${idx});">
+                    data-onclick="event.stopPropagation(); window.app.toggleEliminateOption(${idx});">
               <span class="eliminate-icon">✕</span>
             </button>
           </div>
@@ -3970,7 +4045,7 @@ class App {
               <h4 class="recovery-drill-title">🎯 Master Your Weak Spots (${wrongCount} Missed Questions)</h4>
               <p class="recovery-drill-desc">Solidify your understanding by immediately retaking only the questions you missed in this test.</p>
             </div>
-            <button type="button" class="btn btn-gold btn-lg" onclick="window.app.startMistakesDrill()">
+            <button type="button" class="btn btn-gold btn-lg" data-onclick="window.app.startMistakesDrill()">
               🔁 Retake Missed Questions Drill &rarr;
             </button>
           </div>
@@ -4167,9 +4242,9 @@ class App {
           </div>
         </div>
         <div class="profile-dashboard-actions">
-          <button class="btn btn-primary" onclick="window.app.openAcademicProfileModal()">✏️ Edit Profile</button>
-          <button class="btn btn-outline" onclick="window.app.openAuthModal()">🦁 Change Avatar</button>
-          <button class="btn btn-coral" onclick="window.app.openLogoutModal()">🚪 Logout</button>
+          <button class="btn btn-primary" data-onclick="window.app.openAcademicProfileModal()">✏️ Edit Profile</button>
+          <button class="btn btn-outline" data-onclick="window.app.openAuthModal()">🦁 Change Avatar</button>
+          <button class="btn btn-coral" data-onclick="window.app.openLogoutModal()">🚪 Logout</button>
         </div>
       </div>
 
@@ -4216,7 +4291,7 @@ class App {
     const picker = document.getElementById('avatar-picker-container');
     if (picker) {
       picker.innerHTML = AVATARS.map(a => `
-        <button type="button" class="btn btn-outline" style="font-size: 1.5rem; padding: 10px; border-radius: 12px; ${a.id === this.selectedAvatarId ? 'border-color: var(--gold); background: #fef3c7;' : ''}" onclick="window.app.selectAvatar('${a.id}', this)">
+        <button type="button" class="btn btn-outline" style="font-size: 1.5rem; padding: 10px; border-radius: 12px; ${a.id === this.selectedAvatarId ? 'border-color: var(--gold); background: #fef3c7;' : ''}" data-onclick="window.app.selectAvatar('${a.id}', this)">
           ${a.emoji}
         </button>
       `).join('');
@@ -4952,7 +5027,7 @@ class App {
           <td>${parentInfo}</td>
           <td><span style="font-size: 0.86rem;">${this.escapeHtml(locationStr || '—')}</span></td>
           <td>
-            <button class="btn-reset-pwd" data-userid="${this.escapeHtml(u.id)}" data-username="${this.escapeHtml(u.username)}" onclick="window.app.openAdminResetPwdModal(this.dataset.userid, this.dataset.username)" title="Reset Password">
+            <button class="btn-reset-pwd" data-userid="${this.escapeHtml(u.id)}" data-username="${this.escapeHtml(u.username)}" data-onclick="window.app.openAdminResetPwdModal(this.dataset.userid, this.dataset.username)" title="Reset Password">
               🔑 Reset Pwd
             </button>
           </td>
@@ -5073,11 +5148,11 @@ class App {
     if (pageInfo) pageInfo.textContent = `Page ${page} of ${Math.max(1, totalPages)}`;
 
     const html = `
-      <button class="btn btn-outline btn-sm" type="button" ${page <= 1 ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''} onclick="window.app.loadAdminQuestions(${page - 1})">
+      <button class="btn btn-outline btn-sm" type="button" ${page <= 1 ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''} data-onclick="window.app.loadAdminQuestions(${page - 1})">
         ← Prev
       </button>
       <span style="font-weight: 600; font-size: 0.85rem; padding: 0 6px;">${page} / ${Math.max(1, totalPages)}</span>
-      <button class="btn btn-outline btn-sm" type="button" ${page >= totalPages ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''} onclick="window.app.loadAdminQuestions(${page + 1})">
+      <button class="btn btn-outline btn-sm" type="button" ${page >= totalPages ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''} data-onclick="window.app.loadAdminQuestions(${page + 1})">
         Next →
       </button>
     `;
@@ -5533,7 +5608,7 @@ class App {
               <h4 style="font-family: Georgia, serif; color: var(--navy); margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px;">
                 <span>${mathData.icon}</span> ${mathData.name}
               </h4>
-              <button class="btn btn-sm btn-gold" onclick="document.getElementById('class-curriculum-modal').close(); window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c${grade}-math' })">
+              <button class="btn btn-sm btn-gold" data-onclick="document.getElementById('class-curriculum-modal').close(); window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c${grade}-math' })">
                 Start Math Olympiad &rarr;
               </button>
             </div>
@@ -5548,7 +5623,7 @@ class App {
               <h4 style="font-family: Georgia, serif; color: var(--navy); margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px;">
                 <span>${scienceData.icon}</span> ${scienceData.name}
               </h4>
-              <button class="btn btn-sm btn-gold" onclick="document.getElementById('class-curriculum-modal').close(); window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c${grade}-science' })">
+              <button class="btn btn-sm btn-gold" data-onclick="document.getElementById('class-curriculum-modal').close(); window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c${grade}-science' })">
                 Start Science Olympiad &rarr;
               </button>
             </div>
@@ -5563,7 +5638,7 @@ class App {
               <h4 style="font-family: Georgia, serif; color: var(--navy); margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px;">
                 <span>${englishData.icon}</span> ${englishData.name}
               </h4>
-              <button class="btn btn-sm btn-gold" onclick="document.getElementById('class-curriculum-modal').close(); window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c${grade}-english' })">
+              <button class="btn btn-sm btn-gold" data-onclick="document.getElementById('class-curriculum-modal').close(); window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c${grade}-english' })">
                 Start English Olympiad &rarr;
               </button>
             </div>
@@ -6044,13 +6119,13 @@ class App {
 
       <!-- Module Navigation Tabs -->
       <div style="display: flex; gap: 8px; margin-bottom: 22px; border-bottom: 1.5px solid var(--border-gold); padding-bottom: 10px; overflow-x: auto;">
-        <button class="grammar-tab-btn ${startInQuiz ? '' : 'active'}" id="btn-gtab-rules" onclick="window.app.switchGrammarTab('rules')">
+        <button class="grammar-tab-btn ${startInQuiz ? '' : 'active'}" id="btn-gtab-rules" data-onclick="window.app.switchGrammarTab('rules')">
           📖 1. In-Depth Rules &amp; Traps (${mod.subtopics.length} Topics)
         </button>
-        <button class="grammar-tab-btn ${startInQuiz ? 'active' : ''}" id="btn-gtab-quiz" onclick="window.app.switchGrammarTab('quiz')">
+        <button class="grammar-tab-btn ${startInQuiz ? 'active' : ''}" id="btn-gtab-quiz" data-onclick="window.app.switchGrammarTab('quiz')">
           ✍️ 2. Interactive Self-Test Quiz (${mod.questions.length} MCQs)
         </button>
-        <button class="grammar-tab-btn" id="btn-gtab-cheat" onclick="window.app.switchGrammarTab('cheat')">
+        <button class="grammar-tab-btn" id="btn-gtab-cheat" data-onclick="window.app.switchGrammarTab('cheat')">
           ⚡ 3. Quick Reference Cheat Sheet
         </button>
       </div>
@@ -6081,7 +6156,7 @@ class App {
         </div>
 
         <div style="text-align: center; padding: 10px 0 16px;">
-          <button class="btn btn-gold btn-lg" onclick="window.app.switchGrammarTab('quiz')">
+          <button class="btn btn-gold btn-lg" data-onclick="window.app.switchGrammarTab('quiz')">
             <span>✍️</span> Launch Interactive Self-Test Quiz (${mod.questions.length} MCQs) &rarr;
           </button>
         </div>
@@ -6109,7 +6184,7 @@ class App {
             `).join('')}
           </div>
           <div style="margin-top: 20px; text-align: center;">
-            <button class="btn btn-primary" onclick="window.app.switchGrammarTab('quiz')">
+            <button class="btn btn-primary" data-onclick="window.app.switchGrammarTab('quiz')">
               Ready? Test Yourself with MCQs &rarr;
             </button>
           </div>
@@ -6187,7 +6262,7 @@ class App {
         <!-- Options Grid -->
         <div style="display: grid; gap: 10px; margin-bottom: 18px;" id="grammar-interactive-options">
           ${currentQ.options.map((opt, idx) => `
-            <button class="mini-opt-btn" id="gopt-${idx}" onclick="window.app.evalGrammarQuizSelection(${idx})">
+            <button class="mini-opt-btn" id="gopt-${idx}" data-onclick="window.app.evalGrammarQuizSelection(${idx})">
               <span style="font-weight: 800; min-width: 24px;">${String.fromCharCode(65 + idx)}.</span>
               <span>${opt}</span>
             </button>
@@ -6200,7 +6275,7 @@ class App {
 
         <!-- Navigation Next Button -->
         <div id="grammar-next-action" style="display: none; text-align: right;">
-          <button class="btn btn-gold btn-lg" onclick="window.app.advanceGrammarQuiz()">
+          <button class="btn btn-gold btn-lg" data-onclick="window.app.advanceGrammarQuiz()">
             ${qState.currentIndex + 1 === mod.questions.length ? '🏁 Finish Quiz & View Scorecard →' : 'Next Question →'}
           </button>
         </div>
@@ -6340,13 +6415,13 @@ class App {
         </p>
 
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-          <button class="btn btn-gold btn-lg" onclick="window.app.retakeGrammarQuiz()">
+          <button class="btn btn-gold btn-lg" data-onclick="window.app.retakeGrammarQuiz()">
             <span>🔄</span> Retake Self-Test
           </button>
-          <button class="btn btn-outline btn-lg" onclick="window.app.switchGrammarTab('rules')">
+          <button class="btn btn-outline btn-lg" data-onclick="window.app.switchGrammarTab('rules')">
             <span>📖</span> Review Rules &amp; Traps
           </button>
-          <button class="btn btn-primary btn-lg" onclick="document.getElementById('grammar-modal').close();">
+          <button class="btn btn-primary btn-lg" data-onclick="document.getElementById('grammar-modal').close();">
             <span>✓</span> Done
           </button>
         </div>
@@ -6466,7 +6541,7 @@ class App {
               <span style="font-size: 0.85rem; color: #64748b;">${qCount} Questions • ${durationMins} mins (30s/Q)</span>
             </div>
           </div>
-          <button class="btn btn-sm btn-gold" onclick="document.getElementById('olympiad-selector-modal').close(); window.app.navigateTo('olympiad-room', { olympiadId: '${exam.id}' })">
+          <button class="btn btn-sm btn-gold" data-onclick="document.getElementById('olympiad-selector-modal').close(); window.app.navigateTo('olympiad-room', { olympiadId: '${exam.id}' })">
             Start Exam →
           </button>
         </div>
@@ -6641,7 +6716,7 @@ class App {
         </div>
 
         <div style="text-align: center;">
-          <button class="btn btn-gold btn-lg" onclick="document.getElementById('vedic-modal').close(); window.app.scrollToSection('section-vedic');">
+          <button class="btn btn-gold btn-lg" data-onclick="document.getElementById('vedic-modal').close(); window.app.scrollToSection('section-vedic');">
             <span>⚡</span> Try Vedic Speed Squaring Simulator &rarr;
           </button>
         </div>
@@ -6919,7 +6994,7 @@ class App {
           ${badge}
         </div>
         <br>
-        <button class="btn btn-gold btn-lg" onclick="window.app.startVedicDrill()">
+        <button class="btn btn-gold btn-lg" data-onclick="window.app.startVedicDrill()">
           🔄 Play Again
         </button>
       </div>
@@ -7059,11 +7134,11 @@ class App {
       bodyEl.innerHTML = `
         <!-- Multimodal Tab Navigation -->
         <div class="multimodal-tabs" role="tablist">
-          <button class="mm-tab-btn active" onclick="window.app.switchMultimodalTab('summary', this)">📖 Concept Summary</button>
-          <button class="mm-tab-btn" onclick="window.app.switchMultimodalTab('audio', this)">🎙️ Audio Lecture</button>
-          <button class="mm-tab-btn" onclick="window.app.switchMultimodalTab('flashcards', this)">🎴 3D Flashcards</button>
-          <button class="mm-tab-btn" onclick="window.app.switchMultimodalTab('worked', this)">✏️ Worked Steps</button>
-          <button class="mm-tab-btn" onclick="window.app.switchMultimodalTab('vedic', this)">⚡ Vedic Shortcuts</button>
+          <button class="mm-tab-btn active" data-onclick="window.app.switchMultimodalTab('summary', this)">📖 Concept Summary</button>
+          <button class="mm-tab-btn" data-onclick="window.app.switchMultimodalTab('audio', this)">🎙️ Audio Lecture</button>
+          <button class="mm-tab-btn" data-onclick="window.app.switchMultimodalTab('flashcards', this)">🎴 3D Flashcards</button>
+          <button class="mm-tab-btn" data-onclick="window.app.switchMultimodalTab('worked', this)">✏️ Worked Steps</button>
+          <button class="mm-tab-btn" data-onclick="window.app.switchMultimodalTab('vedic', this)">⚡ Vedic Shortcuts</button>
         </div>
 
         <!-- Pillar 1: Concept Summary & Rules -->
@@ -7087,10 +7162,10 @@ class App {
             <h4 style="margin: 0 0 6px 0; font-family: Georgia, serif; font-size: 1.5rem; color: #f2a51e;">Pedagogical Audio Explanation</h4>
             <p style="margin: 0 0 20px 0; color: rgba(255,255,255,0.85); font-size: 0.95rem;">Clear child-friendly voice walkthrough powered by Web Speech Synthesis.</p>
             <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-              <button id="mm-audio-play-btn" class="btn btn-gold btn-lg" onclick="window.app.playMultimodalAudio()">
+              <button id="mm-audio-play-btn" class="btn btn-gold btn-lg" data-onclick="window.app.playMultimodalAudio()">
                 <span>▶️</span> Listen to Audio Lecture
               </button>
-              <button class="btn btn-outline btn-lg" style="color: white; border-color: rgba(255,255,255,0.4);" onclick="window.app.stopMultimodalAudio()">
+              <button class="btn btn-outline btn-lg" style="color: white; border-color: rgba(255,255,255,0.4);" data-onclick="window.app.stopMultimodalAudio()">
                 <span>⏹️</span> Stop Audio
               </button>
             </div>
@@ -7107,7 +7182,7 @@ class App {
             <span style="font-weight: 700; color: var(--navy); font-size: 0.9rem;">Interactive Active Recall Card:</span>
             <span id="mm-card-counter" style="background: var(--gold); color: var(--navy); font-weight: 800; font-size: 0.8rem; padding: 4px 10px; border-radius: 12px;">Card 1 of ${flashcardsList.length}</span>
           </div>
-          <div class="flashcard-3d-wrap" onclick="window.app.flipMultimodalFlashcard()">
+          <div class="flashcard-3d-wrap" data-onclick="window.app.flipMultimodalFlashcard()">
             <div id="mm-flashcard-inner" class="flashcard-3d-inner">
               <div class="flashcard-face flashcard-front">
                 <span class="flashcard-tag">Prompt / Question</span>
@@ -7122,8 +7197,8 @@ class App {
             </div>
           </div>
           <div style="display: flex; gap: 14px; justify-content: center; margin-top: 20px;">
-            <button class="btn btn-outline" onclick="window.app.prevMultimodalFlashcard()">← Previous Card</button>
-            <button class="btn btn-gold" onclick="window.app.nextMultimodalFlashcard()">Next Card →</button>
+            <button class="btn btn-outline" data-onclick="window.app.prevMultimodalFlashcard()">← Previous Card</button>
+            <button class="btn btn-gold" data-onclick="window.app.nextMultimodalFlashcard()">Next Card →</button>
           </div>
         </div>
 
@@ -7412,7 +7487,7 @@ class App {
       if (optionsContainer && ch.options) {
         const letters = ['A', 'B', 'C', 'D'];
         optionsContainer.innerHTML = ch.options.map((opt, idx) => `
-          <button class="mini-opt-btn" style="background: rgba(255,255,255,0.9); color: var(--navy); border: 1.5px solid var(--gold); border-radius: 12px; padding: 10px 16px; font-weight: 700; cursor: pointer;" onclick="window.app.solveDailyChallenge(${idx})">
+          <button class="mini-opt-btn" style="background: rgba(255,255,255,0.9); color: var(--navy); border: 1.5px solid var(--gold); border-radius: 12px; padding: 10px 16px; font-weight: 700; cursor: pointer;" data-onclick="window.app.solveDailyChallenge(${idx})">
             <span>${letters[idx]}.</span> ${opt}
           </button>
         `).join('');
@@ -7450,10 +7525,10 @@ class App {
               <span>👤 <strong>${this.escapeHtml(d.author_name || d.student_name || 'Scholar')}</strong> (Class ${this.escapeHtml(d.grade || d.student_grade || 3)})</span>
             </div>
             <div style="display: flex; gap: 12px; align-items: center;">
-              <button class="btn btn-outline btn-sm" data-id="${this.escapeHtml(d.id)}" onclick="window.app.upvoteDoubt(this.dataset.id, this)">
+              <button class="btn btn-outline btn-sm" data-id="${this.escapeHtml(d.id)}" data-onclick="window.app.upvoteDoubt(this.dataset.id, this)">
                 <span>👍</span> Upvote (${d.upvotes || 0})
               </button>
-              <button class="btn btn-primary btn-sm" data-id="${this.escapeHtml(d.id)}" onclick="window.app.toggleDoubtReplies(this.dataset.id)">
+              <button class="btn btn-primary btn-sm" data-id="${this.escapeHtml(d.id)}" data-onclick="window.app.toggleDoubtReplies(this.dataset.id)">
                 <span>💬</span> Replies (${d.reply_count || (d.replies ? d.replies.length : 0)})
               </button>
             </div>
@@ -7474,7 +7549,7 @@ class App {
             </div>
             <div style="display: flex; gap: 8px;">
               <input type="text" id="reply-input-${this.escapeHtml(d.id)}" class="form-input" placeholder="Type a helpful answer or hint..." style="font-size: 0.88rem;" />
-              <button class="btn btn-primary btn-sm" data-id="${this.escapeHtml(d.id)}" onclick="window.app.submitDoubtReply(this.dataset.id)">Reply</button>
+              <button class="btn btn-primary btn-sm" data-id="${this.escapeHtml(d.id)}" data-onclick="window.app.submitDoubtReply(this.dataset.id)">Reply</button>
             </div>
           </div>
         </div>

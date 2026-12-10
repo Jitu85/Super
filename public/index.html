@@ -53,7 +53,7 @@
 
     <!-- Top Site Header with Official Brand & Tagline -->
     <header class="site-header">
-      <div class="brand-wrap" onclick="window.app.openPortfolioView()" title="Return to Talent Hunt Home">
+      <div class="brand-wrap" data-onclick="window.app.openPortfolioView()" title="Return to Talent Hunt Home">
         <div class="brand" aria-label="Talent Hunt">
           <!-- Official Trophy SVG with Gold Star -->
           <svg class="trophy-svg" viewBox="0 0 64 64" aria-hidden="true">
@@ -78,7 +78,7 @@
 
     <header class="student-app-header">
         <div class="student-app-header-inner">
-          <a class="student-app-brand" href="#" onclick="window.app.navigateTo('home'); return false;" aria-label="Talent Hunt student home">
+          <a class="student-app-brand" href="#" data-onclick="window.app.navigateTo('home'); return false;" aria-label="Talent Hunt student home">
             <svg class="student-app-trophy" viewBox="0 0 64 64" aria-hidden="true">
               <path fill="currentColor" d="M17 7h30v9h11v7c0 10-6 16-16 17-2 4-5 6-8 7v6h12v5H18v-5h12v-6c-3-1-6-3-8-7C12 39 6 33 6 23v-7h11V7zm0 14h-6v2c0 6 3 10 9 12-2-4-3-9-3-14zm30 0c0 5-1 10-3 14 6-2 9-6 9-12v-2h-6z"/>
               <path fill="#fffdf7" d="m32 13 3.7 7.5 8.3 1.2-6 5.8 1.4 8.2-7.4-3.9-7.4 3.9 1.4-8.2-6-5.8 8.3-1.2z"/>
@@ -90,30 +90,30 @@
           </a>
 
           <nav class="student-app-nav" aria-label="Student portal navigation">
-            <button type="button" class="student-app-nav-link active" data-nav="home" aria-current="page" onclick="window.app.navigateTo('home')">
+            <button type="button" class="student-app-nav-link active" data-nav="home" aria-current="page" data-onclick="window.app.navigateTo('home')">
               <span class="student-app-nav-icon">🏠</span>
               <span>Home</span>
             </button>
-            <button type="button" class="student-app-nav-link" data-nav="digital-library" onclick="window.app.openDigitalLibraryView()">
+            <button type="button" class="student-app-nav-link" data-nav="digital-library" data-onclick="window.app.openDigitalLibraryView()">
               <span class="student-app-nav-icon">📖</span>
               <span>Digital Library</span>
             </button>
-            <button type="button" class="student-app-nav-link" data-nav="olympiads-hub" onclick="window.app.navigateTo('olympiads-hub')">
+            <button type="button" class="student-app-nav-link" data-nav="olympiads-hub" data-onclick="window.app.navigateTo('olympiads-hub')">
               <span class="student-app-nav-icon">🎯</span>
               <span>Practice Portal</span>
             </button>
-            <button type="button" class="student-app-nav-link" data-nav="contact" onclick="window.app.openContactView()">
+            <button type="button" class="student-app-nav-link" data-nav="contact" data-onclick="window.app.openContactView()">
               <span class="student-app-nav-icon">💬</span>
               <span>Contact Us</span>
             </button>
-            <button type="button" id="student-header-admin-btn" class="student-app-nav-link" style="display: none;" onclick="window.app.openAdminPortal()">
+            <button type="button" id="student-header-admin-btn" class="student-app-nav-link" style="display: none;" data-onclick="window.app.openAdminPortal()">
               <span class="student-app-nav-icon">🔐</span>
               <span>Admin</span>
             </button>
           </nav>
 
           <div class="student-app-user">
-            <button type="button" class="student-app-avatar-btn" id="student-avatar-btn" onclick="window.app.toggleStudentMenu(event)" aria-label="Open student account menu" aria-haspopup="true" aria-controls="student-user-menu" aria-expanded="false">
+            <button type="button" class="student-app-avatar-btn" id="student-avatar-btn" data-onclick="window.app.toggleStudentMenu(event)" aria-label="Open student account menu" aria-haspopup="true" aria-controls="student-user-menu" aria-expanded="false">
               <span class="student-app-avatar-emoji" id="student-header-avatar">🦁</span>
               <span class="student-app-avatar-caret">▾</span>
             </button>
@@ -126,15 +126,15 @@
                   <span id="student-menu-class">Class 3 &bull; Academic Portal</span>
                 </div>
               </div>
-              <button type="button" onclick="window.app.navigateTo('profile')">👤 Student Profile</button>
-              <button type="button" onclick="window.app.openAcademicProfileModal()">✏️ Edit Academic Profile</button>
-              <button type="button" onclick="window.app.openParentReportCard()">📜 Parent Report Card</button>
-              <button type="button" onclick="window.app.openCertificateHub()">🎓 Certificate of Excellence</button>
-              <button type="button" onclick="window.app.navigateTo('famous-tales')">🌸 Famous Tales (Fables &amp; Apologue)</button>
-              <button type="button" onclick="window.app.navigateTo('analytics')">📊 Learning Analytics</button>
-              <button type="button" onclick="window.app.navigateTo('leaderboard')">⭐ Achievers</button>
-              <button type="button" onclick="window.app.navigateTo('community')">🤝 Community Hub</button>
-              <button type="button" class="danger" onclick="window.app.openLogoutModal()">🚪 Logout</button>
+              <button type="button" data-onclick="window.app.navigateTo('profile')">👤 Student Profile</button>
+              <button type="button" data-onclick="window.app.openAcademicProfileModal()">✏️ Edit Academic Profile</button>
+              <button type="button" data-onclick="window.app.openParentReportCard()">📜 Parent Report Card</button>
+              <button type="button" data-onclick="window.app.openCertificateHub()">🎓 Certificate of Excellence</button>
+              <button type="button" data-onclick="window.app.navigateTo('famous-tales')">🌸 Famous Tales (Fables &amp; Apologue)</button>
+              <button type="button" data-onclick="window.app.navigateTo('analytics')">📊 Learning Analytics</button>
+              <button type="button" data-onclick="window.app.navigateTo('leaderboard')">⭐ Achievers</button>
+              <button type="button" data-onclick="window.app.navigateTo('community')">🤝 Community Hub</button>
+              <button type="button" class="danger" data-onclick="window.app.openLogoutModal()">🚪 Logout</button>
             </div>
           </div>
         </div>
@@ -162,10 +162,10 @@
 
             <!-- Entry actions on the Home page -->
             <div class="hero-cta-group">
-              <button class="btn-hero-primary" onclick="window.app.openLicencePortal(true)" aria-label="Proceed to Enter the Talent Hunt portal">
+              <button class="btn-hero-primary" data-onclick="window.app.openLicencePortal(true)" aria-label="Proceed to Enter the Talent Hunt portal">
                 <span>🚪</span> Proceed to Enter
               </button>
-              <button class="btn-hero-secondary" onclick="window.app.openLoginPortal()" aria-label="Login to Talent Hunt">
+              <button class="btn-hero-secondary" data-onclick="window.app.openLoginPortal()" aria-label="Login to Talent Hunt">
                 <span>🔐</span> Login
               </button>
             </div>
@@ -283,7 +283,7 @@
               <p>Filter by genre, search all titles, and browse every published paperback and Kindle edition on Amazon KDP.</p>
             </div>
             <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
-              <button type="button" class="btn-amazon-kdp" style="width: auto; padding: 11px 22px;" onclick="window.app.openDigitalLibraryView()">
+              <button type="button" class="btn-amazon-kdp" style="width: auto; padding: 11px 22px;" data-onclick="window.app.openDigitalLibraryView()">
                 <span>📚</span> Open Digital Library &rarr;
               </button>
               <a href="https://www.amazon.com/stores/author/B0HBX9R3DQ/allbooks" target="_blank" rel="noopener noreferrer" class="amazon-book-link" style="margin-top: 0;">
@@ -323,16 +323,16 @@
 
             <!-- Options Grid -->
             <div class="mini-quiz-options-grid" id="mini-quiz-options-grid">
-              <button class="mini-opt-btn" onclick="window.app.selectMiniQuizOption(0)">
+              <button class="mini-opt-btn" data-onclick="window.app.selectMiniQuizOption(0)">
                 <span>A.</span> 7
               </button>
-              <button class="mini-opt-btn" onclick="window.app.selectMiniQuizOption(1)">
+              <button class="mini-opt-btn" data-onclick="window.app.selectMiniQuizOption(1)">
                 <span>B.</span> 70
               </button>
-              <button class="mini-opt-btn" onclick="window.app.selectMiniQuizOption(2)">
+              <button class="mini-opt-btn" data-onclick="window.app.selectMiniQuizOption(2)">
                 <span>C.</span> 700
               </button>
-              <button class="mini-opt-btn" onclick="window.app.selectMiniQuizOption(3)">
+              <button class="mini-opt-btn" data-onclick="window.app.selectMiniQuizOption(3)">
                 <span>D.</span> 7,000
               </button>
             </div>
@@ -343,10 +343,10 @@
             </div>
 
             <div class="mini-quiz-bottom-actions">
-              <button id="mini-quiz-next-btn" class="btn btn-primary" style="display: none;" onclick="window.app.nextMiniQuizQuestion()">
+              <button id="mini-quiz-next-btn" class="btn btn-primary" style="display: none;" data-onclick="window.app.nextMiniQuizQuestion()">
                 Next Question &rarr;
               </button>
-              <button id="mini-quiz-portal-btn" class="btn btn-gold" style="display: none;" onclick="window.app.openLicencePortal(true)">
+              <button id="mini-quiz-portal-btn" class="btn btn-gold" style="display: none;" data-onclick="window.app.openLicencePortal(true)">
                 <span>🚪</span> Proceed to Enter &rarr;
               </button>
             </div>
@@ -580,10 +580,10 @@
             Step through the single secure gateway to reach Classes III–X (CBSE, ICSE &amp; State Boards), English Grammar, eight Olympiad MCQ tests, and Vedic Mathematics. Registration and login live inside the portal, behind the EULA gate.
           </p>
           <div class="final-cta-actions">
-            <button class="btn btn-primary btn-lg" onclick="window.app.openLicencePortal(true)">
+            <button class="btn btn-primary btn-lg" data-onclick="window.app.openLicencePortal(true)">
               <span>🚪</span> Proceed to Enter
             </button>
-            <button class="btn btn-outline btn-lg" style="background: rgba(255,255,255,0.9);" onclick="window.app.openLoginPortal()">
+            <button class="btn btn-outline btn-lg" style="background: rgba(255,255,255,0.9);" data-onclick="window.app.openLoginPortal()">
               <span>🔐</span> Login
             </button>
           </div>
@@ -617,10 +617,10 @@
         <section class="license-card" aria-labelledby="license-tab-title">
           <!-- Tab Switcher -->
           <div class="license-tabs" role="tablist">
-            <button id="tab-btn-eula" class="license-tab-btn active" role="tab" aria-selected="true" aria-controls="pane-eula" onclick="window.app.switchLicenceTab('eula')">
+            <button id="tab-btn-eula" class="license-tab-btn active" role="tab" aria-selected="true" aria-controls="pane-eula" data-onclick="window.app.switchLicenceTab('eula')">
               <span>📄</span> EULA &amp; Terms
             </button>
-            <button id="tab-btn-refund" class="license-tab-btn" role="tab" aria-selected="false" aria-controls="pane-refund" onclick="window.app.switchLicenceTab('refund')">
+            <button id="tab-btn-refund" class="license-tab-btn" role="tab" aria-selected="false" aria-controls="pane-refund" data-onclick="window.app.switchLicenceTab('refund')">
               <span>↩️</span> Refund &amp; Cancellation
             </button>
           </div>
@@ -798,7 +798,7 @@
           </div>
 
           <!-- 1. Home (Pre-enabled by default so visitor can freely return) -->
-          <a class="menu-button navy visible" id="btn-home" href="#" data-menu-item onclick="window.app.openPortfolioView(); return false;" title="Return to Home">
+          <a class="menu-button navy visible" id="btn-home" href="#" data-menu-item data-onclick="window.app.openPortfolioView(); return false;" title="Return to Home">
             <span class="menu-icon-wrap">
               <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
@@ -811,7 +811,7 @@
           </a>
 
           <!-- 2. Registration (Faded locked until EULA accepted) -->
-          <a class="menu-button green visible is-locked" id="btn-registration" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" onclick="window.app.openRegistrationView(); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
+          <a class="menu-button green visible is-locked" id="btn-registration" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" data-onclick="window.app.openRegistrationView(); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
             <span class="menu-icon-wrap">
               <svg class="menu-icon" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
                 <path d="M3 17 24 7l21 10-21 10L3 17Zm8 5 13 6 13-6v10c-7 7-19 7-26 0V22Zm30-1h3v15h-3z"/>
@@ -824,7 +824,7 @@
           </a>
 
           <!-- 3. User Login (Faded locked until EULA accepted) -->
-          <a class="menu-button blue visible is-locked" id="btn-user-login" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" onclick="window.app.toggleInplaceLogin(true); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
+          <a class="menu-button blue visible is-locked" id="btn-user-login" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" data-onclick="window.app.toggleInplaceLogin(true); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
             <span class="menu-icon-wrap">
               <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
@@ -838,7 +838,7 @@
           </a>
 
           <!-- 4. Digital Library (Faded locked until EULA accepted) -->
-          <a class="menu-button coral visible is-locked" id="btn-digital-library" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" onclick="window.app.openDigitalLibraryView(); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
+          <a class="menu-button coral visible is-locked" id="btn-digital-library" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" data-onclick="window.app.openDigitalLibraryView(); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
             <span class="menu-icon-wrap">
               <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -852,7 +852,7 @@
           </a>
 
           <!-- 5. Privacy Policy (Faded locked until EULA accepted) -->
-          <a class="menu-button teal visible is-locked" id="btn-privacy-policy" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" onclick="window.app.openPrivacyPolicyView(); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
+          <a class="menu-button teal visible is-locked" id="btn-privacy-policy" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" data-onclick="window.app.openPrivacyPolicyView(); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
             <span class="menu-icon-wrap">
               <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -866,7 +866,7 @@
           </a>
 
           <!-- 6. Contact Us (Faded locked until EULA accepted) -->
-          <a class="menu-button purple visible is-locked" id="btn-contact-us" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" onclick="window.app.openContactView(); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
+          <a class="menu-button purple visible is-locked" id="btn-contact-us" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" data-onclick="window.app.openContactView(); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
             <span class="menu-icon-wrap">
               <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -880,7 +880,7 @@
           </a>
 
           <!-- 7. Audio & Settings (Faded locked until EULA accepted) -->
-          <a class="menu-button gold visible is-locked" id="btn-settings" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" onclick="window.app.openSettingsModal(); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
+          <a class="menu-button gold visible is-locked" id="btn-settings" href="#" data-menu-item tabindex="-1" aria-hidden="true" aria-disabled="true" data-onclick="window.app.openSettingsModal(); return false;" title="Slide right to accept EULA &amp; Terms to unlock">
             <span class="menu-icon-wrap">
               <svg class="menu-icon" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
                 <path d="m20 3 8 0 2 6 5 2 6-3 5 7-4 5 1 6 5 4-4 8-7-1-5 4-1 6h-9l-2-6-5-2-6 3-5-7 4-5-1-6-5-4 4-8 7 1 5-4 2-6Zm4 13a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/>
@@ -896,11 +896,11 @@
           <div id="inplace-login-card" class="inplace-login-card" role="region" aria-label="Member Sign In">
             <div class="inplace-login-head">
               <h3><span>🔐</span> Member Sign In</h3>
-              <button class="inplace-back-btn" type="button" onclick="window.app.toggleInplaceLogin(false)">
+              <button class="inplace-back-btn" type="button" data-onclick="window.app.toggleInplaceLogin(false)">
                 <span>←</span> Menu
               </button>
             </div>
-            <form id="inplace-login-form" onsubmit="window.app.handleInplaceLogin(event)">
+            <form id="inplace-login-form" data-onsubmit="window.app.handleInplaceLogin(event)">
               <div class="inplace-form-group">
                 <label for="login-username-input">User ID</label>
                 <input type="text" id="login-username-input" class="inplace-input" placeholder="e.g. abhijit85" autocomplete="username" required>
@@ -912,7 +912,7 @@
               <div id="inplace-login-error" style="color: #dc2626; font-size: 0.85rem; font-weight: 600; display: none; margin-top: 4px;"></div>
               <div class="inplace-actions">
                 <button type="submit" class="inplace-btn-signin">Sign In &rarr;</button>
-                <button type="button" class="inplace-btn-forget" onclick="window.app.openPasswordRecoveryView()">Forget Password?</button>
+                <button type="button" class="inplace-btn-forget" data-onclick="window.app.openPasswordRecoveryView()">Forget Password?</button>
               </div>
             </form>
           </div>
@@ -935,7 +935,7 @@
     <section id="view-login" class="top-view" style="display: none;">
       <div class="form-page-container" style="max-width: 520px;">
         <div class="form-header-bar">
-          <button class="form-back-nav" type="button" onclick="window.app.openPortfolioView()">
+          <button class="form-back-nav" type="button" data-onclick="window.app.openPortfolioView()">
             <span>←</span> Back to Home
           </button>
         </div>
@@ -949,10 +949,10 @@
 
           <!-- Dual Tab Selector -->
           <div class="login-tab-bar">
-            <button type="button" id="tab-login-member" class="btn-login-tab active" onclick="window.app.switchLoginTab('member')">
+            <button type="button" id="tab-login-member" class="btn-login-tab active" data-onclick="window.app.switchLoginTab('member')">
               <span>🎓</span> Member Login
             </button>
-            <button type="button" id="tab-login-admin" class="btn-login-tab" onclick="window.app.switchLoginTab('admin')">
+            <button type="button" id="tab-login-admin" class="btn-login-tab" data-onclick="window.app.switchLoginTab('admin')">
               <span>🛡️</span> Admin Login
             </button>
           </div>
@@ -963,7 +963,7 @@
               <strong>Student &amp; Parent Access:</strong> Enter your registered User ID and password to access the Olympiad Practice Arena, Digital Library, and Performance Analytics.
             </div>
 
-            <form id="dedicated-member-login-form" onsubmit="window.app.handleDedicatedMemberLogin(event)">
+            <form id="dedicated-member-login-form" data-onsubmit="window.app.handleDedicatedMemberLogin(event)">
               <div class="form-group">
                 <label for="dedicated-member-username">User ID / Username</label>
                 <input type="text" id="dedicated-member-username" class="form-control" placeholder="e.g. abhijit85" autocomplete="username" required>
@@ -980,8 +980,8 @@
               </button>
 
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; font-size: 0.88rem; flex-wrap: wrap; gap: 8px;">
-                <a href="#" onclick="window.app.openPasswordRecoveryView(); return false;" style="color: #2563eb; text-decoration: underline; font-weight: 600;">Forgot Password?</a>
-                <a href="#" onclick="window.app.openRegistrationView(); return false;" style="color: #059669; font-weight: 700;">New Student? Register Now &rarr;</a>
+                <a href="#" data-onclick="window.app.openPasswordRecoveryView(); return false;" style="color: #2563eb; text-decoration: underline; font-weight: 600;">Forgot Password?</a>
+                <a href="#" data-onclick="window.app.openRegistrationView(); return false;" style="color: #059669; font-weight: 700;">New Student? Register Now &rarr;</a>
               </div>
             </form>
           </div>
@@ -992,7 +992,7 @@
               <strong>Restricted Administrator Access:</strong> Reserved strictly for verified faculty and portal administration. Student credentials are not accepted here.
             </div>
 
-            <form id="dedicated-admin-login-form" onsubmit="window.app.handleDedicatedAdminLogin(event)">
+            <form id="dedicated-admin-login-form" data-onsubmit="window.app.handleDedicatedAdminLogin(event)">
               <div class="form-group">
                 <label for="dedicated-admin-username">Admin Username</label>
                 <input type="text" id="dedicated-admin-username" class="form-control" value="admin" autocomplete="username" required>
@@ -1019,7 +1019,7 @@
     <section id="view-registration" class="top-view" style="display: none;">
       <div class="form-page-container">
         <div class="form-header-bar">
-          <button class="form-back-nav" type="button" onclick="window.app.openLicencePortal()">
+          <button class="form-back-nav" type="button" data-onclick="window.app.openLicencePortal()">
             <span>←</span> Back to Licence &amp; Policies
           </button>
         </div>
@@ -1032,15 +1032,15 @@
 
           <!-- User Type Selection (Students / Other) -->
           <div class="user-type-selector" role="radiogroup" aria-label="Select User Role">
-            <button type="button" id="type-btn-student" class="type-toggle-btn active" onclick="window.app.setRegistrationType('student')">
+            <button type="button" id="type-btn-student" class="type-toggle-btn active" data-onclick="window.app.setRegistrationType('student')">
               <span>🎒</span> Students
             </button>
-            <button type="button" id="type-btn-other" class="type-toggle-btn" onclick="window.app.setRegistrationType('other')">
+            <button type="button" id="type-btn-other" class="type-toggle-btn" data-onclick="window.app.setRegistrationType('other')">
               <span>🎓</span> Other
             </button>
           </div>
 
-          <form id="registration-form" onsubmit="window.app.handleRegistration(event)">
+          <form id="registration-form" data-onsubmit="window.app.handleRegistration(event)">
             <!-- 1. Student Name: First Name | Middle Name | Last Name -->
             <div class="form-group">
               <label id="lbl-student-name">Student Name:</label>
@@ -1061,14 +1061,14 @@
             <div class="form-group">
               <label id="lbl-student-email">Student Email ID:</label>
               <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <input type="email" id="reg-email" class="form-control" style="flex: 1; min-width: 220px;" placeholder="name@example.com *" required oninput="window.app.resetEmailVerificationState()">
-                <button type="button" id="btn-send-email-otp" class="btn-secondary-pill" style="padding: 10px 18px; white-space: nowrap;" onclick="window.app.sendRegistrationOtp()">
+                <input type="email" id="reg-email" class="form-control" style="flex: 1; min-width: 220px;" placeholder="name@example.com *" required data-oninput="window.app.resetEmailVerificationState()">
+                <button type="button" id="btn-send-email-otp" class="btn-secondary-pill" style="padding: 10px 18px; white-space: nowrap;" data-onclick="window.app.sendRegistrationOtp()">
                   <span>📧</span> Send OTP
                 </button>
               </div>
               <div id="reg-otp-verify-row" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px;">
                 <input type="text" id="reg-email-otp" class="form-control" style="flex: 1; min-width: 180px; letter-spacing: 3px; font-weight: 700;" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit Email OTP / Secret Code *">
-                <button type="button" id="btn-verify-email-otp" class="btn-primary-pill" style="padding: 10px 18px; white-space: nowrap;" onclick="window.app.verifyRegistrationOtp()">
+                <button type="button" id="btn-verify-email-otp" class="btn-primary-pill" style="padding: 10px 18px; white-space: nowrap;" data-onclick="window.app.verifyRegistrationOtp()">
                   <span>✓</span> Verify Email
                 </button>
               </div>
@@ -1082,7 +1082,7 @@
             <div class="form-grid-2">
               <div class="form-group" id="grp-class-div">
                 <label for="reg-class-div">Current Standard / Class:</label>
-                <select id="reg-class-div" class="form-control" onchange="window.app.updateRegistrationPlatformFee()">
+                <select id="reg-class-div" class="form-control" data-onchange="window.app.updateRegistrationPlatformFee()">
                   <option value="Class 3">Class 3</option>
                   <option value="Class 4">Class 4</option>
                   <option value="Class 5">Class 5</option>
@@ -1137,7 +1137,7 @@
             <div class="form-grid-3">
               <div class="form-group">
                 <label for="reg-country">Country:</label>
-                <select id="reg-country" class="form-control" onchange="window.app.handleCountryChange(this.value)">
+                <select id="reg-country" class="form-control" data-onchange="window.app.handleCountryChange(this.value)">
                   <!-- Populated dynamically -->
                 </select>
               </div>
@@ -1162,7 +1162,7 @@
             <div class="form-grid-2">
               <div class="form-group">
                 <label for="reg-username">User_ID:</label>
-                <input type="text" id="reg-username" class="form-control" placeholder="e.g. abhijit85 *" required pattern="[a-z0-9]+" oninput="this.value = this.value.toLowerCase()">
+                <input type="text" id="reg-username" class="form-control" placeholder="e.g. abhijit85 *" required pattern="[a-z0-9]+" data-oninput="this.value = this.value.toLowerCase()">
                 <div class="form-hint">Alphanumeric, all small caps and no special characters (e.g. abhijit85).</div>
               </div>
               <div class="form-group">
@@ -1201,7 +1201,7 @@
                 One-time platform access fee: <strong>₹10</strong> (Classes III–V / English Grammar &amp; Vedic Maths), <strong>₹15</strong> (Classes VI–VIII), or <strong>₹20</strong> (Classes IX–X). Course materials, subjects, and topics are unlocked separately inside the portal.
               </p>
               <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                <button type="button" id="btn-pay-platform-fee" class="btn-amazon-kdp" style="width: auto; padding: 10px 22px;" onclick="window.app.payRegistrationPlatformFee()">
+                <button type="button" id="btn-pay-platform-fee" class="btn-amazon-kdp" style="width: auto; padding: 10px 22px;" data-onclick="window.app.payRegistrationPlatformFee()">
                   <span>🔒</span> Pay Platform Fee (<span id="reg-platform-fee-btn-amt">₹10</span>)
                 </button>
                 <span id="reg-platform-fee-status" style="font-size: 0.88rem; font-weight: 700; color: #b45309;">Pending payment</span>
@@ -1224,10 +1224,10 @@
     <section id="view-password-recovery" class="top-view" style="display: none;">
       <div class="form-page-container" style="max-width: 580px;">
         <div class="form-header-bar">
-          <button class="form-back-nav" type="button" onclick="window.app.openLicencePortal(); window.app.toggleInplaceLogin(true);">
+          <button class="form-back-nav" type="button" data-onclick="window.app.openLicencePortal(); window.app.toggleInplaceLogin(true);">
             <span>←</span> Back to Login
           </button>
-          <button class="form-back-nav" type="button" onclick="window.app.openPortfolioView()">
+          <button class="form-back-nav" type="button" data-onclick="window.app.openPortfolioView()">
             <span>🏠</span> Home
           </button>
         </div>
@@ -1238,7 +1238,7 @@
             <p>Answer your registered security questions to verify your identity</p>
           </div>
 
-          <form id="recovery-form" onsubmit="window.app.handlePasswordRecovery(event)">
+          <form id="recovery-form" data-onsubmit="window.app.handlePasswordRecovery(event)">
             <div class="form-group">
               <label for="rec-city">1. In which city you born?</label>
               <input type="text" id="rec-city" class="form-control" placeholder="Your birth city (one word)" required>
@@ -1278,7 +1278,7 @@
     <section id="view-admin-login" class="top-view" style="display: none;">
       <div class="form-page-container" style="max-width: 480px;">
         <div class="form-header-bar">
-          <button class="form-back-nav" type="button" onclick="window.app.openPortfolioView()">
+          <button class="form-back-nav" type="button" data-onclick="window.app.openPortfolioView()">
             <span>←</span> Back to Home
           </button>
         </div>
@@ -1289,7 +1289,7 @@
             <p>Log in with administrative credentials to manage portal users and security</p>
           </div>
 
-          <form id="admin-login-form" onsubmit="window.app.handleAdminLogin(event)">
+          <form id="admin-login-form" data-onsubmit="window.app.handleAdminLogin(event)">
             <div class="form-group">
               <label for="admin-user-input">Admin Username</label>
               <input type="text" id="admin-user-input" class="form-control" value="admin" required autocomplete="username">
@@ -1320,7 +1320,7 @@
             <strong style="color: var(--navy); font-size: 1.05rem;">Abhijit Kumar Misra (Super Admin)</strong>
           </div>
           <div style="display: flex; gap: 10px;">
-            <button class="form-back-nav" type="button" style="color: #dc2626;" onclick="window.app.handleAdminLogout()">
+            <button class="form-back-nav" type="button" style="color: #dc2626;" data-onclick="window.app.handleAdminLogout()">
               <span>🚪</span> Log Out
             </button>
           </div>
@@ -1367,10 +1367,10 @@
 
         <!-- Admin Navigation Tabs: Users Directory vs Question Bank Explorer -->
         <div style="display: flex; gap: 12px; margin: 24px 0 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
-          <button id="admin-tab-users-btn" class="btn btn-primary btn-sm" type="button" onclick="window.app.switchAdminTab('users')" style="font-weight: 700;">
+          <button id="admin-tab-users-btn" class="btn btn-primary btn-sm" type="button" data-onclick="window.app.switchAdminTab('users')" style="font-weight: 700;">
             👥 Users Directory (<span id="admin-users-tab-count">0</span>)
           </button>
-          <button id="admin-tab-questions-btn" class="btn btn-outline btn-sm" type="button" onclick="window.app.switchAdminTab('questions')" style="font-weight: 700;">
+          <button id="admin-tab-questions-btn" class="btn btn-outline btn-sm" type="button" data-onclick="window.app.switchAdminTab('questions')" style="font-weight: 700;">
             📚 Question Bank Explorer (1,421 Master Qs)
           </button>
         </div>
@@ -1384,8 +1384,8 @@
                 <p style="color: var(--text-muted); font-size: 0.86rem; margin: 0;">View detailed student/member profiles and reset passwords on demand</p>
               </div>
               <div style="display: flex; gap: 10px; align-items: center;">
-                <input type="text" id="admin-user-search" class="admin-search-input" placeholder="🔍 Search name, User ID, school..." oninput="window.app.filterAdminUsers(this.value)">
-                <button id="admin-refresh-btn" class="btn btn-secondary btn-sm admin-refresh-btn" type="button" onclick="window.app.loadAdminUsers()" title="Refresh Users Directory">
+                <input type="text" id="admin-user-search" class="admin-search-input" placeholder="🔍 Search name, User ID, school..." data-oninput="window.app.filterAdminUsers(this.value)">
+                <button id="admin-refresh-btn" class="btn btn-secondary btn-sm admin-refresh-btn" type="button" data-onclick="window.app.loadAdminUsers()" title="Refresh Users Directory">
                   <svg class="admin-refresh-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
                   </svg>
@@ -1428,7 +1428,7 @@
               </div>
               <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 <!-- Filter by Grade -->
-                <select id="admin-q-grade-filter" class="form-input" style="padding: 7px 12px; font-size: 0.85rem; border-radius: 8px; width: auto;" onchange="window.app.filterAdminQuestions()">
+                <select id="admin-q-grade-filter" class="form-input" style="padding: 7px 12px; font-size: 0.85rem; border-radius: 8px; width: auto;" data-onchange="window.app.filterAdminQuestions()">
                   <option value="all">All Classes (3–10)</option>
                   <option value="3">Class III (331 Qs)</option>
                   <option value="4">Class IV (190 Qs)</option>
@@ -1441,7 +1441,7 @@
                 </select>
 
                 <!-- Filter by Subject -->
-                <select id="admin-q-subject-filter" class="form-input" style="padding: 7px 12px; font-size: 0.85rem; border-radius: 8px; width: auto;" onchange="window.app.filterAdminQuestions()">
+                <select id="admin-q-subject-filter" class="form-input" style="padding: 7px 12px; font-size: 0.85rem; border-radius: 8px; width: auto;" data-onchange="window.app.filterAdminQuestions()">
                   <option value="all">All Subjects</option>
                   <option value="math">📐 Mathematics</option>
                   <option value="science">🔬 Science</option>
@@ -1450,9 +1450,9 @@
                 </select>
 
                 <!-- Search Input -->
-                <input type="text" id="admin-q-search" class="admin-search-input" placeholder="🔍 Search question, option, answer..." oninput="window.app.debounceFilterAdminQuestions()" style="min-width: 240px;">
+                <input type="text" id="admin-q-search" class="admin-search-input" placeholder="🔍 Search question, option, answer..." data-oninput="window.app.debounceFilterAdminQuestions()" style="min-width: 240px;">
 
-                <button class="btn btn-secondary btn-sm admin-refresh-btn" type="button" onclick="window.app.loadAdminQuestions(1)" title="Reload Questions">
+                <button class="btn btn-secondary btn-sm admin-refresh-btn" type="button" data-onclick="window.app.loadAdminQuestions(1)" title="Reload Questions">
                   <svg class="admin-refresh-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
                   </svg>
@@ -1509,7 +1509,7 @@
         <!-- Top Navigation Bar -->
         <div class="form-header-bar">
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button class="form-back-nav" id="digital-library-back-btn" type="button" onclick="window.app.openLicencePortal()">
+            <button class="form-back-nav" id="digital-library-back-btn" type="button" data-onclick="window.app.openLicencePortal()">
               <span>←</span> Back to Licence &amp; Policies
             </button>
           </div>
@@ -1560,27 +1560,27 @@
           <!-- Organised Catalogue Filter & Search Bar -->
           <div class="catalogue-toolbar">
             <div class="catalogue-categories" role="tablist" aria-label="Book Categories">
-              <button class="cat-pill active" type="button" data-cat="all" onclick="window.app.filterLibraryCategory('all')">
+              <button class="cat-pill active" type="button" data-cat="all" data-onclick="window.app.filterLibraryCategory('all')">
                 All Genres <span class="cat-count" id="count-all">0</span>
               </button>
-              <button class="cat-pill" type="button" data-cat="folklore" onclick="window.app.filterLibraryCategory('folklore')">
+              <button class="cat-pill" type="button" data-cat="folklore" data-onclick="window.app.filterLibraryCategory('folklore')">
                 Children's Tales &amp; Folklore <span class="cat-count" id="count-folklore">0</span>
               </button>
-              <button class="cat-pill" type="button" data-cat="fiction" onclick="window.app.filterLibraryCategory('fiction')">
+              <button class="cat-pill" type="button" data-cat="fiction" data-onclick="window.app.filterLibraryCategory('fiction')">
                 Adventure Fiction <span class="cat-count" id="count-fiction">0</span>
               </button>
-              <button class="cat-pill" type="button" data-cat="science" onclick="window.app.filterLibraryCategory('science')">
+              <button class="cat-pill" type="button" data-cat="science" data-onclick="window.app.filterLibraryCategory('science')">
                 Science &amp; Knowledge <span class="cat-count" id="count-science">0</span>
               </button>
-              <button class="cat-pill" type="button" data-cat="tech" onclick="window.app.filterLibraryCategory('tech')">
+              <button class="cat-pill" type="button" data-cat="tech" data-onclick="window.app.filterLibraryCategory('tech')">
                 Computer Science &amp; Design <span class="cat-count" id="count-tech">0</span>
               </button>
-              <button class="cat-pill" type="button" data-cat="commerce-wellness" onclick="window.app.filterLibraryCategory('commerce-wellness')">
+              <button class="cat-pill" type="button" data-cat="commerce-wellness" data-onclick="window.app.filterLibraryCategory('commerce-wellness')">
                 Commerce &amp; Wellness <span class="cat-count" id="count-commerce-wellness">0</span>
               </button>
             </div>
             <div class="catalogue-search-wrap">
-              <input type="text" id="library-search-input" class="catalogue-search-input" placeholder="🔍 Search book titles, topics..." oninput="window.app.filterLibraryBooks(this.value)">
+              <input type="text" id="library-search-input" class="catalogue-search-input" placeholder="🔍 Search book titles, topics..." data-oninput="window.app.filterLibraryBooks(this.value)">
             </div>
           </div>
 
@@ -1676,13 +1676,13 @@
         <!-- Top Navigation Bar -->
         <div class="form-header-bar">
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button class="form-back-nav" type="button" onclick="window.app.openLicencePortal()">
+            <button class="form-back-nav" type="button" data-onclick="window.app.openLicencePortal()">
               <span>←</span> Back to Licence &amp; Policies
             </button>
-            <button class="form-back-nav" type="button" onclick="window.app.openPortfolioView()">
+            <button class="form-back-nav" type="button" data-onclick="window.app.openPortfolioView()">
               <span>🏠</span> Home
             </button>
-            <button class="form-back-nav" type="button" onclick="window.app.openDigitalLibraryView()">
+            <button class="form-back-nav" type="button" data-onclick="window.app.openDigitalLibraryView()">
               <span>📖</span> Digital Library
             </button>
           </div>
@@ -1789,17 +1789,17 @@
         <!-- Top Navigation Bar -->
         <div class="form-header-bar">
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button class="form-back-nav" id="contact-back-btn" type="button" onclick="window.app.openPortfolioView()">
+            <button class="form-back-nav" id="contact-back-btn" type="button" data-onclick="window.app.openPortfolioView()">
               <span>←</span> Back to Home
             </button>
-            <button class="form-back-nav" type="button" onclick="window.app.openDigitalLibraryView()">
+            <button class="form-back-nav" type="button" data-onclick="window.app.openDigitalLibraryView()">
               <span>📖</span> Digital Library
             </button>
-            <button class="form-back-nav" type="button" onclick="window.app.openStudentZone()">
+            <button class="form-back-nav" type="button" data-onclick="window.app.openStudentZone()">
               <span>🎓</span> Student Practice Portal
             </button>
           </div>
-          <button class="form-back-nav" type="button" onclick="window.app.openAdminPortal()" style="border-color: var(--border-gold);">
+          <button class="form-back-nav" type="button" data-onclick="window.app.openAdminPortal()" style="border-color: var(--border-gold);">
             <span>🔐</span> Admin Login
           </button>
         </div>
@@ -1809,7 +1809,7 @@
           <div class="contact-bio-card">
             <div class="landing-hero-row" style="margin-bottom: 0;">
               <div class="photo-frame">
-                <img src="/assets/images/abhijit_misra.png" alt="Abhijit Kumar Misra" class="developer-img" onerror="this.style.display='none'; document.getElementById('contact-photo-fallback').style.display='block';">
+                <img src="/assets/images/abhijit_misra.png" alt="Abhijit Kumar Misra" class="developer-img" data-onerror="this.style.display='none'; document.getElementById('contact-photo-fallback').style.display='block';">
                 <div id="contact-photo-fallback" class="photo-placeholder" role="img" aria-label="Developer photograph placeholder" style="display: none;">
                   <div class="silhouette-body"></div>
                   <div class="silhouette-neck"></div>
@@ -1884,7 +1884,7 @@
             </div>
 
             <!-- Direct Interactive Inquiry Form -->
-            <form id="contact-inquiry-form" onsubmit="window.app.handleContactInquiry(event)" style="display: flex; flex-direction: column; gap: 12px; margin-top: 6px;">
+            <form id="contact-inquiry-form" data-onsubmit="window.app.handleContactInquiry(event)" style="display: flex; flex-direction: column; gap: 12px; margin-top: 6px;">
               <div>
                 <label for="contact-name-input" style="display: block; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 4px;">Your Name</label>
                 <input type="text" id="contact-name-input" class="inplace-input" placeholder="e.g. Ramesh Sharma" required>
@@ -1955,7 +1955,7 @@
                 <h2 class="cockpit-greeting">Welcome back, <span id="cockpit-user-name">Learner</span>! 🌟</h2>
                 <div class="cockpit-grade-badge">
                   <label for="cockpit-grade-select" class="cockpit-grade-label">Curriculum Grade:</label>
-                  <select id="cockpit-grade-select" class="cockpit-grade-select" onchange="window.app.switchDashboardGrade(this.value)">
+                  <select id="cockpit-grade-select" class="cockpit-grade-select" data-onchange="window.app.switchDashboardGrade(this.value)">
                     <option value="3">Class 3</option>
                     <option value="4">Class 4</option>
                     <option value="5">Class 5</option>
@@ -2005,17 +2005,17 @@
 
           <!-- Official Credentials & Evaluation Quick Bar -->
           <div class="cockpit-credentials-strip">
-            <button type="button" class="cockpit-cred-btn" onclick="window.app.openParentReportCard()" title="Generate Official Parent Progress Report Card">
+            <button type="button" class="cockpit-cred-btn" data-onclick="window.app.openParentReportCard()" title="Generate Official Parent Progress Report Card">
               <span>📜</span> Parent Report Card
             </button>
-            <button type="button" class="cockpit-cred-btn" onclick="window.app.openCertificateHub()" title="View and Print Official Certificate of Excellence">
+            <button type="button" class="cockpit-cred-btn" data-onclick="window.app.openCertificateHub()" title="View and Print Official Certificate of Excellence">
               <span>🎓</span> Certificate of Excellence
             </button>
           </div>
 
           <!-- Dynamic Action Hub (3 Engagement Cards) -->
           <div class="cockpit-action-hub">
-            <div class="cockpit-action-card card-resume" onclick="window.app.resumeStudentLearning()">
+            <div class="cockpit-action-card card-resume" data-onclick="window.app.resumeStudentLearning()">
               <div class="action-card-badge">⚡ Quick Resume</div>
               <div class="action-card-icon">📖</div>
               <h3 class="action-card-title">Resume Learning</h3>
@@ -2023,7 +2023,7 @@
               <button type="button" class="action-card-btn">Continue &rarr;</button>
             </div>
 
-            <div class="cockpit-action-card card-sprint" onclick="window.app.startDailySprint()">
+            <div class="cockpit-action-card card-sprint" data-onclick="window.app.startDailySprint()">
               <div class="action-card-badge">🎯 10-Q Workout</div>
               <div class="action-card-icon">⏱️</div>
               <h3 class="action-card-title">Daily Practice Sprint</h3>
@@ -2031,7 +2031,7 @@
               <button type="button" class="action-card-btn">Start Sprint (10m) &rarr;</button>
             </div>
 
-            <div class="cockpit-action-card card-olympiad" onclick="window.app.enterGradeOlympiadMock()">
+            <div class="cockpit-action-card card-olympiad" data-onclick="window.app.enterGradeOlympiadMock()">
               <div class="action-card-badge">🏆 Official Mock</div>
               <div class="action-card-icon">🏛️</div>
               <h3 class="action-card-title">National Olympiad Mock</h3>
@@ -2081,7 +2081,7 @@
             <span class="heading-hint">Master language fluency &amp; lightning mental math</span>
           </div>
           <div class="cockpit-masterclasses-grid">
-            <div class="masterclass-card" onclick="window.app.navigateTo('grammar')" style="cursor: pointer; position: relative;">
+            <div class="masterclass-card" data-onclick="window.app.navigateTo('grammar')" style="cursor: pointer; position: relative;">
               <div class="masterclass-icon">📖</div>
               <div class="masterclass-info">
                 <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
@@ -2092,7 +2092,7 @@
               </div>
               <span class="masterclass-arrow">&rarr;</span>
             </div>
-            <div class="masterclass-card" onclick="window.app.navigateTo('vedic')" style="cursor: pointer; position: relative;">
+            <div class="masterclass-card" data-onclick="window.app.navigateTo('vedic')" style="cursor: pointer; position: relative;">
               <div class="masterclass-icon">🧮</div>
               <div class="masterclass-info">
                 <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
@@ -2103,7 +2103,7 @@
               </div>
               <span class="masterclass-arrow">&rarr;</span>
             </div>
-            <div class="masterclass-card" onclick="window.app.navigateTo('famous-tales')" style="cursor: pointer; position: relative; border-color: #fbcfe8;">
+            <div class="masterclass-card" data-onclick="window.app.navigateTo('famous-tales')" style="cursor: pointer; position: relative; border-color: #fbcfe8;">
               <div class="masterclass-icon">🌸</div>
               <div class="masterclass-info">
                 <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
@@ -2132,7 +2132,7 @@
                 Loading your performance telemetry...
               </p>
             </div>
-            <button type="button" class="btn btn-gold btn-lg" id="cockpit-mistakes-btn" onclick="window.app.startMistakesDrill()">
+            <button type="button" class="btn btn-gold btn-lg" id="cockpit-mistakes-btn" data-onclick="window.app.startMistakesDrill()">
               🔁 Launch Recovery Drill &rarr;
             </button>
           </div>
@@ -2151,22 +2151,22 @@
           <main class="mockup-tiles-grid" role="region" aria-label="Courses and subjects">
 
             <!-- Tile 1: Classes / Standards -->
-            <article class="mockup-tile-card mockup-tile-blue" onclick="window.app.navigateTo('classes')">
+            <article class="mockup-tile-card mockup-tile-blue" data-onclick="window.app.navigateTo('classes')">
               <div class="mockup-tile-header header-blue">
                 <span class="mockup-tile-header-icon">🎓</span>
                 <h2 class="mockup-tile-header-title">Classes / Standards</h2>
               </div>
               <div class="mockup-tile-body">
                 <div class="mockup-tile-content-col">
-                  <div class="mockup-classes-pill-grid" onclick="event.stopPropagation();">
-                    <button type="button" class="mockup-pill-btn" onclick="window.app.navigateTo('subjects')">Class 3</button>
-                    <button type="button" class="mockup-pill-btn" onclick="window.app.openStandardModal(4)">Class 4</button>
-                    <button type="button" class="mockup-pill-btn" onclick="window.app.openStandardModal(5)">Class 5</button>
-                    <button type="button" class="mockup-pill-btn" onclick="window.app.openStandardModal(6)">Class 6</button>
-                    <button type="button" class="mockup-pill-btn" onclick="window.app.openStandardModal(7)">Class 7</button>
-                    <button type="button" class="mockup-pill-btn" onclick="window.app.openStandardModal(8)">Class 8</button>
-                    <button type="button" class="mockup-pill-btn" onclick="window.app.openStandardModal(9)">Class 9</button>
-                    <button type="button" class="mockup-pill-btn" onclick="window.app.openStandardModal(10)">Class 10</button>
+                  <div class="mockup-classes-pill-grid" data-onclick="event.stopPropagation();">
+                    <button type="button" class="mockup-pill-btn" data-onclick="window.app.navigateTo('subjects')">Class 3</button>
+                    <button type="button" class="mockup-pill-btn" data-onclick="window.app.openStandardModal(4)">Class 4</button>
+                    <button type="button" class="mockup-pill-btn" data-onclick="window.app.openStandardModal(5)">Class 5</button>
+                    <button type="button" class="mockup-pill-btn" data-onclick="window.app.openStandardModal(6)">Class 6</button>
+                    <button type="button" class="mockup-pill-btn" data-onclick="window.app.openStandardModal(7)">Class 7</button>
+                    <button type="button" class="mockup-pill-btn" data-onclick="window.app.openStandardModal(8)">Class 8</button>
+                    <button type="button" class="mockup-pill-btn" data-onclick="window.app.openStandardModal(9)">Class 9</button>
+                    <button type="button" class="mockup-pill-btn" data-onclick="window.app.openStandardModal(10)">Class 10</button>
                   </div>
                   <p class="mockup-classes-hint"><em>Explore your class curriculum</em></p>
                 </div>
@@ -2175,14 +2175,14 @@
                 </div>
               </div>
               <div class="mockup-tile-btn-row">
-                <button type="button" class="mockup-gold-cta" onclick="event.stopPropagation(); window.app.navigateTo('classes')">
+                <button type="button" class="mockup-gold-cta" data-onclick="event.stopPropagation(); window.app.navigateTo('classes')">
                   <span>Select Your Class</span> <span class="cta-arrow">&rarr;</span>
                 </button>
               </div>
             </article>
 
             <!-- Tile 2: English Grammar -->
-            <article class="mockup-tile-card mockup-tile-green" onclick="window.app.navigateTo('grammar')">
+            <article class="mockup-tile-card mockup-tile-green" data-onclick="window.app.navigateTo('grammar')">
               <div class="mockup-tile-header header-green">
                 <span class="mockup-tile-header-icon">📖</span>
                 <h2 class="mockup-tile-header-title">English Grammar</h2>
@@ -2198,14 +2198,14 @@
                 </div>
               </div>
               <div class="mockup-tile-btn-row">
-                <button type="button" class="mockup-gold-cta" onclick="event.stopPropagation(); window.app.navigateTo('grammar')">
+                <button type="button" class="mockup-gold-cta" data-onclick="event.stopPropagation(); window.app.navigateTo('grammar')">
                   <span>Start Learning</span> <span class="cta-arrow">&rarr;</span>
                 </button>
               </div>
             </article>
 
             <!-- Tile 3: Olympiad Practice -->
-            <article class="mockup-tile-card mockup-tile-purple" onclick="window.app.navigateTo('olympiads-hub')">
+            <article class="mockup-tile-card mockup-tile-purple" data-onclick="window.app.navigateTo('olympiads-hub')">
               <div class="mockup-tile-header header-purple">
                 <span class="mockup-tile-header-icon">🏆</span>
                 <h2 class="mockup-tile-header-title">Olympiad Practice</h2>
@@ -2221,14 +2221,14 @@
                 </div>
               </div>
               <div class="mockup-tile-btn-row">
-                <button type="button" class="mockup-gold-cta" onclick="event.stopPropagation(); window.app.navigateTo('olympiads-hub')">
+                <button type="button" class="mockup-gold-cta" data-onclick="event.stopPropagation(); window.app.navigateTo('olympiads-hub')">
                   <span>Take the Challenge</span> <span class="cta-arrow">&rarr;</span>
                 </button>
               </div>
             </article>
 
             <!-- Tile 4: Vedic Mathematics -->
-            <article class="mockup-tile-card mockup-tile-teal" onclick="window.app.navigateTo('vedic')">
+            <article class="mockup-tile-card mockup-tile-teal" data-onclick="window.app.navigateTo('vedic')">
               <div class="mockup-tile-header header-teal">
                 <span class="mockup-tile-header-icon">🧮</span>
                 <h2 class="mockup-tile-header-title">Vedic Mathematics</h2>
@@ -2244,7 +2244,7 @@
                 </div>
               </div>
               <div class="mockup-tile-btn-row">
-                <button type="button" class="mockup-gold-cta" onclick="event.stopPropagation(); window.app.navigateTo('vedic')">
+                <button type="button" class="mockup-gold-cta" data-onclick="event.stopPropagation(); window.app.navigateTo('vedic')">
                   <span>Explore Vedic Maths</span> <span class="cta-arrow">&rarr;</span>
                 </button>
               </div>
@@ -2265,7 +2265,7 @@
 
         <div id="classes-view" class="app-view" style="display: none;">
           <div class="dedicated-view-topbar">
-            <button class="btn btn-outline dedicated-back-btn" onclick="window.app.navigateTo('home')">
+            <button class="btn btn-outline dedicated-back-btn" data-onclick="window.app.navigateTo('home')">
               <span>←</span> Back to Dashboard
             </button>
             <div class="dedicated-view-crumb">Dashboard / <strong>Classes &amp; Standards (III–X)</strong></div>
@@ -2291,11 +2291,11 @@
                 </div>
                 <p class="dh-class-desc">Numbers &amp; place values, natural science, living organisms, reading fluency.</p>
                 <div class="dh-subject-chips">
-                  <a class="dh-chip dh-chip-math" href="#" onclick="window.app.openStandardModal(3, 'math'); return false;">📐 Maths</a>
-                  <a class="dh-chip dh-chip-sci" href="#" onclick="window.app.openStandardModal(3, 'science'); return false;">🔬 Science</a>
-                  <a class="dh-chip dh-chip-eng" href="#" onclick="window.app.openStandardModal(3, 'english'); return false;">📖 English</a>
+                  <a class="dh-chip dh-chip-math" href="#" data-onclick="window.app.openStandardModal(3, 'math'); return false;">📐 Maths</a>
+                  <a class="dh-chip dh-chip-sci" href="#" data-onclick="window.app.openStandardModal(3, 'science'); return false;">🔬 Science</a>
+                  <a class="dh-chip dh-chip-eng" href="#" data-onclick="window.app.openStandardModal(3, 'english'); return false;">📖 English</a>
                 </div>
-                <a class="dh-class-cta" href="#" onclick="window.app.openSubjectFromDashboard('math-class3'); return false;">Continue learning →</a>
+                <a class="dh-class-cta" href="#" data-onclick="window.app.openSubjectFromDashboard('math-class3'); return false;">Continue learning →</a>
               </div>
 
               <div class="dh-class-card">
@@ -2305,11 +2305,11 @@
                 </div>
                 <p class="dh-class-desc">Multi-digit arithmetic, animal adaptations, matter states &amp; sentence composition.</p>
                 <div class="dh-subject-chips">
-                  <a class="dh-chip dh-chip-math" href="#" onclick="window.app.openStandardModal(4, 'math'); return false;">📐 Maths</a>
-                  <a class="dh-chip dh-chip-sci" href="#" onclick="window.app.openStandardModal(4, 'science'); return false;">🔬 Science</a>
-                  <a class="dh-chip dh-chip-eng" href="#" onclick="window.app.openStandardModal(4, 'english'); return false;">📖 English</a>
+                  <a class="dh-chip dh-chip-math" href="#" data-onclick="window.app.openStandardModal(4, 'math'); return false;">📐 Maths</a>
+                  <a class="dh-chip dh-chip-sci" href="#" data-onclick="window.app.openStandardModal(4, 'science'); return false;">🔬 Science</a>
+                  <a class="dh-chip dh-chip-eng" href="#" data-onclick="window.app.openStandardModal(4, 'english'); return false;">📖 English</a>
                 </div>
-                <a class="dh-class-cta" href="#" onclick="window.app.openStandardModal(4, 'math'); return false;">View syllabus →</a>
+                <a class="dh-class-cta" href="#" data-onclick="window.app.openStandardModal(4, 'math'); return false;">View syllabus →</a>
               </div>
 
               <div class="dh-class-card">
@@ -2319,11 +2319,11 @@
                 </div>
                 <p class="dh-class-desc">Fractions, decimals, skeletal systems, simple machines &amp; continuous tenses.</p>
                 <div class="dh-subject-chips">
-                  <a class="dh-chip dh-chip-math" href="#" onclick="window.app.openStandardModal(5, 'math'); return false;">📐 Maths</a>
-                  <a class="dh-chip dh-chip-sci" href="#" onclick="window.app.openStandardModal(5, 'science'); return false;">🔬 Science</a>
-                  <a class="dh-chip dh-chip-eng" href="#" onclick="window.app.openStandardModal(5, 'english'); return false;">📖 English</a>
+                  <a class="dh-chip dh-chip-math" href="#" data-onclick="window.app.openStandardModal(5, 'math'); return false;">📐 Maths</a>
+                  <a class="dh-chip dh-chip-sci" href="#" data-onclick="window.app.openStandardModal(5, 'science'); return false;">🔬 Science</a>
+                  <a class="dh-chip dh-chip-eng" href="#" data-onclick="window.app.openStandardModal(5, 'english'); return false;">📖 English</a>
                 </div>
-                <a class="dh-class-cta" href="#" onclick="window.app.openStandardModal(5, 'math'); return false;">View syllabus →</a>
+                <a class="dh-class-cta" href="#" data-onclick="window.app.openStandardModal(5, 'math'); return false;">View syllabus →</a>
               </div>
 
               <div class="dh-class-card">
@@ -2333,11 +2333,11 @@
                 </div>
                 <p class="dh-class-desc">Algebra intro, integers, plant structure, electricity &amp; Honeysuckle prose.</p>
                 <div class="dh-subject-chips">
-                  <a class="dh-chip dh-chip-math" href="#" onclick="window.app.openStandardModal(6, 'math'); return false;">📐 Maths</a>
-                  <a class="dh-chip dh-chip-sci" href="#" onclick="window.app.openStandardModal(6, 'science'); return false;">🔬 Science</a>
-                  <a class="dh-chip dh-chip-eng" href="#" onclick="window.app.openStandardModal(6, 'english'); return false;">📖 English</a>
+                  <a class="dh-chip dh-chip-math" href="#" data-onclick="window.app.openStandardModal(6, 'math'); return false;">📐 Maths</a>
+                  <a class="dh-chip dh-chip-sci" href="#" data-onclick="window.app.openStandardModal(6, 'science'); return false;">🔬 Science</a>
+                  <a class="dh-chip dh-chip-eng" href="#" data-onclick="window.app.openStandardModal(6, 'english'); return false;">📖 English</a>
                 </div>
-                <a class="dh-class-cta" href="#" onclick="window.app.openStandardModal(6, 'math'); return false;">View syllabus →</a>
+                <a class="dh-class-cta" href="#" data-onclick="window.app.openStandardModal(6, 'math'); return false;">View syllabus →</a>
               </div>
 
               <div class="dh-class-card">
@@ -2347,11 +2347,11 @@
                 </div>
                 <p class="dh-class-desc">Rational numbers, geometry, heat, acids &amp; bases, respiration &amp; syntax clauses.</p>
                 <div class="dh-subject-chips">
-                  <a class="dh-chip dh-chip-math" href="#" onclick="window.app.openStandardModal(7, 'math'); return false;">📐 Maths</a>
-                  <a class="dh-chip dh-chip-sci" href="#" onclick="window.app.openStandardModal(7, 'science'); return false;">🔬 Science</a>
-                  <a class="dh-chip dh-chip-eng" href="#" onclick="window.app.openStandardModal(7, 'english'); return false;">📖 English</a>
+                  <a class="dh-chip dh-chip-math" href="#" data-onclick="window.app.openStandardModal(7, 'math'); return false;">📐 Maths</a>
+                  <a class="dh-chip dh-chip-sci" href="#" data-onclick="window.app.openStandardModal(7, 'science'); return false;">🔬 Science</a>
+                  <a class="dh-chip dh-chip-eng" href="#" data-onclick="window.app.openStandardModal(7, 'english'); return false;">📖 English</a>
                 </div>
-                <a class="dh-class-cta" href="#" onclick="window.app.openStandardModal(7, 'math'); return false;">View syllabus →</a>
+                <a class="dh-class-cta" href="#" data-onclick="window.app.openStandardModal(7, 'math'); return false;">View syllabus →</a>
               </div>
 
               <div class="dh-class-card">
@@ -2361,11 +2361,11 @@
                 </div>
                 <p class="dh-class-desc">Linear equations, factorisation, microorganisms, combustion &amp; active/passive voice.</p>
                 <div class="dh-subject-chips">
-                  <a class="dh-chip dh-chip-math" href="#" onclick="window.app.openStandardModal(8, 'math'); return false;">📐 Maths</a>
-                  <a class="dh-chip dh-chip-sci" href="#" onclick="window.app.openStandardModal(8, 'science'); return false;">🔬 Science</a>
-                  <a class="dh-chip dh-chip-eng" href="#" onclick="window.app.openStandardModal(8, 'english'); return false;">📖 English</a>
+                  <a class="dh-chip dh-chip-math" href="#" data-onclick="window.app.openStandardModal(8, 'math'); return false;">📐 Maths</a>
+                  <a class="dh-chip dh-chip-sci" href="#" data-onclick="window.app.openStandardModal(8, 'science'); return false;">🔬 Science</a>
+                  <a class="dh-chip dh-chip-eng" href="#" data-onclick="window.app.openStandardModal(8, 'english'); return false;">📖 English</a>
                 </div>
-                <a class="dh-class-cta" href="#" onclick="window.app.openStandardModal(8, 'math'); return false;">View syllabus →</a>
+                <a class="dh-class-cta" href="#" data-onclick="window.app.openStandardModal(8, 'math'); return false;">View syllabus →</a>
               </div>
 
               <div class="dh-class-card">
@@ -2375,11 +2375,11 @@
                 </div>
                 <p class="dh-class-desc">Polynomials, coordinate geometry, atomic theory, laws of motion &amp; Beehive prose.</p>
                 <div class="dh-subject-chips">
-                  <a class="dh-chip dh-chip-math" href="#" onclick="window.app.openStandardModal(9, 'math'); return false;">📐 Maths</a>
-                  <a class="dh-chip dh-chip-sci" href="#" onclick="window.app.openStandardModal(9, 'science'); return false;">🔬 Science</a>
-                  <a class="dh-chip dh-chip-eng" href="#" onclick="window.app.openStandardModal(9, 'english'); return false;">📖 English</a>
+                  <a class="dh-chip dh-chip-math" href="#" data-onclick="window.app.openStandardModal(9, 'math'); return false;">📐 Maths</a>
+                  <a class="dh-chip dh-chip-sci" href="#" data-onclick="window.app.openStandardModal(9, 'science'); return false;">🔬 Science</a>
+                  <a class="dh-chip dh-chip-eng" href="#" data-onclick="window.app.openStandardModal(9, 'english'); return false;">📖 English</a>
                 </div>
-                <a class="dh-class-cta" href="#" onclick="window.app.openStandardModal(9, 'math'); return false;">View syllabus →</a>
+                <a class="dh-class-cta" href="#" data-onclick="window.app.openStandardModal(9, 'math'); return false;">View syllabus →</a>
               </div>
 
               <div class="dh-class-card dh-class-board">
@@ -2389,11 +2389,11 @@
                 </div>
                 <p class="dh-class-desc">Trigonometry, statistics, chemical reactions, life processes &amp; English mastery.</p>
                 <div class="dh-subject-chips">
-                  <a class="dh-chip dh-chip-math" href="#" onclick="window.app.openStandardModal(10, 'math'); return false;">📐 Maths</a>
-                  <a class="dh-chip dh-chip-sci" href="#" onclick="window.app.openStandardModal(10, 'science'); return false;">🔬 Science</a>
-                  <a class="dh-chip dh-chip-eng" href="#" onclick="window.app.openStandardModal(10, 'english'); return false;">📖 English</a>
+                  <a class="dh-chip dh-chip-math" href="#" data-onclick="window.app.openStandardModal(10, 'math'); return false;">📐 Maths</a>
+                  <a class="dh-chip dh-chip-sci" href="#" data-onclick="window.app.openStandardModal(10, 'science'); return false;">🔬 Science</a>
+                  <a class="dh-chip dh-chip-eng" href="#" data-onclick="window.app.openStandardModal(10, 'english'); return false;">📖 English</a>
                 </div>
-                <a class="dh-class-cta" href="#" onclick="window.app.openStandardModal(10, 'math'); return false;">View syllabus →</a>
+                <a class="dh-class-cta" href="#" data-onclick="window.app.openStandardModal(10, 'math'); return false;">View syllabus →</a>
               </div>
 
             </div>
@@ -2405,7 +2405,7 @@
              ==================================================================== -->
         <div id="grammar-view" class="app-view" style="display: none;">
           <div class="dedicated-view-topbar">
-            <button class="btn btn-outline dedicated-back-btn" onclick="window.app.navigateTo('home')">
+            <button class="btn btn-outline dedicated-back-btn" data-onclick="window.app.navigateTo('home')">
               <span>←</span> Back to Dashboard
             </button>
             <div class="dedicated-view-crumb">Standalone Skill Academy / <strong>English Grammar Masterclass</strong></div>
@@ -2450,10 +2450,10 @@
                 </div>
 
                 <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                  <button class="btn btn-primary" onclick="window.app.navigateTo('home')" style="padding: 10px 22px;">
+                  <button class="btn btn-primary" data-onclick="window.app.navigateTo('home')" style="padding: 10px 22px;">
                     <span>←</span> Return to Dashboard
                   </button>
-                  <button class="btn btn-outline" onclick="window.app.navigateTo('vedic')" style="padding: 10px 22px;">
+                  <button class="btn btn-outline" data-onclick="window.app.navigateTo('vedic')" style="padding: 10px 22px;">
                     <span>⚡</span> Explore Vedic Mathematics Academy →
                   </button>
                 </div>
@@ -2467,7 +2467,7 @@
              ==================================================================== -->
         <div id="olympiads-hub-view" class="app-view" style="display: none;">
           <div class="dedicated-view-topbar">
-            <button class="btn btn-outline dedicated-back-btn" onclick="window.app.navigateTo('home')">
+            <button class="btn btn-outline dedicated-back-btn" data-onclick="window.app.navigateTo('home')">
               <span>←</span> Back to Dashboard
             </button>
             <div class="dedicated-view-crumb">Dashboard / <strong>Olympiad Practice Arena</strong></div>
@@ -2497,7 +2497,7 @@
                   </p>
                 </div>
               </div>
-              <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-aptitude-class3' })" style="padding: 10px 20px; font-weight: 700; white-space: nowrap;">
+              <button class="dh-exam-btn dh-exam-aptitude" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-aptitude-class3' })" style="padding: 10px 20px; font-weight: 700; white-space: nowrap;">
                 Start Class III Aptitude MCQ (41 Qs) →
               </button>
             </div>
@@ -2512,14 +2512,14 @@
 
             <!-- Class Selection Tabs -->
             <div class="olympiad-class-tabs" style="display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 6px;">
-              <button class="btn btn-sm btn-gold active" id="tab-olympiad-c3" onclick="window.app.switchOlympiadTab('3')" style="white-space: nowrap; font-weight: 700;">🥉 Class III (4 Tests)</button>
-              <button class="btn btn-sm btn-outline" id="tab-olympiad-c4" onclick="window.app.switchOlympiadTab('4')" style="white-space: nowrap; font-weight: 700;">🏅 Class IV (4 Tests)</button>
-              <button class="btn btn-sm btn-outline" id="tab-olympiad-c5" onclick="window.app.switchOlympiadTab('5')" style="white-space: nowrap; font-weight: 700;">🎖️ Class V (4 Tests)</button>
-              <button class="btn btn-sm btn-outline" id="tab-olympiad-c6" onclick="window.app.switchOlympiadTab('6')" style="white-space: nowrap; font-weight: 700;">🏆 Class VI (4 Tests)</button>
-              <button class="btn btn-sm btn-outline" id="tab-olympiad-c7" onclick="window.app.switchOlympiadTab('7')" style="white-space: nowrap; font-weight: 700;">📘 Class VII (4 Tests)</button>
-              <button class="btn btn-sm btn-outline" id="tab-olympiad-c8" onclick="window.app.switchOlympiadTab('8')" style="white-space: nowrap; font-weight: 700;">📗 Class VIII (4 Tests)</button>
-              <button class="btn btn-sm btn-outline" id="tab-olympiad-c9" onclick="window.app.switchOlympiadTab('9')" style="white-space: nowrap; font-weight: 700;">📙 Class IX (4 Tests)</button>
-              <button class="btn btn-sm btn-outline" id="tab-olympiad-c10" onclick="window.app.switchOlympiadTab('10')" style="white-space: nowrap; font-weight: 700;">👑 Class X (4 Tests)</button>
+              <button class="btn btn-sm btn-gold active" id="tab-olympiad-c3" data-onclick="window.app.switchOlympiadTab('3')" style="white-space: nowrap; font-weight: 700;">🥉 Class III (4 Tests)</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c4" data-onclick="window.app.switchOlympiadTab('4')" style="white-space: nowrap; font-weight: 700;">🏅 Class IV (4 Tests)</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c5" data-onclick="window.app.switchOlympiadTab('5')" style="white-space: nowrap; font-weight: 700;">🎖️ Class V (4 Tests)</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c6" data-onclick="window.app.switchOlympiadTab('6')" style="white-space: nowrap; font-weight: 700;">🏆 Class VI (4 Tests)</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c7" data-onclick="window.app.switchOlympiadTab('7')" style="white-space: nowrap; font-weight: 700;">📘 Class VII (4 Tests)</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c8" data-onclick="window.app.switchOlympiadTab('8')" style="white-space: nowrap; font-weight: 700;">📗 Class VIII (4 Tests)</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c9" data-onclick="window.app.switchOlympiadTab('9')" style="white-space: nowrap; font-weight: 700;">📙 Class IX (4 Tests)</button>
+              <button class="btn btn-sm btn-outline" id="tab-olympiad-c10" data-onclick="window.app.switchOlympiadTab('10')" style="white-space: nowrap; font-weight: 700;">👑 Class X (4 Tests)</button>
             </div>
 
             <div class="dh-olympiad-grid olympiad-mcq-grid">
@@ -2534,7 +2534,7 @@
                 <p class="dh-olympiad-desc">Living and non-living things, plants, animals, food, human body, water cycle &amp; weather.</p>
                 <div class="dh-olympiad-chips"><span>🌱 Botany</span><span>🐾 Zoology</span><span>💧 Environment</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c3-science' })">Start Science Olympiad (35 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-science" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c3-science' })">Start Science Olympiad (35 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2547,7 +2547,7 @@
                 <p class="dh-olympiad-desc">Nouns, pronouns, verbs, prepositions, articles, vocabulary, spelling &amp; comprehension.</p>
                 <div class="dh-olympiad-chips"><span>📖 Grammar</span><span>🔤 Vocab</span><span>📝 Reading</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c3-english' })">Start English Olympiad (35 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-ieo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c3-english' })">Start English Olympiad (35 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2560,7 +2560,7 @@
                 <p class="dh-olympiad-desc">4-digit numbers, place value, operations, fractions, clocks, geometry &amp; word problems.</p>
                 <div class="dh-olympiad-chips"><span>🔢 Numbers</span><span>🍕 Fractions</span><span>📐 Geometry</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c3-math' })">Start Mathematics Olympiad (35 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-imo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c3-math' })">Start Mathematics Olympiad (35 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2573,7 +2573,7 @@
                 <p class="dh-olympiad-desc">Spatial analogies, 2×2 matrix grids, pattern series, folding, visual SVGs &amp; logical reasoning.</p>
                 <div class="dh-olympiad-chips"><span>🧠 Logic</span><span>🧩 Spatial</span><span>⚡ Analogy</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c3-aptitude' })">Start Aptitude Olympiad (35 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-aptitude" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c3-aptitude' })">Start Aptitude Olympiad (35 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2587,7 +2587,7 @@
                 <p class="dh-olympiad-desc">Plant adaptations, animals &amp; habitats, human teeth, digestion, states of matter &amp; energy.</p>
                 <div class="dh-olympiad-chips"><span>🌱 Plants</span><span>🦷 Digestion</span><span>⚡ Energy</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c4-science' })">Start Science Olympiad (35 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-science" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c4-science' })">Start Science Olympiad (35 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2600,7 +2600,7 @@
                 <p class="dh-olympiad-desc">Adjectives, adverbs, tenses, modals, conjunctions, idioms, antonyms &amp; passage reading.</p>
                 <div class="dh-olympiad-chips"><span>📖 Tenses</span><span>🔤 Modals</span><span>📝 Reading</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c4-english' })">Start English Olympiad (35 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-ieo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c4-english' })">Start English Olympiad (35 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2613,7 +2613,7 @@
                 <p class="dh-olympiad-desc">Large numbers, factors, multiples, fractions, decimals, perimeter, angles &amp; clocks.</p>
                 <div class="dh-olympiad-chips"><span>🔢 Factors</span><span>📐 Angles</span><span>🍕 Decimals</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c4-math' })">Start Mathematics Olympiad (35 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-imo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c4-math' })">Start Mathematics Olympiad (35 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2626,7 +2626,7 @@
                 <p class="dh-olympiad-desc">Number series, coding-decoding, alphanumeric patterns, spatial reasoning &amp; grouping.</p>
                 <div class="dh-olympiad-chips"><span>🧠 Series</span><span>🔐 Coding</span><span>🧩 Patterns</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-aptitude-class4' })">Start Aptitude Exam (Full Bank) →</button>
+                  <button class="dh-exam-btn dh-exam-aptitude" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-aptitude-class4' })">Start Aptitude Exam (Full Bank) →</button>
                 </div>
               </div>
 
@@ -2640,7 +2640,7 @@
                 <p class="dh-olympiad-desc">Organ systems, skeletal joints, simple machines, air, water, rocks &amp; ecosystems.</p>
                 <div class="dh-olympiad-chips"><span>🦴 Anatomy</span><span>⚙️ Machines</span><span>🌍 Ecology</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c5-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-science" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c5-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2653,7 +2653,7 @@
                 <p class="dh-olympiad-desc">Active/Passive, Direct/Indirect, clauses, phrasal verbs, idioms &amp; advanced vocabulary.</p>
                 <div class="dh-olympiad-chips"><span>📖 Voice</span><span>🗣️ Speech</span><span>📝 Vocab</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c5-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-ieo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c5-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2666,7 +2666,7 @@
                 <p class="dh-olympiad-desc">HCF &amp; LCM, fractions, decimals, triangles, quadrilaterals, area, perimeter &amp; percentages.</p>
                 <div class="dh-olympiad-chips"><span>🔢 HCF/LCM</span><span>📐 Geometry</span><span>📊 Percent</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c5-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-imo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c5-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2679,7 +2679,7 @@
                 <p class="dh-olympiad-desc">Venn diagrams, mirror images, mathematical operations, analogy &amp; analytical deductions.</p>
                 <div class="dh-olympiad-chips"><span>🧠 Venn</span><span>🪞 Mirrors</span><span>⚡ Operations</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-aptitude-class5' })">Start Aptitude Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-aptitude" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-aptitude-class5' })">Start Aptitude Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2693,7 +2693,7 @@
                 <p class="dh-olympiad-desc">Food components, plant anatomy, separation of substances, light, electricity &amp; circuits.</p>
                 <div class="dh-olympiad-chips"><span>💡 Circuits</span><span>🌱 Plants</span><span>🔬 Chemistry</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c6-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-science" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c6-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2706,7 +2706,7 @@
                 <p class="dh-olympiad-desc">Complex sentences, voice, reported speech, subject-verb agreement &amp; critical comprehension.</p>
                 <div class="dh-olympiad-chips"><span>📖 Grammar</span><span>🗣️ Clauses</span><span>📝 Reading</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c6-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-ieo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c6-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2719,7 +2719,7 @@
                 <p class="dh-olympiad-desc">Integers, whole numbers, algebra introduction, ratios, proportion, 3D shapes &amp; geometry.</p>
                 <div class="dh-olympiad-chips"><span>🔢 Integers</span><span>✖️ Algebra</span><span>📐 Geometry</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c6-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-imo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c6-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2732,7 +2732,7 @@
                 <p class="dh-olympiad-desc">Direction sense, syllogisms, blood relations, data sufficiency &amp; analytical logic.</p>
                 <div class="dh-olympiad-chips"><span>🧭 Directions</span><span>🩸 Relations</span><span>🧠 Logic</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-aptitude-class6' })">Start Aptitude Exam (Full Bank) →</button>
+                  <button class="dh-exam-btn dh-exam-aptitude" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-aptitude-class6' })">Start Aptitude Exam (Full Bank) →</button>
                 </div>
               </div>
 
@@ -2746,7 +2746,7 @@
                 <p class="dh-olympiad-desc">Nutrition, heat, acids &amp; bases, respiration, electric current, light &amp; motion.</p>
                 <div class="dh-olympiad-chips"><span>🔬 Physics</span><span>🧪 Chemistry</span><span>🌱 Biology</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c7-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-science" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c7-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2759,7 +2759,7 @@
                 <p class="dh-olympiad-desc">Reported speech, determiners, active/passive voice, clauses, idioms &amp; comprehension.</p>
                 <div class="dh-olympiad-chips"><span>📖 Grammar</span><span>🗣️ Speech</span><span>📝 Reading</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c7-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-ieo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c7-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2772,7 +2772,7 @@
                 <p class="dh-olympiad-desc">Integers, exponents, simple equations, triangle properties, percentage &amp; simple interest.</p>
                 <div class="dh-olympiad-chips"><span>🔢 Exponents</span><span>📐 Triangles</span><span>📊 Percent</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c7-math' })">Start Mathematics Olympiad (40 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-imo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c7-math' })">Start Mathematics Olympiad (40 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2785,7 +2785,7 @@
                 <p class="dh-olympiad-desc">Choose any Class VII Olympiad paper or start a timed mixed-topic mock examination.</p>
                 <div class="dh-olympiad-chips"><span>📐 Maths</span><span>🔬 Science</span><span>📖 English</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.openOlympiadTrack(7)">Open Class VII Exam Selector →</button>
+                  <button class="dh-exam-btn dh-exam-aptitude" data-onclick="window.app.openOlympiadTrack(7)">Open Class VII Exam Selector →</button>
                 </div>
               </div>
 
@@ -2799,7 +2799,7 @@
                 <p class="dh-olympiad-desc">Microorganisms, metals &amp; non-metals, force &amp; pressure, sound, light &amp; chemical effects.</p>
                 <div class="dh-olympiad-chips"><span>⚡ Force</span><span>🔊 Sound</span><span>🧪 Metals</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c8-science' })">Start Science Olympiad (30 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-science" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c8-science' })">Start Science Olympiad (30 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2812,7 +2812,7 @@
                 <p class="dh-olympiad-desc">Conditionals, participles, synthesis of sentences, vocabulary &amp; analytical reading.</p>
                 <div class="dh-olympiad-chips"><span>📖 Conditionals</span><span>🔤 Syntax</span><span>📝 Reading</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c8-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-ieo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c8-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2825,7 +2825,7 @@
                 <p class="dh-olympiad-desc">Square roots, linear equations, quadrilaterals, compound interest, mensuration &amp; probability.</p>
                 <div class="dh-olympiad-chips"><span>📐 Quadrilaterals</span><span>💰 Interest</span><span>🎲 Probability</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c8-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-imo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c8-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2838,7 +2838,7 @@
                 <p class="dh-olympiad-desc">Choose any Class VIII Olympiad paper or start a timed mixed-topic mock examination.</p>
                 <div class="dh-olympiad-chips"><span>📐 Maths</span><span>🔬 Science</span><span>📖 English</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.openOlympiadTrack(8)">Open Class VIII Exam Selector →</button>
+                  <button class="dh-exam-btn dh-exam-aptitude" data-onclick="window.app.openOlympiadTrack(8)">Open Class VIII Exam Selector →</button>
                 </div>
               </div>
 
@@ -2852,7 +2852,7 @@
                 <p class="dh-olympiad-desc">Laws of motion, gravitation, atoms &amp; molecules, cell biology, tissues &amp; work/energy.</p>
                 <div class="dh-olympiad-chips"><span>🚀 Gravitation</span><span>⚛️ Atoms</span><span>🧬 Cells</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c9-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-science" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c9-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2865,7 +2865,7 @@
                 <p class="dh-olympiad-desc">Integrated grammar editing, modals, reported speech, gap filling &amp; unseen passages.</p>
                 <div class="dh-olympiad-chips"><span>📖 Editing</span><span>🗣️ Reported Speech</span><span>📝 Reading</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c9-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-ieo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c9-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2878,7 +2878,7 @@
                 <p class="dh-olympiad-desc">Polynomials, coordinate geometry, triangle congruence, spheres, statistics &amp; probability.</p>
                 <div class="dh-olympiad-chips"><span>✖️ Polynomials</span><span>📐 Theorems</span><span>📊 Statistics</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c9-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-imo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c9-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2891,7 +2891,7 @@
                 <p class="dh-olympiad-desc">Choose any Class IX Olympiad paper or start a timed mixed-topic mock examination.</p>
                 <div class="dh-olympiad-chips"><span>📐 Maths</span><span>🔬 Science</span><span>📖 English</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.openOlympiadTrack(9)">Open Class IX Exam Selector →</button>
+                  <button class="dh-exam-btn dh-exam-aptitude" data-onclick="window.app.openOlympiadTrack(9)">Open Class IX Exam Selector →</button>
                 </div>
               </div>
 
@@ -2905,7 +2905,7 @@
                 <p class="dh-olympiad-desc">Chemical reactions, carbon compounds, optics, electricity, magnetism &amp; heredity.</p>
                 <div class="dh-olympiad-chips"><span>⚡ Electricity</span><span>🔭 Optics</span><span>🧬 Heredity</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-science" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-science" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-science' })">Start Science Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2918,7 +2918,7 @@
                 <p class="dh-olympiad-desc">Board-level grammar, concord, analytical passages, reported speech &amp; editing.</p>
                 <div class="dh-olympiad-chips"><span>📖 Concord</span><span>🔤 Editing</span><span>📝 Passages</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-ieo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-english' })">Start English Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2931,7 +2931,7 @@
                 <p class="dh-olympiad-desc">Quadratic roots, arithmetic progressions, trigonometry, circles, statistics &amp; probability.</p>
                 <div class="dh-olympiad-chips"><span>📐 Trigonometry</span><span>🔢 Quadratic</span><span>📊 Stats</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
+                  <button class="dh-exam-btn dh-exam-imo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-math' })">Start Mathematics Olympiad (50 Qs | 60 Mins) →</button>
                 </div>
               </div>
 
@@ -2944,7 +2944,7 @@
                 <p class="dh-olympiad-desc">Networking, HTML/CSS fundamentals, cyber ethics &amp; computer applications.</p>
                 <div class="dh-olympiad-chips"><span>💻 Networking</span><span>🌐 HTML</span><span>🔒 Cyber</span></div>
                 <div class="dh-olympiad-actions">
-                  <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-computer' })">Start Computer Olympiad →</button>
+                  <button class="dh-exam-btn dh-exam-aptitude" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-c10-computer' })">Start Computer Olympiad →</button>
                 </div>
               </div>
 
@@ -2958,9 +2958,9 @@
                 <p>Prefer a longer paper? The original IMO, IEO and Aptitude &amp; Reasoning mock examinations are still available.</p>
               </div>
               <div class="olympiad-extra-actions">
-                <button class="dh-exam-btn dh-exam-imo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-imo-class3' })">📐 IMO Mathematics (15 Qs)</button>
-                <button class="dh-exam-btn dh-exam-ieo" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-ieo-class3' })">📖 IEO English (15 Qs)</button>
-                <button class="dh-exam-btn dh-exam-aptitude" onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-aptitude-class3' })">🧠 Class III Aptitude &amp; Reasoning (41 Qs)</button>
+                <button class="dh-exam-btn dh-exam-imo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-imo-class3' })">📐 IMO Mathematics (15 Qs)</button>
+                <button class="dh-exam-btn dh-exam-ieo" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-ieo-class3' })">📖 IEO English (15 Qs)</button>
+                <button class="dh-exam-btn dh-exam-aptitude" data-onclick="window.app.navigateTo('olympiad-room', { olympiadId: 'olympiad-aptitude-class3' })">🧠 Class III Aptitude &amp; Reasoning (41 Qs)</button>
               </div>
             </div>
           </section>
@@ -2971,7 +2971,7 @@
              ==================================================================== -->
         <div id="vedic-view" class="app-view" style="display: none;">
           <div class="dedicated-view-topbar">
-            <button class="btn btn-outline dedicated-back-btn" onclick="window.app.navigateTo('home')">
+            <button class="btn btn-outline dedicated-back-btn" data-onclick="window.app.navigateTo('home')">
               <span>←</span> Back to Dashboard
             </button>
             <div class="dedicated-view-crumb">Standalone Skill Academy / <strong>Vedic Mathematics &amp; Mental Math</strong></div>
@@ -2989,11 +2989,11 @@
 
             <!-- 5 Progressive Levels Navigation Tabs -->
             <div class="vedic-level-tabs" style="display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 6px;">
-              <button class="btn btn-sm btn-gold active" id="tab-vedic-l1" onclick="window.app.switchVedicLevel('1')" style="white-space: nowrap; font-weight: 700;">🥉 Level 1: Foundation</button>
-              <button class="btn btn-sm btn-outline" id="tab-vedic-l2" onclick="window.app.switchVedicLevel('2')" style="white-space: nowrap; font-weight: 700;">🥈 Level 2: Beginner</button>
-              <button class="btn btn-sm btn-outline" id="tab-vedic-l3" onclick="window.app.switchVedicLevel('3')" style="white-space: nowrap; font-weight: 700;">🥇 Level 3: Intermediate</button>
-              <button class="btn btn-sm btn-outline" id="tab-vedic-l4" onclick="window.app.switchVedicLevel('4')" style="white-space: nowrap; font-weight: 700;">💎 Level 4: Advanced</button>
-              <button class="btn btn-sm btn-outline" id="tab-vedic-l5" onclick="window.app.switchVedicLevel('5')" style="white-space: nowrap; font-weight: 700;">👑 Level 5: Mastery</button>
+              <button class="btn btn-sm btn-gold active" id="tab-vedic-l1" data-onclick="window.app.switchVedicLevel('1')" style="white-space: nowrap; font-weight: 700;">🥉 Level 1: Foundation</button>
+              <button class="btn btn-sm btn-outline" id="tab-vedic-l2" data-onclick="window.app.switchVedicLevel('2')" style="white-space: nowrap; font-weight: 700;">🥈 Level 2: Beginner</button>
+              <button class="btn btn-sm btn-outline" id="tab-vedic-l3" data-onclick="window.app.switchVedicLevel('3')" style="white-space: nowrap; font-weight: 700;">🥇 Level 3: Intermediate</button>
+              <button class="btn btn-sm btn-outline" id="tab-vedic-l4" data-onclick="window.app.switchVedicLevel('4')" style="white-space: nowrap; font-weight: 700;">💎 Level 4: Advanced</button>
+              <button class="btn btn-sm btn-outline" id="tab-vedic-l5" data-onclick="window.app.switchVedicLevel('5')" style="white-space: nowrap; font-weight: 700;">👑 Level 5: Mastery</button>
             </div>
 
             <!-- ==================== LEVEL 1: FOUNDATION ==================== -->
@@ -3013,7 +3013,7 @@
                     <code>115² = (11 × 12) | 25 = 13225</code>
                   </div>
                 </div>
-                <button class="dh-vedic-btn" onclick="window.app.openVedicTopic('ekadhikena')">Practice Sutra →</button>
+                <button class="dh-vedic-btn" data-onclick="window.app.openVedicTopic('ekadhikena')">Practice Sutra →</button>
               </div>
 
               <div class="dh-vedic-card">
@@ -3030,7 +3030,7 @@
                     <code>10000 - 4826 = 5174 in one glance!</code>
                   </div>
                 </div>
-                <button class="dh-vedic-btn" onclick="window.app.openVedicTopic('nikhilam_sub')">Practice Sutra →</button>
+                <button class="dh-vedic-btn" data-onclick="window.app.openVedicTopic('nikhilam_sub')">Practice Sutra →</button>
               </div>
             </div>
 
@@ -3050,7 +3050,7 @@
                     <code>= 2 | 7 | 6 = 276</code>
                   </div>
                 </div>
-                <button class="dh-vedic-btn" onclick="window.app.openVedicTopic('urdhva')">Practice Sutra →</button>
+                <button class="dh-vedic-btn" data-onclick="window.app.openVedicTopic('urdhva')">Practice Sutra →</button>
               </div>
 
               <div class="dh-vedic-card">
@@ -3067,7 +3067,7 @@
                     <code>298 + 435 = (300 - 2) + 435 = 733</code>
                   </div>
                 </div>
-                <button class="dh-vedic-btn" onclick="window.app.openVedicTopic('purana')">Practice Sutra →</button>
+                <button class="dh-vedic-btn" data-onclick="window.app.openVedicTopic('purana')">Practice Sutra →</button>
               </div>
             </div>
 
@@ -3087,7 +3087,7 @@
                     <code>62 × 68 = (6 × 7) | (2 × 8) = 4216</code>
                   </div>
                 </div>
-                <button class="dh-vedic-btn" onclick="window.app.openVedicTopic('antyayor')">Practice Sutra →</button>
+                <button class="dh-vedic-btn" data-onclick="window.app.openVedicTopic('antyayor')">Practice Sutra →</button>
               </div>
 
               <div class="dh-vedic-card">
@@ -3105,7 +3105,7 @@
                     <code>104 × 107 → (104+7) | 28 = 11128</code>
                   </div>
                 </div>
-                <button class="dh-vedic-btn" onclick="window.app.openVedicTopic('nikhilam')">Practice Sutra →</button>
+                <button class="dh-vedic-btn" data-onclick="window.app.openVedicTopic('nikhilam')">Practice Sutra →</button>
               </div>
             </div>
 
@@ -3126,7 +3126,7 @@
                     <code>48² = (25 - 2) | 2² = 2304</code>
                   </div>
                 </div>
-                <button class="dh-vedic-btn" onclick="window.app.openVedicTopic('yavadunam')">Practice Sutra →</button>
+                <button class="dh-vedic-btn" data-onclick="window.app.openVedicTopic('yavadunam')">Practice Sutra →</button>
               </div>
 
               <div class="dh-vedic-card">
@@ -3143,7 +3143,7 @@
                     <code>Result = 56 instantly!</code>
                   </div>
                 </div>
-                <button class="dh-vedic-btn" onclick="window.app.openVedicTopic('vilokanam')">Practice Sutra →</button>
+                <button class="dh-vedic-btn" data-onclick="window.app.openVedicTopic('vilokanam')">Practice Sutra →</button>
               </div>
             </div>
 
@@ -3163,7 +3163,7 @@
                     <code>Quotient and Remainder in one mental line!</code>
                   </div>
                 </div>
-                <button class="dh-vedic-btn" onclick="window.app.openVedicTopic('dhwajanka')">Practice Sutra →</button>
+                <button class="dh-vedic-btn" data-onclick="window.app.openVedicTopic('dhwajanka')">Practice Sutra →</button>
               </div>
 
               <div class="dh-vedic-card">
@@ -3180,7 +3180,7 @@
                     <code>x = (d - b) / (a - c) in one glance!</code>
                   </div>
                 </div>
-                <button class="dh-vedic-btn" onclick="window.app.openVedicTopic('paravartya')">Practice Sutra →</button>
+                <button class="dh-vedic-btn" data-onclick="window.app.openVedicTopic('paravartya')">Practice Sutra →</button>
               </div>
             </div>
 
@@ -3195,17 +3195,17 @@
               </div>
 
               <div style="display: flex; gap: 8px; margin: 16px 0; border-bottom: 1px solid var(--border-gold); padding-bottom: 10px; overflow-x: auto;">
-                <button class="btn btn-sm btn-gold active" id="btn-sim-tab-squaring" onclick="window.app.switchSimTab('squaring')">1. Squaring (Ends in 5)</button>
-                <button class="btn btn-sm btn-outline" id="btn-sim-tab-base100" onclick="window.app.switchSimTab('base100')">2. Base-100 Multiplication</button>
-                <button class="btn btn-sm btn-outline" id="btn-sim-tab-elevens" onclick="window.app.switchSimTab('elevens')">3. Magic 11 Multiplier</button>
-                <button class="btn btn-sm btn-outline" id="btn-sim-tab-drill" onclick="window.app.switchSimTab('drill')">4. ⚡ 60s Speed Drill Challenge</button>
+                <button class="btn btn-sm btn-gold active" id="btn-sim-tab-squaring" data-onclick="window.app.switchSimTab('squaring')">1. Squaring (Ends in 5)</button>
+                <button class="btn btn-sm btn-outline" id="btn-sim-tab-base100" data-onclick="window.app.switchSimTab('base100')">2. Base-100 Multiplication</button>
+                <button class="btn btn-sm btn-outline" id="btn-sim-tab-elevens" data-onclick="window.app.switchSimTab('elevens')">3. Magic 11 Multiplier</button>
+                <button class="btn btn-sm btn-outline" id="btn-sim-tab-drill" data-onclick="window.app.switchSimTab('drill')">4. ⚡ 60s Speed Drill Challenge</button>
               </div>
 
               <!-- Sim 1: Squaring -->
               <div id="sim-panel-squaring" class="sim-panel" style="display: block;">
                 <div class="dh-sim-controls">
                   <label for="vedic-num-select" class="dh-sim-label">Choose Number ending in 5:</label>
-                  <select id="vedic-num-select" class="form-control dh-sim-select" onchange="window.app.runVedicSimulator()">
+                  <select id="vedic-num-select" class="form-control dh-sim-select" data-onchange="window.app.runVedicSimulator()">
                     <option value="15">15²</option>
                     <option value="25">25²</option>
                     <option value="35" selected>35²</option>
@@ -3219,7 +3219,7 @@
                     <option value="115">115²</option>
                     <option value="125">125²</option>
                   </select>
-                  <button class="btn btn-gold" onclick="window.app.runVedicSimulator()">
+                  <button class="btn btn-gold" data-onclick="window.app.runVedicSimulator()">
                     <span>⚡</span> Calculate Instantly
                   </button>
                 </div>
@@ -3235,7 +3235,7 @@
                   <input type="number" id="vedic-b100-n1" class="form-control" style="width: 100px; text-align: center; font-weight: 700;" value="97" min="80" max="120">
                   <span style="font-weight: 700; font-size: 1.2rem;">&times;</span>
                   <input type="number" id="vedic-b100-n2" class="form-control" style="width: 100px; text-align: center; font-weight: 700;" value="94" min="80" max="120">
-                  <button class="btn btn-gold" onclick="window.app.runVedicBase100Sim()">
+                  <button class="btn btn-gold" data-onclick="window.app.runVedicBase100Sim()">
                     <span>⚡</span> Calculate (Nikhilam)
                   </button>
                 </div>
@@ -3250,7 +3250,7 @@
                   <label class="dh-sim-label">Multiply any number by 11:</label>
                   <input type="number" id="vedic-11-num" class="form-control" style="width: 120px; text-align: center; font-weight: 700;" value="53" min="10" max="999">
                   <span style="font-weight: 700; font-size: 1.2rem;">&times; 11</span>
-                  <button class="btn btn-gold" onclick="window.app.runVedic11Sim()">
+                  <button class="btn btn-gold" data-onclick="window.app.runVedic11Sim()">
                     <span>⚡</span> Calculate in 1 Sec
                   </button>
                 </div>
@@ -3267,7 +3267,7 @@
                     <p style="color: var(--ink); font-size: 0.95rem; max-width: 500px; margin: 0 auto 16px;">
                       Test how fast you can solve Vedic mental calculation questions! Complete streaks to unlock the <strong>Vedic Speed Medal</strong>.
                     </p>
-                    <button class="btn btn-gold btn-lg" onclick="window.app.startVedicDrill()">
+                    <button class="btn btn-gold btn-lg" data-onclick="window.app.startVedicDrill()">
                       🚀 Start 60s Speed Drill
                     </button>
                   </div>
@@ -3281,8 +3281,8 @@
                       35² = ?
                     </div>
                     <div style="display: flex; justify-content: center; gap: 10px; max-width: 300px; margin: 0 auto 15px;">
-                      <input type="number" id="vedic-drill-answer" class="form-control" style="font-size: 1.4rem; text-align: center; font-weight: 800;" placeholder="Answer" onkeydown="if(event.key==='Enter') window.app.submitVedicDrillAnswer()">
-                      <button class="btn btn-gold" onclick="window.app.submitVedicDrillAnswer()">Submit</button>
+                      <input type="number" id="vedic-drill-answer" class="form-control" style="font-size: 1.4rem; text-align: center; font-weight: 800;" placeholder="Answer" data-onkeydown="if(event.key==='Enter') window.app.submitVedicDrillAnswer()">
+                      <button class="btn btn-gold" data-onclick="window.app.submitVedicDrillAnswer()">Submit</button>
                     </div>
                     <div id="vedic-drill-feedback" style="font-weight: 700; height: 24px;"></div>
                   </div>
@@ -3302,7 +3302,7 @@
              ==================================================================== -->
         <div id="famous-tales-view" class="app-view floral-page-view" style="display: none;">
           <div class="dedicated-view-topbar">
-            <button class="btn btn-outline dedicated-back-btn" onclick="window.app.navigateTo('home')">
+            <button class="btn btn-outline dedicated-back-btn" data-onclick="window.app.navigateTo('home')">
               <span>←</span> Back to Dashboard
             </button>
             <div class="dedicated-view-crumb">Literature &amp; Moral Wisdom / <strong>Famous Tales</strong></div>
@@ -3360,7 +3360,7 @@
                   </div>
 
                   <div class="tales-toc-list">
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-1')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-1')">
                       <div class="tales-item-num">I</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3371,7 +3371,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-2')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-2')">
                       <div class="tales-item-num">II</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3382,7 +3382,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-3')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-3')">
                       <div class="tales-item-num">III</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3393,7 +3393,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-4')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-4')">
                       <div class="tales-item-num">IV</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3404,7 +3404,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-5')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-5')">
                       <div class="tales-item-num">V</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3430,7 +3430,7 @@
                   </div>
 
                   <div class="tales-toc-list">
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-6')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-6')">
                       <div class="tales-item-num">VI</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3441,7 +3441,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-7')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-7')">
                       <div class="tales-item-num">VII</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3452,7 +3452,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-8')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-8')">
                       <div class="tales-item-num">VIII</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3463,7 +3463,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-9')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-9')">
                       <div class="tales-item-num">IX</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3474,7 +3474,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-10')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-10')">
                       <div class="tales-item-num">X</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3500,7 +3500,7 @@
                   </div>
 
                   <div class="tales-toc-list">
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-11')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-11')">
                       <div class="tales-item-num">XI</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3511,7 +3511,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-12')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-12')">
                       <div class="tales-item-num">XII</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3522,7 +3522,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-13')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-13')">
                       <div class="tales-item-num">XIII</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3533,7 +3533,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-14')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-14')">
                       <div class="tales-item-num">XIV</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3544,7 +3544,7 @@
                       </div>
                     </div>
 
-                    <div class="tales-toc-item" onclick="window.app.handleTaleItemClick('t-15')">
+                    <div class="tales-toc-item" data-onclick="window.app.handleTaleItemClick('t-15')">
                       <div class="tales-item-num">XV</div>
                       <div class="tales-item-details">
                         <div class="tales-item-header">
@@ -3625,7 +3625,7 @@
              ==================================================================== -->
         <div id="subjects-view" class="app-view" style="display: none;">
           <div class="dedicated-view-topbar" style="margin-bottom: 20px;">
-            <button class="btn btn-outline dedicated-back-btn" onclick="window.app.navigateTo('home')">
+            <button class="btn btn-outline dedicated-back-btn" data-onclick="window.app.navigateTo('home')">
               <span>←</span> Back to Dashboard
             </button>
             <div class="dedicated-view-crumb">Dashboard / <strong>Class III Curriculum</strong></div>
@@ -3643,7 +3643,7 @@
              STUDENT SUB-VIEW 3: SUBJECT DETAIL (TOPICS & LESSONS)
              ==================================================================== -->
         <div id="subject-detail-view" class="app-view" style="display: none;">
-          <button class="btn btn-outline btn-sm" onclick="window.app.navigateTo('subjects')" style="margin-bottom: 20px;">
+          <button class="btn btn-outline btn-sm" data-onclick="window.app.navigateTo('subjects')" style="margin-bottom: 20px;">
             &larr; Back to Subjects
           </button>
           <div id="subject-detail-header" class="sz-section-header">
@@ -3658,7 +3658,7 @@
              STUDENT SUB-VIEW 4: LESSON READER
              ==================================================================== -->
         <div id="lesson-view" class="app-view" style="display: none;">
-          <button class="btn btn-outline btn-sm" onclick="window.app.navigateTo('subject-detail', { subjectId: window.app.activeSubject?.id })" style="margin-bottom: 20px;">
+          <button class="btn btn-outline btn-sm" data-onclick="window.app.navigateTo('subject-detail', { subjectId: window.app.activeSubject?.id })" style="margin-bottom: 20px;">
             &larr; Back to Topics
           </button>
           <div id="lesson-content-container" class="lesson-container">
@@ -3675,13 +3675,13 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
               <span id="practice-proctor-pill" class="proctor-pill">🛡️ Proctoring Active: Flawless (100% Integrity)</span>
               <div style="display: flex; gap: 8px; align-items: center;">
-                <button type="button" id="practice-scratchpad-topbtn" class="btn btn-outline btn-sm btn-scratchpad-pill" onclick="window.app.toggleScratchpad()">
+                <button type="button" id="practice-scratchpad-topbtn" class="btn btn-outline btn-sm btn-scratchpad-pill" data-onclick="window.app.toggleScratchpad()">
                   📝 Rough Sheet (S)
                 </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="window.antiCheating.toggleFullscreen('view-student-zone')" style="padding: 3px 12px; font-size: 0.8rem; border-radius: 20px;">
+                <button type="button" class="btn btn-outline btn-sm" data-onclick="window.antiCheating.toggleFullscreen('view-student-zone')" style="padding: 3px 12px; font-size: 0.8rem; border-radius: 20px;">
                   ⛶ Fullscreen Exam
                 </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="window.app.exitRunningQuiz()" style="padding: 3px 14px; font-size: 0.8rem; border-radius: 20px; font-weight: 600; color: #dc2626; border-color: #fca5a5; background: #fff5f5; cursor: pointer;">
+                <button type="button" class="btn btn-outline btn-sm" data-onclick="window.app.exitRunningQuiz()" style="padding: 3px 14px; font-size: 0.8rem; border-radius: 20px; font-weight: 600; color: #dc2626; border-color: #fca5a5; background: #fff5f5; cursor: pointer;">
                   ✕ Exit Quiz
                 </button>
               </div>
@@ -3718,7 +3718,7 @@
                       <span class="hint-icon">💡</span>
                       <span>Teacher's Guiding Clue &amp; Hint</span>
                     </div>
-                    <button type="button" class="hint-close-btn" onclick="window.app.toggleHint(false)" title="Close Hint">✕</button>
+                    <button type="button" class="hint-close-btn" data-onclick="window.app.toggleHint(false)" title="Close Hint">✕</button>
                   </div>
                   <div id="practice-hint-content" class="hint-body">
                     <!-- Guiding Clue -->
@@ -3738,19 +3738,19 @@
                   </div>
 
                   <div class="quiz-sidebar-btn-stack">
-                    <button id="practice-next-btn" class="btn btn-primary" onclick="window.app.nextQuestion()">
+                    <button id="practice-next-btn" class="btn btn-primary" data-onclick="window.app.nextQuestion()">
                       Next Question &rarr;
                     </button>
-                    <button id="practice-prev-btn" class="btn btn-outline" onclick="window.app.prevQuestion()">
+                    <button id="practice-prev-btn" class="btn btn-outline" data-onclick="window.app.prevQuestion()">
                       &larr; Previous Question
                     </button>
-                    <button id="practice-scratchpad-btn" type="button" class="btn btn-outline btn-scratchpad" onclick="window.app.toggleScratchpad()">
+                    <button id="practice-scratchpad-btn" type="button" class="btn btn-outline btn-scratchpad" data-onclick="window.app.toggleScratchpad()">
                       📝 Rough Sheet (S)
                     </button>
-                    <button id="practice-hint-btn" type="button" class="btn btn-hint" onclick="window.app.toggleHint()">
+                    <button id="practice-hint-btn" type="button" class="btn btn-hint" data-onclick="window.app.toggleHint()">
                       💡 Teacher's Hint
                     </button>
-                    <button id="practice-exit-btn" type="button" class="btn btn-outline btn-exit" onclick="window.app.exitRunningQuiz()">
+                    <button id="practice-exit-btn" type="button" class="btn btn-outline btn-exit" data-onclick="window.app.exitRunningQuiz()">
                       ✕ Exit Practice
                     </button>
                   </div>
@@ -3790,13 +3790,13 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
               <span id="olympiad-proctor-pill" class="proctor-pill">🛡️ Strict Proctoring Active: Tab Switches Monitored</span>
               <div style="display: flex; gap: 8px; align-items: center;">
-                <button type="button" id="olympiad-scratchpad-topbtn" class="btn btn-outline btn-sm btn-scratchpad-pill" onclick="window.app.toggleScratchpad()">
+                <button type="button" id="olympiad-scratchpad-topbtn" class="btn btn-outline btn-sm btn-scratchpad-pill" data-onclick="window.app.toggleScratchpad()">
                   📝 Rough Sheet (S)
                 </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="window.antiCheating.toggleFullscreen('view-student-zone')" style="padding: 3px 12px; font-size: 0.8rem; border-radius: 20px;">
+                <button type="button" class="btn btn-outline btn-sm" data-onclick="window.antiCheating.toggleFullscreen('view-student-zone')" style="padding: 3px 12px; font-size: 0.8rem; border-radius: 20px;">
                   ⛶ Fullscreen Exam
                 </button>
-                <button type="button" class="btn btn-outline btn-sm btn-exit" onclick="window.app.exitRunningQuiz()" style="padding: 3px 14px; font-size: 0.8rem; border-radius: 20px; font-weight: 600; color: #dc2626; border-color: #fca5a5; background: #fff5f5; cursor: pointer;">
+                <button type="button" class="btn btn-outline btn-sm btn-exit" data-onclick="window.app.exitRunningQuiz()" style="padding: 3px 14px; font-size: 0.8rem; border-radius: 20px; font-weight: 600; color: #dc2626; border-color: #fca5a5; background: #fff5f5; cursor: pointer;">
                   ✕ Exit Exam
                 </button>
               </div>
@@ -3831,7 +3831,7 @@
                       <span class="hint-icon">💡</span>
                       <span>Teacher's Guiding Clue &amp; Hint</span>
                     </div>
-                    <button type="button" class="hint-close-btn" onclick="window.app.toggleHint(false)" title="Close Hint">✕</button>
+                    <button type="button" class="hint-close-btn" data-onclick="window.app.toggleHint(false)" title="Close Hint">✕</button>
                   </div>
                   <div id="olympiad-hint-content" class="hint-body">
                     <!-- Hint / Explanation text loaded here -->
@@ -3848,25 +3848,25 @@
                   </div>
 
                   <div class="quiz-sidebar-btn-stack">
-                    <button id="olympiad-next-btn" class="btn btn-primary" onclick="window.app.nextQuestion()">
+                    <button id="olympiad-next-btn" class="btn btn-primary" data-onclick="window.app.nextQuestion()">
                       Next Question &rarr;
                     </button>
-                    <button id="olympiad-submit-btn" class="btn btn-coral" style="display: none;" onclick="window.app.confirmSubmitOlympiad()">
+                    <button id="olympiad-submit-btn" class="btn btn-coral" style="display: none;" data-onclick="window.app.confirmSubmitOlympiad()">
                       Finish &amp; Submit 🚀
                     </button>
-                    <button id="olympiad-prev-btn" class="btn btn-outline" onclick="window.app.prevQuestion()">
+                    <button id="olympiad-prev-btn" class="btn btn-outline" data-onclick="window.app.prevQuestion()">
                       &larr; Previous Question
                     </button>
-                    <button id="olympiad-scratchpad-btn" type="button" class="btn btn-outline btn-scratchpad" onclick="window.app.toggleScratchpad()">
+                    <button id="olympiad-scratchpad-btn" type="button" class="btn btn-outline btn-scratchpad" data-onclick="window.app.toggleScratchpad()">
                       📝 Rough Sheet (S)
                     </button>
-                    <button id="olympiad-review-btn" class="btn btn-gold" onclick="window.app.toggleMarkForReview()">
+                    <button id="olympiad-review-btn" class="btn btn-gold" data-onclick="window.app.toggleMarkForReview()">
                       ⭐ Mark for Review
                     </button>
-                    <button id="olympiad-hint-btn" type="button" class="btn btn-hint" onclick="window.app.toggleHint()">
+                    <button id="olympiad-hint-btn" type="button" class="btn btn-hint" data-onclick="window.app.toggleHint()">
                       💡 Teacher's Hint
                     </button>
-                    <button id="olympiad-exit-btn" type="button" class="btn btn-outline btn-exit" onclick="window.app.exitRunningQuiz()">
+                    <button id="olympiad-exit-btn" type="button" class="btn btn-outline btn-exit" data-onclick="window.app.exitRunningQuiz()">
                       ✕ Exit Exam
                     </button>
                   </div>
@@ -3942,10 +3942,10 @@
             <div id="results-recovery-box" style="margin: 0 auto 20px auto; max-width: 650px; display: none;"></div>
 
             <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-              <button id="results-cert-btn" class="btn btn-gold btn-lg" onclick="window.app.viewEarnedCertificate()">
+              <button id="results-cert-btn" class="btn btn-gold btn-lg" data-onclick="window.app.viewEarnedCertificate()">
                 📜 View &amp; Print Certificate
               </button>
-              <button class="btn btn-primary btn-lg" onclick="window.app.navigateTo('home')">
+              <button class="btn btn-primary btn-lg" data-onclick="window.app.navigateTo('home')">
                 Continue Learning &rarr;
               </button>
             </div>
@@ -3970,7 +3970,7 @@
              ==================================================================== -->
         <div id="profile-view" class="app-view" style="display: none;">
           <div class="dedicated-view-topbar">
-            <button class="btn btn-outline dedicated-back-btn" onclick="window.app.navigateTo('home')">
+            <button class="btn btn-outline dedicated-back-btn" data-onclick="window.app.navigateTo('home')">
               <span>←</span> Back to Dashboard
             </button>
             <div class="dedicated-view-crumb">Dashboard / <strong>Student Profile</strong></div>
@@ -4002,10 +4002,10 @@
               </div>
             </div>
             <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-              <button type="button" class="btn btn-gold" onclick="window.app.openParentReportCard()">
+              <button type="button" class="btn btn-gold" data-onclick="window.app.openParentReportCard()">
                 📜 Parent Report Card &rarr;
               </button>
-              <button type="button" class="btn btn-outline" style="border-color: #f59e0b; color: #f59e0b;" onclick="window.app.openCertificateHub()">
+              <button type="button" class="btn btn-outline" style="border-color: #f59e0b; color: #f59e0b;" data-onclick="window.app.openCertificateHub()">
                 🎓 Certificate &rarr;
               </button>
             </div>
@@ -4118,12 +4118,12 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
             <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
               <span style="font-weight: 700; font-size: 0.88rem; color: var(--navy);">Filter Subject:</span>
-              <button class="ai-chip" onclick="window.app.filterCommunity('All')">All Topics</button>
-              <button class="ai-chip" onclick="window.app.filterCommunity('Mathematics')">📐 Mathematics</button>
-              <button class="ai-chip" onclick="window.app.filterCommunity('English')">📚 English</button>
-              <button class="ai-chip" onclick="window.app.filterCommunity('Vedic')">⚡ Vedic Math</button>
+              <button class="ai-chip" data-onclick="window.app.filterCommunity('All')">All Topics</button>
+              <button class="ai-chip" data-onclick="window.app.filterCommunity('Mathematics')">📐 Mathematics</button>
+              <button class="ai-chip" data-onclick="window.app.filterCommunity('English')">📚 English</button>
+              <button class="ai-chip" data-onclick="window.app.filterCommunity('Vedic')">⚡ Vedic Math</button>
             </div>
-            <button class="btn btn-primary" onclick="window.app.openPostDoubtModal()">
+            <button class="btn btn-primary" data-onclick="window.app.openPostDoubtModal()">
               <span>❓</span> Ask an Academic Doubt (+15 XP)
             </button>
           </div>
@@ -4149,7 +4149,7 @@
       <h2 style="font-family: Georgia, serif; color: var(--navy); margin: 0; display: flex; align-items: center; gap: 10px;">
         <span>📖</span> Class III Books &amp; Curriculum
       </h2>
-      <button class="icon-btn" onclick="document.getElementById('books-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('books-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
     </div>
     <p style="color: var(--ink); line-height: 1.6; margin-bottom: 20px;">
       All curriculum materials are mapped strictly to standard syllabus guidelines for Class III (compatible with CBSE, ICSE &amp; State Boards):
@@ -4167,7 +4167,7 @@
           <li><span>🔹</span> Chapter 3: Fun with Shapes and Symmetry</li>
           <li><span>🔹</span> Chapter 4: Fractions and Equal Sharing</li>
         </ul>
-        <button class="btn btn-primary btn-sm" onclick="document.getElementById('books-modal').close(); window.app.openStudentZone('subject-detail', { subjectId: 'math-class3' });">
+        <button class="btn btn-primary btn-sm" data-onclick="document.getElementById('books-modal').close(); window.app.openStudentZone('subject-detail', { subjectId: 'math-class3' });">
           Open Math Syllabus &rarr;
         </button>
       </div>
@@ -4184,7 +4184,7 @@
           <li><span>🔹</span> Chapter 3: Picture Reading &amp; Comprehension</li>
           <li><span>🔹</span> Chapter 4: Punctuation &amp; Story Writing</li>
         </ul>
-        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('books-modal').close(); window.app.openStudentZone('subject-detail', { subjectId: 'english-class3' });">
+        <button class="btn btn-secondary btn-sm" data-onclick="document.getElementById('books-modal').close(); window.app.openStudentZone('subject-detail', { subjectId: 'english-class3' });">
           Open English Syllabus &rarr;
         </button>
       </div>
@@ -4204,13 +4204,13 @@
         </div>
       </div>
       <div class="scratchpad-header-actions">
-        <button type="button" class="scratchpad-tool-btn" onclick="window.app.toggleScratchpadGrid()" title="Toggle Graph Grid / Plain Paper">
+        <button type="button" class="scratchpad-tool-btn" data-onclick="window.app.toggleScratchpadGrid()" title="Toggle Graph Grid / Plain Paper">
           <span id="scratchpad-grid-icon">📐</span> Grid
         </button>
-        <button type="button" class="scratchpad-tool-btn btn-danger-soft" onclick="window.app.clearScratchpad()" title="Clear Canvas">
+        <button type="button" class="scratchpad-tool-btn btn-danger-soft" data-onclick="window.app.clearScratchpad()" title="Clear Canvas">
           🗑️ Clear
         </button>
-        <button type="button" class="scratchpad-tool-btn btn-close-scratchpad" onclick="window.app.toggleScratchpad(false)" title="Close Scratchpad (S)">
+        <button type="button" class="scratchpad-tool-btn btn-close-scratchpad" data-onclick="window.app.toggleScratchpad(false)" title="Close Scratchpad (S)">
           ✕
         </button>
       </div>
@@ -4219,30 +4219,30 @@
     <div class="scratchpad-toolbar">
       <!-- Tool selection: Pen / Highlighter / Eraser -->
       <div class="scratchpad-tool-group">
-        <button type="button" class="sp-btn active" id="sp-tool-pen" onclick="window.app.setScratchpadTool('pen')" title="Pencil / Pen">
+        <button type="button" class="sp-btn active" id="sp-tool-pen" data-onclick="window.app.setScratchpadTool('pen')" title="Pencil / Pen">
           ✏️ Pen
         </button>
-        <button type="button" class="sp-btn" id="sp-tool-highlighter" onclick="window.app.setScratchpadTool('highlighter')" title="Highlighter">
+        <button type="button" class="sp-btn" id="sp-tool-highlighter" data-onclick="window.app.setScratchpadTool('highlighter')" title="Highlighter">
           🖍️ Highlight
         </button>
-        <button type="button" class="sp-btn" id="sp-tool-eraser" onclick="window.app.setScratchpadTool('eraser')" title="Eraser">
+        <button type="button" class="sp-btn" id="sp-tool-eraser" data-onclick="window.app.setScratchpadTool('eraser')" title="Eraser">
           🧹 Eraser
         </button>
       </div>
 
       <!-- Color Palette -->
       <div class="scratchpad-tool-group color-palette">
-        <button type="button" class="sp-color-dot active" data-color="#0f172a" style="background: #0f172a;" onclick="window.app.setScratchpadColor('#0f172a')" title="Graphite Slate"></button>
-        <button type="button" class="sp-color-dot" data-color="#1d4ed8" style="background: #1d4ed8;" onclick="window.app.setScratchpadColor('#1d4ed8')" title="Royal Blue"></button>
-        <button type="button" class="sp-color-dot" data-color="#dc2626" style="background: #dc2626;" onclick="window.app.setScratchpadColor('#dc2626')" title="Crimson Red"></button>
-        <button type="button" class="sp-color-dot" data-color="#15803d" style="background: #15803d;" onclick="window.app.setScratchpadColor('#15803d')" title="Forest Green"></button>
+        <button type="button" class="sp-color-dot active" data-color="#0f172a" style="background: #0f172a;" data-onclick="window.app.setScratchpadColor('#0f172a')" title="Graphite Slate"></button>
+        <button type="button" class="sp-color-dot" data-color="#1d4ed8" style="background: #1d4ed8;" data-onclick="window.app.setScratchpadColor('#1d4ed8')" title="Royal Blue"></button>
+        <button type="button" class="sp-color-dot" data-color="#dc2626" style="background: #dc2626;" data-onclick="window.app.setScratchpadColor('#dc2626')" title="Crimson Red"></button>
+        <button type="button" class="sp-color-dot" data-color="#15803d" style="background: #15803d;" data-onclick="window.app.setScratchpadColor('#15803d')" title="Forest Green"></button>
       </div>
 
       <!-- Stroke width -->
       <div class="scratchpad-tool-group stroke-widths">
-        <button type="button" class="sp-size-btn" onclick="window.app.setScratchpadWidth(2)" title="Fine (2px)">Fine</button>
-        <button type="button" class="sp-size-btn active" onclick="window.app.setScratchpadWidth(4)" title="Medium (4px)">Medium</button>
-        <button type="button" class="sp-size-btn" onclick="window.app.setScratchpadWidth(8)" title="Bold (8px)">Bold</button>
+        <button type="button" class="sp-size-btn" data-onclick="window.app.setScratchpadWidth(2)" title="Fine (2px)">Fine</button>
+        <button type="button" class="sp-size-btn active" data-onclick="window.app.setScratchpadWidth(4)" title="Medium (4px)">Medium</button>
+        <button type="button" class="sp-size-btn" data-onclick="window.app.setScratchpadWidth(8)" title="Bold (8px)">Bold</button>
       </div>
     </div>
 
@@ -4269,21 +4269,21 @@
         <div class="tale-reader-controls">
           <!-- Theme Switcher -->
           <div class="reader-theme-group">
-            <button type="button" class="reader-theme-btn active" data-theme="theme-parchment" onclick="window.app.setTaleReaderTheme('theme-parchment')" title="Antique Parchment">📜 Sepia</button>
-            <button type="button" class="reader-theme-btn" data-theme="theme-clean" onclick="window.app.setTaleReaderTheme('theme-clean')" title="Clean Day Mode">☀️ Day</button>
-            <button type="button" class="reader-theme-btn" data-theme="theme-night" onclick="window.app.setTaleReaderTheme('theme-night')" title="Midnight Study">🌙 Night</button>
+            <button type="button" class="reader-theme-btn active" data-theme="theme-parchment" data-onclick="window.app.setTaleReaderTheme('theme-parchment')" title="Antique Parchment">📜 Sepia</button>
+            <button type="button" class="reader-theme-btn" data-theme="theme-clean" data-onclick="window.app.setTaleReaderTheme('theme-clean')" title="Clean Day Mode">☀️ Day</button>
+            <button type="button" class="reader-theme-btn" data-theme="theme-night" data-onclick="window.app.setTaleReaderTheme('theme-night')" title="Midnight Study">🌙 Night</button>
           </div>
           <!-- Font Size Adjuster -->
           <div class="reader-font-group">
-            <button type="button" class="reader-font-btn" onclick="window.app.adjustTaleFontSize(-1)" title="Smaller Text">A-</button>
-            <button type="button" class="reader-font-btn" onclick="window.app.adjustTaleFontSize(1)" title="Larger Text">A+</button>
+            <button type="button" class="reader-font-btn" data-onclick="window.app.adjustTaleFontSize(-1)" title="Smaller Text">A-</button>
+            <button type="button" class="reader-font-btn" data-onclick="window.app.adjustTaleFontSize(1)" title="Larger Text">A+</button>
           </div>
           <!-- Audio Read Aloud -->
-          <button type="button" id="tale-audio-btn" class="reader-audio-btn" onclick="window.app.toggleTaleAudioNarration()">
+          <button type="button" id="tale-audio-btn" class="reader-audio-btn" data-onclick="window.app.toggleTaleAudioNarration()">
             <span>🎙️ Listen</span>
           </button>
           <!-- Close Button -->
-          <button type="button" class="reader-close-btn" onclick="document.getElementById('tale-reader-modal').close(); window.app.stopTaleAudioNarration();" title="Close Reader">
+          <button type="button" class="reader-close-btn" data-onclick="document.getElementById('tale-reader-modal').close(); window.app.stopTaleAudioNarration();" title="Close Reader">
             ✕
           </button>
         </div>
@@ -4312,7 +4312,7 @@
         <div id="tale-preview-cta" class="tale-preview-cta" style="display: none;">
           <h4>🌸 Enjoyed This Apologue?</h4>
           <p>Unlock the complete 3-year anthology pass to experience all 15+ classical parables, moral analyses, and upcoming audio editions.</p>
-          <button class="btn btn-gold" onclick="document.getElementById('tale-reader-modal').close(); window.app.showEnrolModal('famous-tales');">
+          <button class="btn btn-gold" data-onclick="document.getElementById('tale-reader-modal').close(); window.app.showEnrolModal('famous-tales');">
             🔓 Unlock 3-Year Collector's Pass &rarr;
           </button>
         </div>
@@ -4329,7 +4329,7 @@
       <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 0; display: flex; align-items: center; gap: 8px;">
         <span>⚙️</span> Platform Settings
       </h3>
-      <button class="icon-btn" onclick="document.getElementById('settings-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('settings-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
     </div>
     <div style="display: grid; gap: 18px;">
       <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #fbf5e9; border-radius: 12px;">
@@ -4337,7 +4337,7 @@
           <strong style="color: var(--navy);">Sound Effects (Audio FX)</strong>
           <p style="font-size: 0.85rem; color: var(--text-muted); margin: 2px 0 0;">Synthesized instant sound feedback</p>
         </div>
-        <button id="modal-audio-toggle" class="btn btn-outline btn-sm" onclick="window.app.toggleAudio(); document.getElementById('modal-audio-toggle').textContent = window.soundFX.isMuted ? 'Muted 🔇' : 'Active 🔊';">
+        <button id="modal-audio-toggle" class="btn btn-outline btn-sm" data-onclick="window.app.toggleAudio(); document.getElementById('modal-audio-toggle').textContent = window.soundFX.isMuted ? 'Muted 🔇' : 'Active 🔊';">
           Active 🔊
         </button>
       </div>
@@ -4346,7 +4346,7 @@
           <strong style="color: var(--navy);">Reset Licence Acceptance</strong>
           <p style="font-size: 0.85rem; color: var(--text-muted); margin: 2px 0 0;">Relock portal to test slider flow</p>
         </div>
-        <button class="btn btn-coral btn-sm" onclick="window.app.resetLicenceAcceptance()">
+        <button class="btn btn-coral btn-sm" data-onclick="window.app.resetLicenceAcceptance()">
           Relock Slider
         </button>
       </div>
@@ -4359,9 +4359,9 @@
       <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 0; display: flex; align-items: center; gap: 8px;">
         <span>👤</span> Update Profile &amp; Avatar
       </h3>
-      <button class="icon-btn" onclick="document.getElementById('auth-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('auth-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
     </div>
-    <form id="guest-login-form" onsubmit="window.app.handleGuestUpdate(event)">
+    <form id="guest-login-form" data-onsubmit="window.app.handleGuestUpdate(event)">
       <div style="margin-bottom: 16px;">
         <label style="display: block; font-weight: 700; color: var(--navy); margin-bottom: 6px;" for="guest-name-input">Student Name:</label>
         <input type="text" id="guest-name-input" class="form-input" style="width: 100%; padding: 12px 18px; border-radius: 30px; border: 1.5px solid #cbd5e1; font-size: 1rem;" placeholder="e.g. Aarav Sharma" required>
@@ -4384,14 +4384,14 @@
       <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 0; display: flex; align-items: center; gap: 8px;">
         <span>📝</span> Submit Examination?
       </h3>
-      <button class="icon-btn" onclick="document.getElementById('confirm-submit-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('confirm-submit-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
     </div>
     <p id="confirm-modal-msg" style="color: var(--ink); line-height: 1.5; margin-bottom: 20px;"></p>
     <div style="display: flex; gap: 12px; justify-content: flex-end;">
-      <button class="btn btn-outline" onclick="document.getElementById('confirm-submit-modal').close()">
+      <button class="btn btn-outline" data-onclick="document.getElementById('confirm-submit-modal').close()">
         Keep Reviewing
       </button>
-      <button class="btn btn-primary" onclick="window.app.submitOlympiadExam()">
+      <button class="btn btn-primary" data-onclick="window.app.submitOlympiadExam()">
         Yes, Submit Now! 🚀
       </button>
     </div>
@@ -4404,13 +4404,13 @@
         <span>📜</span> Official Parent Progress Report Card
       </h3>
       <div style="display: flex; align-items: center; gap: 10px;">
-        <button type="button" class="btn btn-gold btn-sm" onclick="window.certRenderer.printReportCard()">
+        <button type="button" class="btn btn-gold btn-sm" data-onclick="window.certRenderer.printReportCard()">
           🖨️ Print / Save as PDF
         </button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="window.app.openCertificateHub()">
+        <button type="button" class="btn btn-outline btn-sm" data-onclick="window.app.openCertificateHub()">
           🎓 View Certificate
         </button>
-        <button class="icon-btn" onclick="document.getElementById('parent-report-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
+        <button class="icon-btn" data-onclick="document.getElementById('parent-report-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
       </div>
     </div>
     <div id="parent-report-modal-body">
@@ -4424,16 +4424,16 @@
       <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 0; display: flex; align-items: center; gap: 8px;">
         <span>📜</span> Official Certificate of Excellence
       </h3>
-      <button class="icon-btn" onclick="document.getElementById('certificate-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('certificate-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
     </div>
     <div id="cert-modal-body">
       <!-- Certificate injected dynamically -->
     </div>
     <div style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 14px;">
-      <button class="btn btn-gold btn-lg" onclick="window.certRenderer.printCertificate()">
+      <button class="btn btn-gold btn-lg" data-onclick="window.certRenderer.printCertificate()">
         🖨️ Print / Save as PDF
       </button>
-      <button class="btn btn-outline btn-lg" onclick="document.getElementById('certificate-modal').close()">
+      <button class="btn btn-outline btn-lg" data-onclick="document.getElementById('certificate-modal').close()">
         Close
       </button>
     </div>
@@ -4445,7 +4445,7 @@
       <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 0; display: flex; align-items: center; gap: 10px; font-size: 1.35rem;">
         <span>🎯</span> Examination Instructions &amp; Rules
       </h3>
-      <button class="icon-btn" onclick="document.getElementById('exam-instructions-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('exam-instructions-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
     </div>
 
     <div>
@@ -4486,8 +4486,8 @@
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 12px;">
-        <button type="button" class="btn btn-outline" onclick="document.getElementById('exam-instructions-modal').close()">Cancel</button>
-        <button type="button" class="btn btn-gold btn-lg" onclick="window.app.confirmStartExamNow()" style="padding: 10px 24px; font-weight: 700;">
+        <button type="button" class="btn btn-outline" data-onclick="document.getElementById('exam-instructions-modal').close()">Cancel</button>
+        <button type="button" class="btn btn-gold btn-lg" data-onclick="window.app.confirmStartExamNow()" style="padding: 10px 24px; font-weight: 700;">
           🚀 Start Examination Now
         </button>
       </div>
@@ -4500,9 +4500,9 @@
       <h3 style="font-family: Georgia, serif; color: var(--navy); margin: 0; display: flex; align-items: center; gap: 8px;">
         <span>🔑</span> Manage User Password
       </h3>
-      <button class="icon-btn" onclick="document.getElementById('admin-reset-pwd-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('admin-reset-pwd-modal').close()" style="border: none; font-size: 1.4rem;">&times;</button>
     </div>
-    <form id="admin-reset-pwd-form" onsubmit="window.app.submitAdminPasswordReset(event)">
+    <form id="admin-reset-pwd-form" data-onsubmit="window.app.submitAdminPasswordReset(event)">
       <input type="hidden" id="reset-target-userid">
       <p style="font-size: 0.95rem; color: var(--ink); margin-bottom: 14px;">
         Managing credentials for: <strong id="reset-target-username" style="color: var(--navy); font-size: 1.05rem;"></strong>
@@ -4516,10 +4516,10 @@
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
           <input type="password" id="admin-existing-pwd-display" readonly style="border: none; background: transparent; font-family: 'Courier New', monospace; font-size: 1.1rem; font-weight: 700; color: #0f172a; flex: 1; outline: none; letter-spacing: 1px;" value="••••••••">
           <div style="display: flex; gap: 6px;">
-            <button type="button" class="btn btn-sm btn-outline" id="btn-toggle-existing-pwd" onclick="window.app.toggleExistingPwdVisibility()" title="Show/Hide Password" style="padding: 4px 10px; font-size: 0.8rem; border-radius: 8px;">
+            <button type="button" class="btn btn-sm btn-outline" id="btn-toggle-existing-pwd" data-onclick="window.app.toggleExistingPwdVisibility()" title="Show/Hide Password" style="padding: 4px 10px; font-size: 0.8rem; border-radius: 8px;">
               👁️ Show
             </button>
-            <button type="button" class="btn btn-sm btn-outline" id="btn-copy-existing-pwd" onclick="window.app.copyExistingPwd()" title="Copy to Clipboard" style="padding: 4px 10px; font-size: 0.8rem; border-radius: 8px;">
+            <button type="button" class="btn btn-sm btn-outline" id="btn-copy-existing-pwd" data-onclick="window.app.copyExistingPwd()" title="Copy to Clipboard" style="padding: 4px 10px; font-size: 0.8rem; border-radius: 8px;">
               📋 Copy
             </button>
           </div>
@@ -4532,7 +4532,7 @@
       </div>
       <div id="admin-reset-pwd-msg" style="display: none; padding: 10px; border-radius: 10px; margin-bottom: 12px; font-size: 0.88rem; font-weight: 600;"></div>
       <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
-        <button type="button" class="btn btn-outline" onclick="document.getElementById('admin-reset-pwd-modal').close()">Cancel</button>
+        <button type="button" class="btn btn-outline" data-onclick="document.getElementById('admin-reset-pwd-modal').close()">Cancel</button>
         <button type="submit" class="btn btn-gold">Confirm Reset</button>
       </div>
     </form>
@@ -4550,14 +4550,14 @@
       To access Curriculum (Classes III–X), English Grammar Masterclasses, Full Olympiad Rooms, and Vedic Mathematics, please register an account or sign in.
     </p>
     <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px;">
-      <button class="btn btn-primary btn-lg" onclick="document.getElementById('registration-notice-modal').close(); window.app.openRegistrationView();">
+      <button class="btn btn-primary btn-lg" data-onclick="document.getElementById('registration-notice-modal').close(); window.app.openRegistrationView();">
         <span>📝</span> Register Account
       </button>
-      <button class="btn btn-secondary btn-lg" onclick="document.getElementById('registration-notice-modal').close(); window.app.openLoginView();">
+      <button class="btn btn-secondary btn-lg" data-onclick="document.getElementById('registration-notice-modal').close(); window.app.openLoginView();">
         <span>🔐</span> Member Log-in
       </button>
     </div>
-    <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('registration-notice-modal').close()">
+    <button type="button" class="btn btn-outline btn-sm" data-onclick="document.getElementById('registration-notice-modal').close()">
       ← Return to Landing Page
     </button>
   </dialog>
@@ -4569,10 +4569,10 @@
       <h2>Log out of Talent Hunt?</h2>
       <p>Your learning progress, XP and stars are already saved. You will return to the Home page and can sign in again through <strong>Proceed to Enter</strong>.</p>
       <div class="logout-modal-actions">
-        <button type="button" class="btn btn-outline" onclick="document.getElementById('logout-modal').close()">
+        <button type="button" class="btn btn-outline" data-onclick="document.getElementById('logout-modal').close()">
           Stay Signed In
         </button>
-        <button type="button" class="btn btn-coral" onclick="window.app.confirmLogout()">
+        <button type="button" class="btn btn-coral" data-onclick="window.app.confirmLogout()">
           🚪 Logout &amp; Exit to Home
         </button>
       </div>
@@ -4588,7 +4588,7 @@
           Class Curriculum Explorer
         </h3>
       </div>
-      <button class="icon-btn" onclick="document.getElementById('class-curriculum-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('class-curriculum-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
     </div>
     <div id="curr-modal-body">
       <!-- Injected dynamically -->
@@ -4606,7 +4606,7 @@
           Unlock Academic Suite
         </h2>
       </div>
-      <button class="icon-btn" onclick="document.getElementById('course-enrol-modal').close()" style="border: none; font-size: 1.5rem; cursor: pointer; color: #64748b;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('course-enrol-modal').close()" style="border: none; font-size: 1.5rem; cursor: pointer; color: #64748b;">&times;</button>
     </div>
 
     <div id="enrol-modal-body">
@@ -4642,6 +4642,8 @@
         </ul>
       </div>
 
+      <div id="enrol-granular-options" style="display: none; margin-bottom: 18px;"></div>
+
       <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px;">
         <div>
           <div style="font-size: 0.78rem; text-transform: uppercase; color: #64748b; font-weight: 700; letter-spacing: 0.5px;">Tuition / Enrolment Status</div>
@@ -4655,10 +4657,10 @@
       </div>
 
       <div style="display: flex; gap: 12px; justify-content: flex-end;">
-        <button type="button" class="btn btn-outline" onclick="document.getElementById('course-enrol-modal').close()">
+        <button type="button" class="btn btn-outline" data-onclick="document.getElementById('course-enrol-modal').close()">
           Cancel
         </button>
-        <button type="button" id="btn-confirm-enrol" class="btn btn-gold btn-lg" onclick="window.app.confirmEnrolCourse()" style="font-weight: 700; padding: 12px 24px;">
+        <button type="button" id="btn-confirm-enrol" class="btn btn-gold btn-lg" data-onclick="window.app.confirmEnrolCourse()" style="font-weight: 700; padding: 12px 24px;">
           🔓 Confirm Enrolment &amp; Unlock Access &rarr;
         </button>
       </div>
@@ -4674,7 +4676,7 @@
           Select Olympiad Exam
         </h3>
       </div>
-      <button class="icon-btn" onclick="document.getElementById('olympiad-selector-modal').close()" style="border: none; font-size: 1.5rem; cursor: pointer; background: transparent; color: var(--navy);">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('olympiad-selector-modal').close()" style="border: none; font-size: 1.5rem; cursor: pointer; background: transparent; color: var(--navy);">&times;</button>
     </div>
     <p style="margin: 0 0 16px 0; color: #64748b; font-size: 0.95rem;">
       Choose your subject mock test. Every question is evaluated at 30 seconds, with step-by-step explanations and instant merit certificates.
@@ -4693,7 +4695,7 @@
           Grammar Topic Rules &amp; Practice
         </h3>
       </div>
-      <button class="icon-btn" onclick="document.getElementById('grammar-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('grammar-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
     </div>
     <div id="grammar-modal-body">
       <!-- Injected dynamically -->
@@ -4709,7 +4711,7 @@
           Sutra Technique &amp; Mental Drills
         </h3>
       </div>
-      <button class="icon-btn" onclick="document.getElementById('vedic-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('vedic-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
     </div>
     <div id="vedic-modal-body">
       <!-- Injected dynamically -->
@@ -4725,7 +4727,7 @@
           Topic Masterclass
         </h3>
       </div>
-      <button class="icon-btn" onclick="document.getElementById('multimodal-lesson-modal').close()" style="border: none; font-size: 1.6rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('multimodal-lesson-modal').close()" style="border: none; font-size: 1.6rem;">&times;</button>
     </div>
     <div id="mm-modal-body">
       <!-- Injected dynamically by app.js -->
@@ -4741,9 +4743,9 @@
           Ask an Academic Question
         </h3>
       </div>
-      <button class="icon-btn" onclick="document.getElementById('post-doubt-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('post-doubt-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
     </div>
-    <form id="post-doubt-form" onsubmit="window.app.submitDoubt(event)">
+    <form id="post-doubt-form" data-onsubmit="window.app.submitDoubt(event)">
       <div class="form-group" style="margin-bottom: 14px;">
         <label class="form-label" for="doubt-subject-select">Subject Category *</label>
         <select id="doubt-subject-select" class="form-input" required>
@@ -4764,7 +4766,7 @@
         <textarea id="doubt-body-input" class="form-input" rows="4" placeholder="Describe where you are stuck or paste the problem text here..." required></textarea>
       </div>
       <div style="display: flex; gap: 12px; justify-content: flex-end;">
-        <button type="button" class="btn btn-outline" onclick="document.getElementById('post-doubt-modal').close()">Cancel</button>
+        <button type="button" class="btn btn-outline" data-onclick="document.getElementById('post-doubt-modal').close()">Cancel</button>
         <button type="submit" class="btn btn-primary">Post to Community 🚀</button>
       </div>
     </form>
@@ -4779,9 +4781,9 @@
           Update Academic Profile &amp; Goals
         </h3>
       </div>
-      <button class="icon-btn" onclick="document.getElementById('academic-profile-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
+      <button class="icon-btn" data-onclick="document.getElementById('academic-profile-modal').close()" style="border: none; font-size: 1.5rem;">&times;</button>
     </div>
-    <form id="academic-profile-form" onsubmit="window.app.saveAcademicProfile(event)">
+    <form id="academic-profile-form" data-onsubmit="window.app.saveAcademicProfile(event)">
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
         <div class="form-group">
           <label class="form-label" for="prof-grade-select">Current Standard / Class *</label>
@@ -4843,7 +4845,7 @@
       </div>
 
       <div style="display: flex; gap: 12px; justify-content: flex-end;">
-        <button type="button" class="btn btn-outline" onclick="document.getElementById('academic-profile-modal').close()">Cancel</button>
+        <button type="button" class="btn btn-outline" data-onclick="document.getElementById('academic-profile-modal').close()">Cancel</button>
         <button type="submit" class="btn btn-primary">Save Profile 💾</button>
       </div>
     </form>
@@ -4856,6 +4858,7 @@
   <script src="/js/antiCheating.js?v=4.7"></script>
   <script src="/js/aiAssistant.js?v=4.7"></script>
   <script src="/js/certificate.js?v=4.7"></script>
+  <script src="/js/domEvents.js?v=1.0"></script>
   <script src="/js/booksCatalog.js?v=1.0"></script>
   <script src="/js/app.js?v=4.8"></script>
 </body>
