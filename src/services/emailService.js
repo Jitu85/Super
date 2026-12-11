@@ -20,12 +20,16 @@ function resolveSmtpConfig() {
   return { host, port, user, pass };
 }
 
+function isGmailWebhookConfigured() {
+  return Boolean((process.env.GMAIL_WEBHOOK_URL || '').trim());
+}
+
 function isBrevoConfigured() {
   return Boolean((process.env.BREVO_API_KEY || '').trim());
 }
 
 function isSmtpConfigured() {
-  if (isBrevoConfigured()) return true;
+  if (isGmailWebhookConfigured() || isBrevoConfigured()) return true;
   const cfg = resolveSmtpConfig();
   return Boolean(cfg.host && cfg.user && cfg.pass);
 }
@@ -57,6 +61,39 @@ async function sendEmailOtp(toEmail, otpCode) {
   }
 
   const { subject, text, html } = buildOtpEmailContent(otpCode);
+
+  if (isGmailWebhookConfigured()) {
+    const webhookUrl = process.env.GMAIL_WEBHOOK_URL.trim();
+    const webhookSecret = (process.env.GMAIL_WEBHOOK_SECRET || '').trim();
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      redirect: 'follow',
+      body: JSON.stringify({
+        to: toEmail,
+        subject,
+        text,
+        html,
+        ...(webhookSecret ? { secret: webhookSecret } : {})
+      }),
+      signal: AbortSignal.timeout(15000)
+    });
+
+    const rawText = await response.text().catch(() => '');
+    if (!response.ok) {
+      throw new Error(`Gmail Webhook error (${response.status}): ${rawText.slice(0, 200)}`);
+    }
+    try {
+      const parsed = JSON.parse(rawText);
+      if (parsed && parsed.ok === false) {
+        throw new Error(`Gmail Webhook rejected: ${parsed.error || 'unknown error'}`);
+      }
+    } catch (e) {
+      if (e.message && e.message.startsWith('Gmail Webhook rejected:')) throw e;
+    }
+
+    return { sent: true, sandbox: false, provider: 'gmail_apps_script' };
+  }
 
   if (isBrevoConfigured()) {
     const apiKey = process.env.BREVO_API_KEY.trim();
