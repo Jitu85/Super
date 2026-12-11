@@ -1255,13 +1255,13 @@ class App {
     const grid = document.getElementById('bookstore-showcase-grid');
     if (!grid) return;
 
-    // Show only 4 curated featured tiles on the Home landing page (full catalog lives in Digital Library)
-    const featuredIds = ['B0GX3B67JR', 'B0HJ3NJJN9', 'B0HRG8W18H', 'B0HPPTRYCW'];
+    // Show 6 curated featured tiles on the Home landing page (2 full rows of 3; full catalog lives in Digital Library)
+    const featuredIds = ['B0GX3B67JR', 'B0HJ3NJJN9', 'B0HRG8W18H', 'B0HPPTRYCW', 'B0HH45CDZM', 'B0HPCPXW3Q'];
     let featured = featuredIds
       .map(id => this.libraryBooks.find(b => b.id === id))
       .filter(Boolean);
-    if (featured.length < 4) {
-      featured = this.libraryBooks.slice(0, 4);
+    if (featured.length < 6) {
+      featured = this.libraryBooks.slice(0, 6);
     }
 
     grid.innerHTML = featured.map(book => `
