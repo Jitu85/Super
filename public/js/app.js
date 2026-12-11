@@ -2030,9 +2030,9 @@ class App {
         desc.textContent = 'Get 3 full years of unlimited access to the entire Famous Tales anthology — classic moral fables, Eastern wisdom apologues, character-building allegories, and all upcoming story releases.';
       }
     }
-    if (modal && typeof modal.showModal === 'function') {
+    if (modal && typeof modal.show === 'function') {
       if (modal.open) modal.close();
-      modal.showModal();
+      modal.show();
     }
   }
 
@@ -2093,8 +2093,6 @@ class App {
       };
 
       if (order.mode === 'live' && typeof window.Razorpay === 'function' && order.key_id) {
-        // Close any open top-layer <dialog> (like course-enrol-modal) so Razorpay iframe isn't trapped behind it
-        document.querySelectorAll('dialog[open]').forEach(d => d.close());
         const rzp = new window.Razorpay({
           key: order.key_id,
           amount: order.amount_paise,
