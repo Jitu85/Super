@@ -2093,6 +2093,8 @@ class App {
       };
 
       if (order.mode === 'live' && typeof window.Razorpay === 'function' && order.key_id) {
+        // Close any open top-layer <dialog> (like course-enrol-modal) so Razorpay iframe isn't trapped behind it
+        document.querySelectorAll('dialog[open]').forEach(d => d.close());
         const rzp = new window.Razorpay({
           key: order.key_id,
           amount: order.amount_paise,
