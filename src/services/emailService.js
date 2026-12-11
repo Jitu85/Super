@@ -1,11 +1,28 @@
 const nodemailer = require('nodemailer');
 
+function resolveSmtpConfig() {
+  const user = (process.env.SMTP_USER || '').trim();
+  const pass = (process.env.SMTP_PASS || '').trim();
+  let host = (process.env.SMTP_HOST || '').trim();
+  let port = parseInt(process.env.SMTP_PORT || '587', 10);
+
+  if (!host && user) {
+    const lower = user.toLowerCase();
+    if (lower.endsWith('@gmail.com') || lower.endsWith('@googlemail.com')) {
+      host = 'smtp.gmail.com';
+      port = 587;
+    } else if (lower.endsWith('@outlook.com') || lower.endsWith('@hotmail.com') || lower.endsWith('@live.com')) {
+      host = 'smtp-mail.outlook.com';
+      port = 587;
+    }
+  }
+
+  return { host, port, user, pass };
+}
+
 function isSmtpConfigured() {
-  return Boolean(
-    process.env.SMTP_HOST &&
-    process.env.SMTP_USER &&
-    process.env.SMTP_PASS
-  );
+  const cfg = resolveSmtpConfig();
+  return Boolean(cfg.host && cfg.user && cfg.pass);
 }
 
 /**
@@ -18,17 +35,18 @@ async function sendEmailOtp(toEmail, otpCode) {
     return { sent: false, sandbox: true };
   }
 
+  const cfg = resolveSmtpConfig();
   const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST.trim(),
-    port: parseInt(process.env.SMTP_PORT || '587', 10),
-    secure: String(process.env.SMTP_PORT || '587') === '465',
+    host: cfg.host,
+    port: cfg.port,
+    secure: cfg.port === 465,
     auth: {
-      user: process.env.SMTP_USER.trim(),
-      pass: process.env.SMTP_PASS.trim()
+      user: cfg.user,
+      pass: cfg.pass
     }
   });
 
-  const from = (process.env.SMTP_FROM || `"Talent Hunt" <${process.env.SMTP_USER.trim()}>`).trim();
+  const from = (process.env.SMTP_FROM || `"Talent Hunt" <${cfg.user}>`).trim();
 
   await transporter.sendMail({
     from,

@@ -10,6 +10,7 @@ const { validateJwtConfiguration, getJwtSecret } = require('./src/middleware/aut
 const { securityHeaders } = require('./src/middleware/securityHeaders');
 const { requestLogger } = require('./src/middleware/requestLogger');
 const { errorHandler } = require('./src/middleware/errorHandler');
+const { isSmtpConfigured } = require('./src/services/emailService');
 
 // Route modules
 const authRoutes = require('./src/routes/auth');
@@ -174,6 +175,7 @@ app.get('/api/health', async (req, res) => {
       engine: dbEngine,
       connected: dbConnected
     },
+    smtp_configured: isSmtpConfigured(),
     memory: {
       heap_used_mb: Math.round(memory.heapUsed / (1024 * 1024)),
       heap_total_mb: Math.round(memory.heapTotal / (1024 * 1024))

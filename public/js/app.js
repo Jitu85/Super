@@ -2221,19 +2221,22 @@ class App {
             mTitle.textContent = `⚡ Standalone Masterclass Gateway`;
             mDesc.textContent = `Explore our dedicated Vedic Mathematics and Mental Math academy or upcoming English Grammar Masterclass.`;
             mBtn.innerHTML = `⚡ Launch Vedic Mathematics &rarr;`;
-            mBtn.onclick = () => window.app.navigateTo('vedic-maths');
+            mBtn.setAttribute('data-onclick', "window.app.navigateTo('vedic-maths')");
+            mBtn.onclick = null;
             mBtn.className = 'btn btn-gold btn-lg';
           } else if (missedCount > 0) {
             mTitle.textContent = `🎯 You have ${missedCount} Missed Questions to Master`;
             mDesc.textContent = `Turn previous mistakes into strengths! Launch an automated recovery drill focused exclusively on these concepts.`;
             mBtn.innerHTML = `🔁 Retake Missed Questions (${missedCount}) &rarr;`;
-            mBtn.onclick = () => window.app.startMistakesDrill();
+            mBtn.setAttribute('data-onclick', "window.app.startMistakesDrill()");
+            mBtn.onclick = null;
             mBtn.className = 'btn btn-gold btn-lg';
           } else {
             mTitle.textContent = `🌟 Flawless Accuracy! Zero Pending Mistakes`;
             mDesc.textContent = `Outstanding work! You have solved all recent questions with 100% accuracy. Test your mastery in an official Olympiad mock exam.`;
             mBtn.innerHTML = `🏆 Take Olympiad Mock Exam &rarr;`;
-            mBtn.onclick = () => window.app.enterGradeOlympiadMock();
+            mBtn.setAttribute('data-onclick', "window.app.enterGradeOlympiadMock()");
+            mBtn.onclick = null;
             mBtn.className = 'btn btn-primary btn-lg';
           }
         }

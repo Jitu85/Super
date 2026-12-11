@@ -367,6 +367,34 @@ router.get('/olympiad/:olympiadId', requireRegisteredUser, async (req, res) => {
       } else if (m2) {
         exam = await dbAdapter.queryOne('SELECT * FROM olympiad_exams WHERE id = ?', [`olympiad-${m2[2].toLowerCase()}-class${m2[1]}`]);
       }
+
+      // Dynamic fallback if olympiad_exams table hasn't been populated yet for a valid Class 3-10 subject
+      if (!exam && (m1 || m2)) {
+        const gradeNum = parseInt(m1 ? m1[2] : m2[1], 10);
+        const rawSub = (m1 ? m1[1] : m2[2]).toLowerCase();
+        const aliasMap = { mcq: 'math', imo: 'math', ieo: 'english', nso: 'science', nco: 'computer' };
+        const subClean = aliasMap[rawSub] || rawSub;
+        const subjectId = `${subClean}-class${gradeNum}`;
+        const hasQs = await dbAdapter.queryOne('SELECT id FROM questions WHERE subject_id = ? LIMIT 1', [subjectId]);
+        if (hasQs && gradeNum >= 3 && gradeNum <= 10) {
+          const titleMap = { math: 'Mathematics', science: 'Science', english: 'English', computer: 'Computer Applications', aptitude: 'Aptitude & Reasoning' };
+          const codeMap = { math: 'IMO', science: 'NSO', english: 'IEO', computer: 'NCO', aptitude: 'APT' };
+          const subjTitle = titleMap[subClean] || 'Olympiad';
+          const acronym = codeMap[subClean] || 'OLY';
+          exam = {
+            id: `olympiad-c${gradeNum}-${subClean}`,
+            code: `${acronym}-C${gradeNum}-2026`,
+            title: `Class ${gradeNum} ${subjTitle} Olympiad (${acronym} Mock)`,
+            subject_id: subjectId,
+            grade: gradeNum,
+            total_questions: gradeNum <= 4 ? 35 : 50,
+            duration_minutes: 60,
+            total_marks: gradeNum <= 4 ? 40 : 60,
+            description: `Official ${acronym} Olympiad Mock for Class ${gradeNum} ${subjTitle}.`,
+            sections_json: JSON.stringify([{ name: `${subjTitle} Core`, count: gradeNum <= 4 ? 35 : 50, marksPerQuestion: 1 }])
+          };
+        }
+      }
     }
 
     if (!exam) {
