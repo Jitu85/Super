@@ -264,6 +264,39 @@
           </div>
         </div>
 
+        <!-- 2b. AUTO-LOOPING VIDEO ADVERTISEMENT (BENEFITS OF REGISTERING) -->
+        <section id="section-promo-video" aria-label="Talent Hunt Registration Benefits Video">
+          <div class="section-header-block">
+            <span class="section-tag-pill">Platform Tour &bull; Auto-Looping Ad</span>
+            <h2 class="section-h2">Why Register on Talent Hunt?</h2>
+            <p class="section-subtitle-text">
+              Watch this quick looping preview to see everything you unlock with an email-verified Talent Hunt account.
+            </p>
+          </div>
+          <div class="promo-video-shell">
+            <canvas id="promo-video-canvas" width="960" height="450" aria-label="Animated advertisement showing benefits of registering on Talent Hunt"></canvas>
+            <div class="promo-progress-track">
+              <div id="promo-progress-fill" class="promo-progress-fill"></div>
+            </div>
+            <div class="promo-controls-bar">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" id="promo-play-btn" class="btn btn-outline btn-sm">⏸ Pause Ad</button>
+                <span id="promo-scene-label" style="font-size:0.84rem;font-weight:700;color:var(--navy);">1 / 5 • WELCOME TO TALENT HUNT</span>
+              </div>
+              <div class="promo-dots-wrap" role="tablist" aria-label="Advertisement scenes">
+                <button type="button" class="promo-scene-dot active" aria-label="Scene 1"></button>
+                <button type="button" class="promo-scene-dot" aria-label="Scene 2"></button>
+                <button type="button" class="promo-scene-dot" aria-label="Scene 3"></button>
+                <button type="button" class="promo-scene-dot" aria-label="Scene 4"></button>
+                <button type="button" class="promo-scene-dot" aria-label="Scene 5"></button>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" data-onclick="window.app.openLicencePortal(true)">
+                Proceed to Register &rarr;
+              </button>
+            </div>
+          </div>
+        </section>
+
         <!-- 3. BOOKSTORE SHOWCASE (FEATURED PREVIEW — FULL CATALOG IN DIGITAL LIBRARY) -->
         <div id="section-bookstore">
           <div class="section-header-block">
@@ -4830,6 +4863,7 @@
   <script src="/js/domEvents.js?v=1.0"></script>
   <script src="/js/booksCatalog.js?v=1.0"></script>
   <script src="/js/grammarStudio.js?v=1.0"></script>
+  <script src="/js/promoVideo.js?v=1.0"></script>
   <script src="/js/app.js?v=4.8"></script>
 </body>
 </html>
