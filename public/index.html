@@ -3630,10 +3630,10 @@
             <button class="btn btn-outline dedicated-back-btn" data-onclick="window.app.navigateTo('home')">
               <span>←</span> Back to Dashboard
             </button>
-            <div class="dedicated-view-crumb">Dashboard / <strong>Class III Curriculum</strong></div>
+            <div id="subjects-view-crumb" class="dedicated-view-crumb">Dashboard / <strong>Class III Curriculum</strong></div>
           </div>
           <div class="sz-section-header">
-            <h2 class="sz-section-title">Class III Curriculum</h2>
+            <h2 id="subjects-view-title" class="sz-section-title">Class III Curriculum</h2>
             <p class="sz-section-subtitle">All topics are mapped to current NCERT Joyful Mathematics, Science, English &amp; Reasoning guidelines.</p>
           </div>
           <div id="all-subjects-container" class="subjects-grid">
@@ -3645,9 +3645,12 @@
              STUDENT SUB-VIEW 3: SUBJECT DETAIL (TOPICS & LESSONS)
              ==================================================================== -->
         <div id="subject-detail-view" class="app-view" style="display: none;">
-          <button class="btn btn-outline btn-sm" data-onclick="window.app.navigateTo('subjects')" style="margin-bottom: 20px;">
-            &larr; Back to Subjects
-          </button>
+          <div class="dedicated-view-topbar" style="margin-bottom: 20px;">
+            <button id="subject-detail-back-btn" class="btn btn-outline dedicated-back-btn" data-onclick="window.app.navigateTo('subjects')">
+              <span>←</span> Back to Class III Curriculum
+            </button>
+            <div id="subject-detail-crumb" class="dedicated-view-crumb">Dashboard / Class III Curriculum</div>
+          </div>
           <div id="subject-detail-header" class="sz-section-header">
             <!-- Populated dynamically -->
           </div>

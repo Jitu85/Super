@@ -355,13 +355,12 @@ class ApiClient {
 
   // Quiz Methods
   async getPracticeQuestions(topicId, subjectId) {
-    const qs = subjectId ? `?subjectId=${encodeURIComponent(subjectId)}` : '';
-    return this.request(`/api/quiz/practice/${topicId}${qs}`);
-  }
-
-  async getPracticeQuiz(topicId, subjectId) {
-    const qs = subjectId ? `?subjectId=${encodeURIComponent(subjectId)}` : '';
-    return this.request(`/api/quiz/practice/${topicId}${qs}`);
+    let url = `/api/quiz/practice/${topicId}`;
+    if (subjectId && !String(topicId).includes('subjectId=')) {
+      const sep = String(topicId).includes('?') ? '&' : '?';
+      url += `${sep}subjectId=${encodeURIComponent(subjectId)}`;
+    }
+    return this.request(url);
   }
 
   async getOlympiadExam(olympiadId) {
@@ -383,12 +382,15 @@ class ApiClient {
     });
   }
 
-  async getPracticeQuiz(topicId) {
-    const data = await this.getPracticeQuestions(topicId);
+  async getPracticeQuiz(topicId, subjectId) {
+    const data = await this.getPracticeQuestions(topicId, subjectId);
     return {
+      mode: data.mode || 'drill',
+      topic: data.topic || null,
       quiz: {
-        id: topicId,
+        id: data.topic?.id || topicId,
         title: data.topic?.title || 'Practice Assessment',
+        duration_seconds: data.quiz?.duration_seconds || null,
         questions: (data.questions || []).map(q => {
           let correctOption = typeof q.correct_option === 'number' ? q.correct_option : 0;
           if (q.correct_answer && Array.isArray(q.options)) {
@@ -402,6 +404,7 @@ class ApiClient {
           }
           return {
             id: q.id,
+            difficulty: q.difficulty || 'medium',
             prompt: q.question_text || q.prompt,
             options: q.options,
             correct_answer: q.correct_answer,

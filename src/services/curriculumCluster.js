@@ -211,19 +211,168 @@ const CBSE_UNIT_TEMPLATES = {
         'logical reasoning', 'analytical', 'venn', 'ranking', 'puzzle', 'operation', 'general'
       ]
     }
+  ],
+
+  computer: [
+    {
+      unit_key: 'computer_applications',
+      unit_num: 1,
+      title: 'Unit 1: Computer Applications & Digital Foundations (Under Progress)',
+      icon: '💻',
+      description: 'Internet fundamentals, HTML/web basics, networking, and cyber safety. Additional chapters are currently under progress.',
+      matchKeywords: [
+        'computer', 'html', 'python', 'network', 'cyber', 'database', 'sql', 'internet', 'web', 'ict'
+      ]
+    }
   ]
 };
 
 /**
- * Normalizes subject string / slug to a subject family ('mathematics', 'science', 'english', 'aptitude')
+ * Normalizes subject string / slug to a subject family ('mathematics', 'science', 'english', 'aptitude', 'computer')
  */
 function getSubjectFamily(subjectSlugOrName) {
   const s = (subjectSlugOrName || '').toLowerCase();
+  if (s.includes('comp')) return 'computer';
   if (s.includes('math')) return 'mathematics';
   if (s.includes('sci')) return 'science';
   if (s.includes('eng')) return 'english';
   if (s.includes('apt') || s.includes('reason')) return 'aptitude';
   return 'mathematics'; // default
+}
+
+const PRIMARY_UNIT_TEMPLATES = {
+  mathematics: [
+    {
+      unit_key: 'number_systems',
+      unit_num: 1,
+      title: 'Unit 1: Number Systems & Arithmetic',
+      icon: '🔢',
+      description: 'Number sense, place value, addition, subtraction, multiplication, division, and word problems.',
+      matchKeywords: [
+        'number', 'arithmetic', 'computation', 'place value', 'factors', 'multiples',
+        'everyday mathematics', 'practice', 'olympiad mcq'
+      ]
+    },
+    {
+      unit_key: 'fractions_measurement',
+      unit_num: 2,
+      title: 'Unit 2: Fractions, Time, Money & Measurement',
+      icon: '⏱️',
+      description: 'Basic fractions, reading clocks and calendars, Indian currency, length, weight, and capacity.',
+      matchKeywords: [
+        'fraction', 'decimal', 'time', 'clock', 'money', 'measurement', 'speed', 'distance'
+      ]
+    },
+    {
+      unit_key: 'geometry_mensuration',
+      unit_num: 3,
+      title: 'Unit 3: Geometry, Shapes & Perimeter',
+      icon: '📏',
+      description: '2D & 3D shapes, symmetry, perimeter, area, and spatial understanding.',
+      matchKeywords: [
+        'geometry', 'shapes', 'mensuration', 'area', 'perimeter', 'volume', 'triangle', 'circle'
+      ]
+    },
+    {
+      unit_key: 'statistics_probability',
+      unit_num: 4,
+      title: 'Unit 4: Data Handling & Patterns',
+      icon: '📊',
+      description: 'Pictographs, bar charts, tally marks, and number/shape patterns.',
+      matchKeywords: [
+        'data', 'statistics', 'graph', 'chart', 'pattern'
+      ]
+    },
+    {
+      unit_key: 'olympiad_reasoning',
+      unit_num: 5,
+      title: 'Unit 5: Mathematical Reasoning & Olympiad HOTS',
+      icon: '🏆',
+      description: 'Higher Order Thinking Skills (HOTS), logical puzzles, and Olympiad problem solving.',
+      matchKeywords: [
+        'achiever', 'reasoning', 'logical', 'aptitude', 'hots', 'puzzle', 'analogy'
+      ]
+    }
+  ],
+  science: [
+    {
+      unit_key: 'chemistry_matter',
+      unit_num: 1,
+      title: 'Unit 1: Matter, Materials & Everyday Science',
+      icon: '🧪',
+      description: 'Solids, liquids, gases, everyday materials, and simple properties of objects around us.',
+      matchKeywords: [
+        'matter', 'material', 'chemistry'
+      ]
+    },
+    {
+      unit_key: 'biology_life',
+      unit_num: 2,
+      title: 'Unit 2: Living World, Plants & Human Body',
+      icon: '🌱',
+      description: 'Parts of plants, animals and habitats, sense organs, food, nutrition, and healthy habits.',
+      matchKeywords: [
+        'living', 'biology', 'human body', 'health', 'plant', 'botany', 'animal', 'food', 'nutrition'
+      ]
+    },
+    {
+      unit_key: 'physics_light_sound',
+      unit_num: 3,
+      title: 'Unit 3: Light, Sound & Natural Phenomena',
+      icon: '⚡',
+      description: 'Sources of light, shadows, everyday sounds, and how we observe our surroundings.',
+      matchKeywords: [
+        'light', 'sound', 'shadow', 'optics'
+      ]
+    },
+    {
+      unit_key: 'physics_current_motion',
+      unit_num: 4,
+      title: 'Unit 4: Forces, Motion & Energy',
+      icon: '🔋',
+      description: 'Push, pull, motion, simple machines, magnets, and everyday forms of energy.',
+      matchKeywords: [
+        'energy', 'electricity', 'force', 'motion', 'physical science', 'work'
+      ]
+    },
+    {
+      unit_key: 'environment_space',
+      unit_num: 5,
+      title: 'Unit 5: Earth, Space & Environment',
+      icon: '🌍',
+      description: 'Air, water, weather, seasons, soil, our solar system, and caring for the environment.',
+      matchKeywords: [
+        'earth', 'space', 'environment', 'ecosystem', 'weather', 'water', 'air'
+      ]
+    }
+  ]
+};
+
+function getTemplatesForSubject(family, grade) {
+  const gradeNum = parseInt(grade, 10);
+  if (gradeNum >= 3 && gradeNum <= 5 && PRIMARY_UNIT_TEMPLATES[family]) {
+    return PRIMARY_UNIT_TEMPLATES[family];
+  }
+  return CBSE_UNIT_TEMPLATES[family] || CBSE_UNIT_TEMPLATES.mathematics;
+}
+
+function findUnitTemplateByKey(unitKey, grade) {
+  const gradeNum = parseInt(grade, 10);
+  if (gradeNum >= 3 && gradeNum <= 5) {
+    for (const fam of Object.values(PRIMARY_UNIT_TEMPLATES)) {
+      const found = fam.find(t => t.unit_key === unitKey);
+      if (found) return found;
+    }
+  }
+  for (const fam of Object.values(CBSE_UNIT_TEMPLATES)) {
+    const found = fam.find(t => t.unit_key === unitKey);
+    if (found) return found;
+  }
+  for (const fam of Object.values(PRIMARY_UNIT_TEMPLATES)) {
+    const found = fam.find(t => t.unit_key === unitKey);
+    if (found) return found;
+  }
+  return null;
 }
 
 /**
@@ -234,7 +383,7 @@ function getSubjectFamily(subjectSlugOrName) {
  */
 function clusterSubjectIntoUnits(subject, rawSections) {
   const family = getSubjectFamily(subject.slug || subject.id || subject.name);
-  const templates = CBSE_UNIT_TEMPLATES[family] || CBSE_UNIT_TEMPLATES.mathematics;
+  const templates = getTemplatesForSubject(family, subject.grade);
 
   // Initialize unit buckets
   const units = templates.map(t => ({
@@ -281,13 +430,20 @@ function clusterSubjectIntoUnits(subject, rawSections) {
     });
   });
 
-  // Filter out completely empty units if any, but keep at least non-empty ones
-  const activeUnits = units.filter(u => u.question_count > 0);
+  // Filter out completely empty units and re-number sequentially so no unit numbers are skipped
+  const activeUnits = units.filter(u => u.question_count > 0).map((u, idx) => ({
+    ...u,
+    unit_num: idx + 1,
+    title: u.title.replace(/^Unit\s+\d+:/i, `Unit ${idx + 1}:`)
+  }));
   return activeUnits.length > 0 ? activeUnits : units;
 }
 
 module.exports = {
   CBSE_UNIT_TEMPLATES,
+  PRIMARY_UNIT_TEMPLATES,
   getSubjectFamily,
+  getTemplatesForSubject,
+  findUnitTemplateByKey,
   clusterSubjectIntoUnits
 };

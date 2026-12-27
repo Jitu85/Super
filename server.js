@@ -1,4 +1,5 @@
 const express = require('express');
+const compression = require('compression');
 const path = require('path');
 const fs = require('fs');
 const cors = require('cors');
@@ -25,8 +26,9 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const serverStartTime = Date.now();
 
-// 1. Security & Diagnostic Middleware
+// 1. Security, Compression & Diagnostic Middleware
 app.use(securityHeaders);
+app.use(compression());
 app.use(requestLogger);
 
 // 2. CORS — restrict to configured origins in production

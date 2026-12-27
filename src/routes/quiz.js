@@ -2,7 +2,7 @@ const express = require('express');
 const { dbAdapter } = require('../db/database');
 const { getItemPricing } = require('../services/pricingService');
 const { optionalAuth, requireRegisteredUser, requireAdmin } = require('../middleware/auth');
-const { CBSE_UNIT_TEMPLATES } = require('../services/curriculumCluster');
+const { CBSE_UNIT_TEMPLATES, findUnitTemplateByKey } = require('../services/curriculumCluster');
 
 const router = express.Router();
 
@@ -115,11 +115,7 @@ router.get('/practice/:topicId', requireRegisteredUser, async (req, res) => {
     if (topicId.startsWith('unit-')) {
       const unitKey = topicId.substring(5);
 
-      let matchedTmpl = null;
-      for (const fam of Object.values(CBSE_UNIT_TEMPLATES)) {
-        const found = fam.find(t => t.unit_key === unitKey);
-        if (found) { matchedTmpl = found; break; }
-      }
+      let matchedTmpl = findUnitTemplateByKey(unitKey, targetGrade);
 
       const diffLabel = difficulty ? ` • ${difficulty.charAt(0).toUpperCase() + difficulty.slice(1)}` : '';
       topic = {
@@ -152,7 +148,7 @@ router.get('/practice/:topicId', requireRegisteredUser, async (req, res) => {
       // Filter by requested difficulty tier if provided
       if (difficulty && ['easy', 'medium', 'hard'].includes(difficulty.toLowerCase())) {
         const diffFiltered = rawQuestions.filter(q => (q.difficulty || '').toLowerCase() === difficulty.toLowerCase());
-        if (diffFiltered.length >= 3) {
+        if (diffFiltered.length > 0) {
           rawQuestions = diffFiltered;
         }
       }

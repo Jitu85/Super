@@ -1787,7 +1787,6 @@ class App {
         this.startPractice(params.topicId, params.subjectId);
         break;
       case 'olympiad-room':
-        document.getElementById('olympiad-view').style.display = 'block';
         this.startOlympiadExam(params.olympiadId);
         break;
       case 'results':
@@ -2324,8 +2323,7 @@ class App {
     if (this.lastActivity && this.lastActivity.type === 'practice' && this.lastActivity.id) {
       this.startPractice(this.lastActivity.id);
     } else {
-      const defaultSubject = `math-class${grade}`;
-      this.navigateTo('subject-detail', { subjectId: defaultSubject });
+      this.navigateTo('subjects');
     }
   }
 
@@ -2356,6 +2354,19 @@ class App {
       this.currentQuestionIdx = 0;
       this.studentAnswers = {};
       this.openStudentZone('practice');
+      if (!this.currentQuiz.questions || this.currentQuiz.questions.length === 0) {
+        alert('No practice questions are available for this selection yet.');
+        return;
+      }
+
+      // Ensure Practice View is visible even when launched directly via Drill / Mastery / Difficulty pills
+      this.studentSubView = 'practice';
+      document.querySelectorAll('.student-zone-wrap .app-view').forEach(v => v.style.display = 'none');
+      const practiceView = document.getElementById('practice-view');
+      if (practiceView) practiceView.style.display = 'block';
+      this.updateStudentHeaderActive('practice');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
       this.renderPracticeQuestion();
     } catch (err) {
       alert(err.message || 'No missed questions found to review. Keep practicing!');
@@ -2777,29 +2788,41 @@ class App {
     const container = document.getElementById('all-subjects-container');
     if (!container) return;
 
+    const grade = this.selectedGrade || this.user?.grade || 3;
+    const romanGrades = { 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X' };
+    const roman = romanGrades[grade] || grade;
+
+    const crumbEl = document.getElementById('subjects-view-crumb');
+    if (crumbEl) crumbEl.innerHTML = `Dashboard / <strong>Class ${roman} Curriculum</strong>`;
+    const titleEl = document.getElementById('subjects-view-title');
+    if (titleEl) titleEl.textContent = `Class ${roman} Curriculum`;
+
     const cleanTitle = (name) => {
       if (!name) return '';
       return name
-        .replace(/^Class 3\s+/i, '')
-        .replace(/^Class III\s+/i, '');
+        .replace(/^Class \d+\s+/i, '')
+        .replace(/^Class [IVX]+\s+/i, '');
     };
 
-    container.innerHTML = this.subjects.map(s => `
+    container.innerHTML = this.subjects.map(s => {
+      const isUnderProgress = s.under_progress || (typeof s.question_count === 'number' && s.question_count > 0 && s.question_count < 10);
+      return `
       <div class="subject-card ${s.slug === 'mathematics' ? 'subject-card-math' : (s.slug === 'english' ? 'subject-card-english' : (s.slug.includes('science') ? 'subject-card-science' : 'subject-card-aptitude'))}" data-onclick="window.app.navigateTo('subject-detail', { subjectId: '${s.id}' })">
         <div class="subject-card-header">
           <div class="subject-icon-box">${s.icon}</div>
           <div>
-            <div class="subject-tag">Grade 3 Curriculum</div>
+            <div class="subject-tag">Grade ${grade} Curriculum ${isUnderProgress ? '<span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:0.7rem;font-weight:700;border:1px solid #f59e0b;">🚧 Under Progress</span>' : ''}</div>
             <h3 class="subject-title">${cleanTitle(s.name)}</h3>
           </div>
         </div>
-        <p class="subject-desc">${s.description}</p>
+        <p class="subject-desc">${isUnderProgress ? 'Initial chapters are live; additional curriculum topics &amp; practice sets are currently under progress.' : s.description}</p>
         <div class="subject-meta">
-          <span>${s.topic_count} Core Chapters</span>
+          <span>${isUnderProgress ? `${s.question_count} Starter Qs • Under Progress` : `${s.topic_count} Core Chapters`}</span>
           <button class="btn btn-primary btn-sm">Open Chapters &rarr;</button>
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   async renderSubjectDetail(subjectId) {
@@ -2826,7 +2849,17 @@ class App {
       const topics = data.topics || [];
       this.activeSubject = subject;
 
-      const romanGrade = subject.grade === 3 ? 'III' : (subject.grade === 4 ? 'IV' : (subject.grade === 5 ? 'V' : (subject.grade === 6 ? 'VI' : (subject.grade || 'III'))));
+      const romanGrades = { 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X' };
+      const romanGrade = romanGrades[subject.grade] || subject.grade || 'III';
+
+      const detailCrumb = document.getElementById('subject-detail-crumb');
+      if (detailCrumb) {
+        detailCrumb.innerHTML = `Dashboard / Class ${romanGrade} Curriculum / <strong>${this.escapeHtml(subject.name)}</strong>`;
+      }
+      const backSubjBtn = document.getElementById('subject-detail-back-btn');
+      if (backSubjBtn) {
+        backSubjBtn.innerHTML = `<span>←</span> Back to Class ${romanGrade} Curriculum`;
+      }
 
       headerContainer.innerHTML = `
         <div style="display: flex; align-items: center; gap: 18px;">
@@ -3149,6 +3182,19 @@ class App {
         window.antiCheating.startSession('practice');
       }
 
+      if (!this.currentQuiz.questions || this.currentQuiz.questions.length === 0) {
+        alert('No practice questions are available for this selection yet.');
+        return;
+      }
+
+      // Ensure Practice View is visible even when launched directly via Drill / Mastery / Difficulty pills
+      this.studentSubView = 'practice';
+      document.querySelectorAll('.student-zone-wrap .app-view').forEach(v => v.style.display = 'none');
+      const practiceView = document.getElementById('practice-view');
+      if (practiceView) practiceView.style.display = 'block';
+      this.updateStudentHeaderActive('practice');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
       this.renderPracticeQuestion();
     } catch (e) {
       console.error(e);
@@ -3348,6 +3394,14 @@ class App {
     this.currentQuestionIdx = 0;
     this.studentAnswers = {};
     this.markedForReview.clear();
+
+    // Ensure Olympiad Exam View is visible when entering from any trigger
+    this.studentSubView = 'olympiad-room';
+    document.querySelectorAll('.student-zone-wrap .app-view').forEach(v => v.style.display = 'none');
+    const olympiadView = document.getElementById('olympiad-view');
+    if (olympiadView) olympiadView.style.display = 'block';
+    this.updateStudentHeaderActive('olympiad-room');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
     const titleEl = document.getElementById('olympiad-exam-title');
     if (titleEl) titleEl.textContent = this.currentQuiz.title;
@@ -3567,6 +3621,19 @@ class App {
     if (window.soundFX) window.soundFX.playClick();
 
     if (this.currentQuiz.type === 'practice') {
+      if (!this.currentQuiz.questions || this.currentQuiz.questions.length === 0) {
+        alert('No practice questions are available for this selection yet.');
+        return;
+      }
+
+      // Ensure Practice View is visible even when launched directly via Drill / Mastery / Difficulty pills
+      this.studentSubView = 'practice';
+      document.querySelectorAll('.student-zone-wrap .app-view').forEach(v => v.style.display = 'none');
+      const practiceView = document.getElementById('practice-view');
+      if (practiceView) practiceView.style.display = 'block';
+      this.updateStudentHeaderActive('practice');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
       this.renderPracticeQuestion();
     } else {
       this.renderOlympiadQuestion();
@@ -3795,7 +3862,20 @@ class App {
     if (this.currentQuestionIdx < this.currentQuiz.questions.length - 1) {
       this.currentQuestionIdx++;
       if (this.currentQuiz.type === 'practice') {
-        this.renderPracticeQuestion();
+        if (!this.currentQuiz.questions || this.currentQuiz.questions.length === 0) {
+        alert('No practice questions are available for this selection yet.');
+        return;
+      }
+
+      // Ensure Practice View is visible even when launched directly via Drill / Mastery / Difficulty pills
+      this.studentSubView = 'practice';
+      document.querySelectorAll('.student-zone-wrap .app-view').forEach(v => v.style.display = 'none');
+      const practiceView = document.getElementById('practice-view');
+      if (practiceView) practiceView.style.display = 'block';
+      this.updateStudentHeaderActive('practice');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      this.renderPracticeQuestion();
       } else {
         this.renderOlympiadQuestion();
       }
@@ -3846,7 +3926,20 @@ class App {
     if (this.currentQuestionIdx > 0) {
       this.currentQuestionIdx--;
       if (this.currentQuiz.type === 'practice') {
-        this.renderPracticeQuestion();
+        if (!this.currentQuiz.questions || this.currentQuiz.questions.length === 0) {
+        alert('No practice questions are available for this selection yet.');
+        return;
+      }
+
+      // Ensure Practice View is visible even when launched directly via Drill / Mastery / Difficulty pills
+      this.studentSubView = 'practice';
+      document.querySelectorAll('.student-zone-wrap .app-view').forEach(v => v.style.display = 'none');
+      const practiceView = document.getElementById('practice-view');
+      if (practiceView) practiceView.style.display = 'block';
+      this.updateStudentHeaderActive('practice');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      this.renderPracticeQuestion();
       } else {
         this.renderOlympiadQuestion();
       }
@@ -6536,13 +6629,14 @@ class App {
       const icon = exam.icon || (exam.id.includes('math') ? '📐' : (exam.id.includes('sci') ? '🔬' : (exam.id.includes('eng') ? '📖' : (exam.id.includes('apt') ? '🧠' : '🏆'))));
       const qCount = exam.total_questions || 20;
       const durationMins = Math.ceil((qCount * 30) / 60);
+      const isUnderProgress = exam.under_progress || qCount < 10;
       return `
         <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: all 0.2s ease;">
           <div style="display: flex; align-items: center; gap: 12px;">
             <span style="font-size: 1.8rem;">${icon}</span>
             <div>
-              <strong style="color: var(--navy); font-size: 1rem; display: block;">${this.escapeHtml(exam.title)}</strong>
-              <span style="font-size: 0.85rem; color: #64748b;">${qCount} Questions • ${durationMins} mins (30s/Q)</span>
+              <strong style="color: var(--navy); font-size: 1rem; display: block;">${this.escapeHtml(exam.title)} ${isUnderProgress ? '<span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:0.7rem;font-weight:700;border:1px solid #f59e0b;">🚧 Under Progress</span>' : ''}</strong>
+              <span style="font-size: 0.85rem; color: #64748b;">${qCount} Questions • ${durationMins} mins (30s/Q)${isUnderProgress ? ' • Expanding soon' : ''}</span>
             </div>
           </div>
           <button class="btn btn-sm btn-gold" data-onclick="document.getElementById('olympiad-selector-modal').close(); window.app.navigateTo('olympiad-room', { olympiadId: '${exam.id}' })">

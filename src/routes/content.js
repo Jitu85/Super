@@ -5,6 +5,26 @@ const { clusterSubjectIntoUnits } = require('../services/curriculumCluster');
 
 const router = express.Router();
 
+// Lightweight in-memory TTL cache for read-heavy public curriculum endpoints (10 min TTL)
+const CONTENT_CACHE_TTL_MS = 10 * 60 * 1000;
+const contentCache = new Map();
+
+function getCachedContent(key) {
+  if (process.env.NODE_ENV === 'test') return null;
+  const entry = contentCache.get(key);
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) {
+    contentCache.delete(key);
+    return null;
+  }
+  return entry.value;
+}
+
+function setCachedContent(key, value) {
+  if (process.env.NODE_ENV === 'test') return;
+  contentCache.set(key, { value, expiresAt: Date.now() + CONTENT_CACHE_TTL_MS });
+}
+
 async function resolveCourseForContentTopic(topicId) {
   if (topicId.startsWith('sec-')) {
     const sectionName = decodeURIComponent(topicId.substring(4));
@@ -34,6 +54,12 @@ router.get('/subjects', optionalAuth, async (req, res) => {
     const requestedGrade = req.query.grade && req.query.grade !== 'all'
       ? parseInt(req.query.grade, 10)
       : (req.query.grade === 'all' ? null : (req.user?.grade || 3));
+
+    const cacheKey = `subjects:${requestedGrade || 'all'}`;
+    const cached = getCachedContent(cacheKey);
+    if (cached) {
+      return res.json(cached);
+    }
 
     let subjectsQuery = 'SELECT * FROM subjects WHERE grade = ? ORDER BY name ASC';
     let params = [requestedGrade];
@@ -69,15 +95,19 @@ router.get('/subjects', optionalAuth, async (req, res) => {
         finalTopicCount = distinctSections ? parseInt(distinctSections.count, 10) : 0;
       }
 
+      const qCount = questionCount ? parseInt(questionCount.count, 10) : 0;
       return {
         ...sub,
         topic_count: finalTopicCount,
-        question_count: questionCount ? parseInt(questionCount.count, 10) : 0,
-        olympiad_count: olympiadCount ? parseInt(olympiadCount.count, 10) : 0
+        question_count: qCount,
+        olympiad_count: olympiadCount ? parseInt(olympiadCount.count, 10) : 0,
+        under_progress: qCount > 0 && qCount < 10
       };
     }));
 
-    res.json({ subjects: enriched, grade: requestedGrade || 3 });
+    const payload = { subjects: enriched, grade: requestedGrade || 3 };
+    setCachedContent(cacheKey, payload);
+    res.json(payload);
   } catch (err) {
     console.error('Fetch subjects error:', err);
     res.status(500).json({ error: 'Failed to load subjects' });
@@ -88,6 +118,12 @@ router.get('/subjects', optionalAuth, async (req, res) => {
 router.get('/topics/:subjectId', optionalAuth, async (req, res) => {
   try {
     const { subjectId } = req.params;
+    const cacheKey = `topics:${subjectId}`;
+    const cached = getCachedContent(cacheKey);
+    if (cached) {
+      return res.json(cached);
+    }
+
     const subject = await dbAdapter.queryOne('SELECT * FROM subjects WHERE id = ?', [subjectId]);
     if (!subject) {
       return res.status(404).json({ error: 'Subject not found' });
@@ -141,11 +177,13 @@ router.get('/topics/:subjectId', optionalAuth, async (req, res) => {
     // Cluster sections into standardized CBSE Academic Units
     const units = clusterSubjectIntoUnits(subject, distinctSections.length > 0 ? distinctSections : topics);
 
-    res.json({
+    const payload = {
       subject,
       units,
       topics: enrichedTopics
-    });
+    };
+    setCachedContent(cacheKey, payload);
+    res.json(payload);
   } catch (err) {
     console.error('Fetch topics error:', err);
     res.status(500).json({ error: 'Failed to load topics' });
@@ -248,6 +286,12 @@ router.get('/lesson/:topicId', requireRegisteredUser, async (req, res) => {
 router.get('/olympiads', requireRegisteredUser, async (req, res) => {
   try {
     const requestedGrade = req.query.grade ? parseInt(req.query.grade, 10) : null;
+    const cacheKey = `olympiads:${requestedGrade || 'all'}`;
+    const cached = getCachedContent(cacheKey);
+    if (cached) {
+      return res.json(cached);
+    }
+
     const exams = requestedGrade
       ? await dbAdapter.queryAll('SELECT * FROM olympiad_exams WHERE grade = ? ORDER BY grade ASC, id ASC', [requestedGrade])
       : await dbAdapter.queryAll('SELECT * FROM olympiad_exams ORDER BY grade ASC, id ASC');
@@ -256,11 +300,14 @@ router.get('/olympiads', requireRegisteredUser, async (req, res) => {
       return {
         ...exam,
         subject,
+        under_progress: (exam.total_questions || 0) < 10,
         sections: exam.sections_json ? JSON.parse(exam.sections_json) : []
       };
     }));
 
-    res.json({ olympiads: enriched });
+    const payload = { olympiads: enriched };
+    setCachedContent(cacheKey, payload);
+    res.json(payload);
   } catch (err) {
     console.error('Fetch olympiads error:', err);
     res.status(500).json({ error: 'Failed to load Olympiad exams' });

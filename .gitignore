@@ -28,3 +28,4 @@ backup_*/
 *_backup/
 *.bak
 
+.neon
