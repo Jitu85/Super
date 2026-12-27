@@ -11965,6 +11965,7 @@ body.student-mode .student-app-header {
   display: flex;
   flex-direction: column;
   background: #f1f5f9;
+  overflow-x: hidden;
 }
 
 .th-topbar {
@@ -12129,6 +12130,20 @@ body.student-mode .student-app-header {
   box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
 }
 
+.th-sidebar-stats {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-around;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
 .th-sidebar-trophy {
   margin-top: 24px;
   text-align: center;
@@ -12216,16 +12231,16 @@ body.student-mode .student-app-header {
   color: #cbd5e1;
 }
 
-/* 10-Card 3D Flip Grid */
+/* 10-Card 3D Flip Grid — Fluid auto-fit for any zoom level or screen resolution */
 .th-courses-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(165px, 16.5vw, 215px), 1fr));
+  gap: clamp(12px, 1.4vw, 18px);
 }
 
 .th-flip-card {
   perspective: 1100px;
-  height: 220px;
+  height: clamp(200px, 24vh, 232px);
   cursor: pointer;
 }
 
@@ -12291,15 +12306,39 @@ body.student-mode .student-app-header {
 }
 
 .th-card-art {
-  width: 78px;
-  height: 78px;
+  width: 82px;
+  height: 82px;
   border-radius: 50%;
   background: #f8fafc;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.6rem;
+  font-size: 2.4rem;
   border: 1px solid #e2e8f0;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.th-card-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.th-hover-cue {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.2s, transform 0.2s;
+  margin-top: -4px;
+}
+
+.th-flip-card:not(.is-enrolled):hover .th-hover-cue,
+.th-flip-card:not(.is-enrolled):focus-within .th-hover-cue {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .th-flip-card.is-enrolled .th-card-art {
@@ -12409,8 +12448,8 @@ body.student-mode .student-app-header {
 
 .th-subjects-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(205px, 21vw, 265px), 1fr));
+  gap: clamp(14px, 1.5vw, 20px);
 }
 
 .th-subject-select-card {
@@ -12435,14 +12474,21 @@ body.student-mode .student-app-header {
 }
 
 .th-subject-select-icon {
-  width: 72px;
-  height: 72px;
+  width: 76px;
+  height: 76px;
   border-radius: 18px;
   background: #eff6ff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.5rem;
+  font-size: 2.4rem;
+  padding: 10px;
+}
+
+.th-subject-select-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .th-subject-select-title {
@@ -12479,12 +12525,38 @@ body.student-mode .student-app-header {
   background: #1e40af;
 }
 
-@media (max-width: 1200px) {
-  .th-courses-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Auto-optimize for zoomed browsers and low-resolution laptop screens */
+@media (max-width: 1280px) {
+  .th-sidebar {
+    width: 196px;
+    padding: 14px 10px 18px;
   }
-  .th-subjects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .th-main-workspace {
+    padding: 18px 20px 32px !important;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .th-topbar {
+    height: 58px;
+  }
+  .th-shell-body {
+    min-height: calc(100vh - 58px);
+  }
+  .th-welcome-banner {
+    padding: 14px 22px;
+    margin-bottom: 12px;
+  }
+  .th-courses-bar {
+    padding: 9px 16px;
+    margin-bottom: 12px;
+  }
+  .th-flip-card {
+    height: 192px;
+  }
+  .th-card-art {
+    width: 68px;
+    height: 68px;
   }
 }
 
@@ -12498,6 +12570,7 @@ body.student-mode .student-app-header {
     top: 68px;
     bottom: 0;
     z-index: 55;
+    width: 230px;
     transition: left 0.25s ease;
   }
   .th-sidebar.is-open {
@@ -12506,8 +12579,8 @@ body.student-mode .student-app-header {
   .th-main-workspace {
     padding: 16px !important;
   }
-  .th-courses-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .th-hover-cue {
+    opacity: 1;
   }
 }
 

@@ -1878,6 +1878,13 @@ class App {
       const welcomeNameEl = document.getElementById('th-welcome-name');
       if (welcomeNameEl) welcomeNameEl.textContent = displayName;
 
+      const sbStreak = document.getElementById('th-sidebar-streak');
+      if (sbStreak) sbStreak.textContent = this.user.streak_days || 0;
+      const sbXp = document.getElementById('th-sidebar-xp');
+      if (sbXp) sbXp.textContent = this.user.xp || 0;
+      const sbStars = document.getElementById('th-sidebar-stars');
+      if (sbStars) sbStars.textContent = this.user.stars || 0;
+
       if (!this.selectedGrade) {
         this.selectedGrade = this.user.grade || 3;
       }
@@ -1904,20 +1911,48 @@ class App {
     ];
   }
 
+  getCourseArtSvg(courseId, index) {
+    if (courseId === 'english-grammar') {
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 18C10 15 13 13 17 13H31V50H17C13 50 10 48 10 45V18Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><path d="M54 18C54 15 51 13 47 13H33V50H47C51 50 54 48 54 45V18Z" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/><line x1="16" y1="22" x2="27" y2="22" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="28" x2="27" y2="28" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="34" x2="24" y2="34" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><path d="M46 12C40 18 35 28 33 40L39 36C44 30 48 21 46 12Z" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/></svg>`;
+    }
+    if (courseId === 'vedic-maths') {
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 44L32 52L56 44V34L32 42L8 34V44Z" fill="#FDE68A" stroke="#B45309" stroke-width="2"/><text x="32" y="33" text-anchor="middle" font-size="24" font-weight="800" fill="#EA580C" font-family="Georgia, serif">ॐ</text></svg>`;
+    }
+    const shirtColors = ['#2563EB', '#EC4899', '#16A34A', '#F59E0B', '#7C3AED', '#0D9488', '#DB2777', '#DC2626'];
+    const bookColors = ['#3B82F6', '#F43F5E', '#22C55E', '#0284C7', '#8B5CF6', '#10B981', '#0EA5E9', '#EF4444'];
+    const hairColors = ['#1E293B', '#334155', '#0F172A', '#451A03', '#1E293B', '#3F2E21', '#0F172A', '#1E293B'];
+    const shirt = shirtColors[index % shirtColors.length];
+    const book = bookColors[index % bookColors.length];
+    const hair = hairColors[index % hairColors.length];
+    const isGirl = index % 2 === 1;
+    return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      ${isGirl ? `<path d="M18 28C18 17 24 11 32 11C40 11 46 17 46 28V35H18V28Z" fill="${hair}"/>` : `<path d="M19 24C19 15 25 11 32 11C39 11 45 15 45 24Z" fill="${hair}"/>`}
+      <circle cx="32" cy="25" r="10.5" fill="#FDBA74"/>
+      ${!isGirl ? `<path d="M21.5 22C23 15 28 13 33 13C38 13 42 16 42.5 21C38 19 27 19 21.5 22Z" fill="${hair}"/>` : `<path d="M22 21C24 16 30 15 32 15C34 15 40 16 42 21" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round"/>`}
+      <circle cx="28.5" cy="25" r="1.4" fill="#0F172A"/>
+      <circle cx="35.5" cy="25" r="1.4" fill="#0F172A"/>
+      <path d="M29 29.5C30.5 31 33.5 31 35 29.5" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M18 46C18 39 24 36 32 36C40 36 46 39 46 46V52H18V46Z" fill="${shirt}"/>
+      <path d="M16 44L32 48L48 44V55L32 59L16 55V44Z" fill="${book}" stroke="#FFFFFF" stroke-width="1.5"/>
+      <line x1="32" y1="48" x2="32" y2="59" stroke="#FFFFFF" stroke-width="1.5"/>
+    </svg>`;
+  }
+
   renderCoursesGrid() {
     const grid = document.getElementById('th-courses-grid');
     if (!grid) return;
 
     const courses = this.getDashboardCoursesCatalog();
-    grid.innerHTML = courses.map(c => {
+    grid.innerHTML = courses.map((c, idx) => {
       const enrolled = this.isEnrolled(c.id);
       const gradeArg = c.grade !== null ? c.grade : 'null';
       return `
-        <div class="th-flip-card ${enrolled ? 'is-enrolled' : ''}" id="th-card-${c.id}" data-onclick="window.app.handleCourseCardClick('${c.id}', ${gradeArg})">
+        <div class="th-flip-card ${enrolled ? 'is-enrolled' : ''}" id="th-card-${c.id}" tabindex="0" data-onclick="window.app.handleCourseCardClick('${c.id}', ${gradeArg})">
           <div class="th-flip-card-inner">
             <div class="th-flip-front">
               <h3 class="th-card-title">${this.escapeHtml(c.title)}</h3>
-              <div class="th-card-art" aria-hidden="true">${c.icon}</div>
+              <div class="th-card-art" aria-hidden="true">${this.getCourseArtSvg(c.id, idx)}</div>
+              ${!enrolled ? '<div class="th-hover-cue">Tap to view price &rarr;</div>' : ''}
               <div class="th-status-pill ${enrolled ? 'th-status-enrolled' : 'th-status-locked'}">
                 ${enrolled ? '✓ Enrolled' : '✕ Not Enrolled'}
               </div>
@@ -2968,13 +3003,25 @@ class App {
     };
 
     const getSubjectArt = (slug) => {
-      if (slug.includes('math')) return '🔢';
-      if (slug.includes('eng')) return '📖';
-      if (slug.includes('sci')) return '🧪';
-      if (slug.includes('apt')) return '🧩';
-      if (slug.includes('comp')) return '💻';
-      return '📘';
+      if (slug.includes('math')) {
+        return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="12" y="28" font-size="18" font-weight="900" fill="#EF4444" font-family="Arial">1</text><text x="27" y="26" font-size="18" font-weight="900" fill="#22C55E" font-family="Arial">2</text><text x="43" y="28" font-size="18" font-weight="900" fill="#3B82F6" font-family="Arial">3</text><text x="11" y="50" font-size="20" font-weight="900" fill="#8B5CF6" font-family="Arial">+</text><text x="27" y="49" font-size="20" font-weight="900" fill="#F59E0B" font-family="Arial">−</text><text x="43" y="50" font-size="20" font-weight="900" fill="#EC4899" font-family="Arial">÷</text></svg>`;
+      }
+      if (slug.includes('eng')) {
+        return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 16C10 13 13 11 18 11H31V51H18C13 51 10 49 10 46V16Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/><path d="M54 16C54 13 51 11 46 11H33V51H46C51 51 54 49 54 46V16Z" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/><line x1="16" y1="21" x2="26" y2="21" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="28" x2="26" y2="28" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/><line x1="38" y1="21" x2="48" y2="21" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/><line x1="38" y1="28" x2="48" y2="28" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/></svg>`;
+      }
+      if (slug.includes('sci')) {
+        return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 12H28V24L36 44C37 47 35 50 31 50H17C13 50 11 47 12 44L20 24V12Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.2"/><path d="M14 40H34L36 45C36.5 47.5 34.5 50 31 50H17C13.5 50 11.5 47.5 12 45L14 40Z" fill="#3B82F6"/><path d="M40 16H48V28L54 45C55 48 53 50 50 50H38C35 50 33 48 34 45L40 28V16Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/><path d="M36 40H52L54 45C54.5 48 52.5 50 50 50H38C35.5 50 33.5 48 34 45L36 40Z" fill="#22C55E"/></svg>`;
+      }
+      if (slug.includes('apt')) {
+        return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="14" width="36" height="36" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/><circle cx="26" cy="28" r="4" fill="#2563EB"/><circle cx="38" cy="36" r="4" fill="#16A34A"/><path d="M26 36L38 28" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+      }
+      if (slug.includes('comp')) {
+        return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="44" height="30" rx="5" fill="#082347" stroke="#3B82F6" stroke-width="2.2"/><text x="32" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#60A5FA" font-family="monospace">&lt;AI/&gt;</text><path d="M6 48H58L54 53H10L6 48Z" fill="#94A3B8"/></svg>`;
+      }
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/></svg>`;
     };
+
+    const olympiadSvg = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 14H44V28C44 35 38.5 40 32 40C25.5 40 20 35 20 28V14Z" fill="#FBBF24" stroke="#B45309" stroke-width="2"/><path d="M20 18H13C13 26 16 30 20 30" stroke="#B45309" stroke-width="2" fill="none"/><path d="M44 18H51C51 26 48 30 44 30" stroke="#B45309" stroke-width="2" fill="none"/><rect x="29" y="40" width="6" height="8" fill="#D97706"/><rect x="22" y="48" width="20" height="6" rx="2" fill="#082347"/></svg>`;
 
     const subjectCardsHtml = this.subjects.map(s => {
       const isUnderProgress = s.under_progress || (typeof s.question_count === 'number' && s.question_count > 0 && s.question_count < 10);
@@ -2990,7 +3037,7 @@ class App {
 
     const olympiadCardHtml = `
       <div class="th-subject-select-card" data-onclick="window.app.openOlympiadSelectorModal(${grade})">
-        <div class="th-subject-select-icon">🏆</div>
+        <div class="th-subject-select-icon">${olympiadSvg}</div>
         <h3 class="th-subject-select-title">Olympiad</h3>
         <div class="th-subject-select-meta">Mock Exams &amp; Achievers</div>
         <button type="button" class="th-start-learning-btn">Start Learning &rsaquo;</button>
