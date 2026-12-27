@@ -11955,3 +11955,568 @@ body.student-mode .student-app-header {
   background: var(--navy);
   transform: scale(1.25);
 }
+
+/* ============================================================================
+   DISCIPLINED STUDENT DASHBOARD SHELL & 3D FLIP-CARD COURSES GRID
+   ============================================================================ */
+
+.th-app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f1f5f9;
+}
+
+.th-topbar {
+  height: 68px;
+  background: #082347;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-shadow: 0 2px 10px rgba(8, 35, 71, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.th-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.th-mobile-menu-btn {
+  display: none;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.th-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.th-brand-monogram {
+  font-family: Georgia, serif;
+  font-weight: 900;
+  font-size: 1.65rem;
+  font-style: italic;
+  letter-spacing: -1px;
+  color: #fbbf24;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.th-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.th-brand-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.th-brand-title span {
+  color: #fbbf24;
+}
+
+.th-brand-tagline {
+  font-size: 0.72rem;
+  font-style: italic;
+  color: #cbd5e1;
+}
+
+.th-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.th-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  color: #f8fafc;
+}
+
+.th-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.th-logout-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+}
+
+.th-shell-body {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 68px);
+}
+
+.th-sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: #0b2952;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 12px 24px;
+  box-shadow: 2px 0 12px rgba(8, 35, 71, 0.12);
+}
+
+.th-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.th-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+
+.th-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.th-sidebar-link.active {
+  background: #fbbf24;
+  color: #082347;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+}
+
+.th-sidebar-trophy {
+  margin-top: 24px;
+  text-align: center;
+  padding: 16px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.th-sidebar-trophy-icon {
+  font-size: 2.6rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.th-sidebar-trophy-text {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.th-main-workspace {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 28px 40px !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+/* Welcome Banner */
+.th-welcome-banner {
+  background: linear-gradient(120deg, #dbeafe 0%, #eff6ff 55%, #bfdbfe 100%);
+  border: 1.5px solid #bfdbfe;
+  border-radius: 16px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.th-welcome-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 800;
+  color: #082347;
+}
+
+.th-welcome-sub {
+  margin: 4px 0 0;
+  font-size: 0.98rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.th-welcome-art {
+  font-size: 3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Section Bar */
+.th-courses-bar {
+  background: #0b2952;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(8, 35, 71, 0.12);
+}
+
+.th-courses-bar-hint {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+/* 10-Card 3D Flip Grid */
+.th-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.th-flip-card {
+  perspective: 1100px;
+  height: 220px;
+  cursor: pointer;
+}
+
+.th-flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.th-flip-card.is-flipped .th-flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.th-flip-front,
+.th-flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.th-flip-front {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+}
+
+.th-flip-card.is-enrolled .th-flip-front {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+  border: 2.5px solid #16a34a;
+}
+
+.th-flip-card:not(.is-flipped):hover .th-flip-front {
+  box-shadow: 0 12px 24px rgba(8, 35, 71, 0.12);
+}
+
+.th-flip-back {
+  background: linear-gradient(160deg, #082347 0%, #163a6e 100%);
+  color: #ffffff;
+  border: 2px solid #fbbf24;
+  transform: rotateY(180deg);
+  text-align: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.th-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #082347;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.th-card-art {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  border: 1px solid #e2e8f0;
+}
+
+.th-flip-card.is-enrolled .th-card-art {
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.th-status-pill {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+}
+
+.th-status-enrolled {
+  background: #16a34a;
+}
+
+.th-status-locked {
+  background: #dc2626;
+}
+
+.th-back-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #fde68a;
+  margin: 0;
+}
+
+.th-back-price {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.th-back-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.th-back-pay-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: #fbbf24;
+  color: #082347;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.th-back-pay-btn:hover {
+  background: #f59e0b;
+}
+
+.th-back-secondary-row {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.th-back-toc-btn,
+.th-back-close-btn {
+  flex: 1;
+  padding: 5px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.th-back-toc-btn:hover,
+.th-back-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Subject Selection Screen (Mockup Bottom) */
+.th-subjects-topbar {
+  background: linear-gradient(120deg, #dbeafe 0%, #eff6ff 100%);
+  border: 1.5px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.th-subjects-heading {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #082347;
+}
+
+.th-subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.th-subject-select-card {
+  background: #ffffff;
+  border: 1.5px solid #dbeafe;
+  border-radius: 16px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.th-subject-select-card:hover {
+  transform: translateY(-3px);
+  border-color: #2563eb;
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.14);
+}
+
+.th-subject-select-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+.th-subject-select-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #082347;
+}
+
+.th-subject-select-meta {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: -6px;
+}
+
+.th-start-learning-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.th-start-learning-btn:hover {
+  background: #1e40af;
+}
+
+@media (max-width: 1200px) {
+  .th-courses-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .th-subjects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .th-mobile-menu-btn {
+    display: inline-flex;
+  }
+  .th-sidebar {
+    position: fixed;
+    left: -250px;
+    top: 68px;
+    bottom: 0;
+    z-index: 55;
+    transition: left 0.25s ease;
+  }
+  .th-sidebar.is-open {
+    left: 0;
+  }
+  .th-main-workspace {
+    padding: 16px !important;
+  }
+  .th-courses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .th-courses-grid,
+  .th-subjects-grid {
+    grid-template-columns: 1fr;
+  }
+  .th-user-pill {
+    display: none;
+  }
+}

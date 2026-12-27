@@ -14,13 +14,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   
-  <title>Talent Hunt • Classes III–X (CBSE, ICSE & State Boards), English Grammar, Olympiads & Vedic Mathematics</title>
-  <meta name="description" content="Talent Hunt: Comprehensive Learning for Classes III–X (CBSE, ICSE & State Boards), English Grammar Masterclasses, Timed Olympiad Countdown Challenges, and Vedic Mathematics by Abhijit Kumar Misra.">
+  <title>Talent Hunt • Classes III–X , English Grammar, Olympiads & Vedic Mathematics</title>
+  <meta name="description" content="Talent Hunt: Comprehensive Learning for Classes III–X , English Grammar Masterclasses, Timed Olympiad Countdown Challenges, and Vedic Mathematics by Abhijit Kumar Misra.">
   <meta name="author" content="Abhijit Kumar Misra">
 
   <!-- OpenGraph / Social Metadata -->
   <meta property="og:title" content="Talent Hunt • Classes III–X, English Grammar, Olympiads & Vedic Mathematics">
-  <meta property="og:description" content="Master Classes III–X (CBSE, ICSE & State Boards), English Grammar, Olympiads & Vedic Mathematics with Talent Hunt by Abhijit Kumar Misra.">
+  <meta property="og:description" content="Master Classes III–X , English Grammar, Olympiads & Vedic Mathematics with Talent Hunt by Abhijit Kumar Misra.">
   <meta property="og:type" content="website">
 
   <!-- Google Fonts: Fredoka, Nunito, Andika & Outfit -->
@@ -611,7 +611,7 @@
           <span style="font-size: 2.2rem;">🌟</span>
           <h2>Ready to Ignite Your Academic Journey?</h2>
           <p>
-            Step through the single secure gateway to reach Classes III–X (CBSE, ICSE &amp; State Boards), English Grammar, eight Olympiad MCQ tests, and Vedic Mathematics. Registration and login live inside the portal, behind the EULA gate.
+            Step through the single secure gateway to reach Classes III–X , English Grammar, eight Olympiad MCQ tests, and Vedic Mathematics. Registration and login live inside the portal, behind the EULA gate.
           </p>
           <div class="final-cta-actions">
             <button class="btn btn-primary btn-lg" data-onclick="window.app.openLicencePortal(true)">
@@ -1061,7 +1061,7 @@
         <div class="reg-card">
           <div class="reg-title-wrap">
             <h1>Create Your Talent Hunt Account</h1>
-            <p>Join the premier Classes III–X Learning &amp; Olympiad preparation ecosystem (CBSE, ICSE &amp; State Boards)</p>
+            <p>Join the premier Classes III–X Learning &amp; Olympiad preparation ecosystem </p>
           </div>
 
           <!-- User Type Selection (Students / Other) -->
@@ -1961,13 +1961,67 @@
     
 
     <section id="view-student-zone" class="top-view" style="display: none;">
-      <!-- Mockup-style student application header -->
-      
+      <div class="th-app-shell">
+        <!-- Mockup Top Header -->
+        <header class="th-topbar">
+          <div class="th-topbar-left">
+            <button type="button" class="th-mobile-menu-btn" data-onclick="window.app.toggleStudentSidebar()" aria-label="Toggle Menu">☰</button>
+            <div class="th-brand-lockup" data-onclick="window.app.navigateTo('home')">
+              <span class="th-brand-monogram">TH</span>
+              <div class="th-brand-text">
+                <span class="th-brand-title">Talent<span>Hunt</span></span>
+                <span class="th-brand-tagline">Where Everyone Learns to Excel</span>
+              </div>
+            </div>
+          </div>
+          <div class="th-topbar-right">
+            <div class="th-user-pill">
+              <span>👤</span>
+              <span>Welcome, <strong id="cockpit-user-name">Learner</strong></span>
+            </div>
+            <button type="button" class="th-logout-btn" data-onclick="window.app.openLogoutModal()">
+              <span>↪</span> Logout
+            </button>
+          </div>
+        </header>
 
-      <div class="student-zone-wrap dashboard-container">
+        <div class="th-shell-body">
+          <!-- Mockup Left Sidebar -->
+          <aside id="th-sidebar" class="th-sidebar" aria-label="Student Sidebar Navigation">
+            <nav class="th-sidebar-nav">
+              <button type="button" class="th-sidebar-link active" data-th-nav="home" data-onclick="window.app.navigateTo('home')">
+                <span>🏠</span><span>Dashboard</span>
+              </button>
+              <button type="button" class="th-sidebar-link" data-th-nav="subjects" data-onclick="window.app.navigateTo('subjects')">
+                <span>🎓</span><span>My Courses</span>
+              </button>
+              <button type="button" class="th-sidebar-link" data-th-nav="analytics" data-onclick="window.app.navigateTo('analytics')">
+                <span>🏆</span><span>My Progress</span>
+              </button>
+              <button type="button" class="th-sidebar-link" data-th-nav="certificates" data-onclick="window.app.openCertificateHub()">
+                <span>🎖️</span><span>My Certificates</span>
+              </button>
+              <button type="button" class="th-sidebar-link" data-th-nav="library" data-onclick="window.app.openDigitalLibraryView()">
+                <span>📚</span><span>Book Catalog</span>
+              </button>
+              <button type="button" class="th-sidebar-link" data-th-nav="faq" data-onclick="window.app.openContactView()">
+                <span>❓</span><span>Help / FAQ</span>
+              </button>
+              <button type="button" class="th-sidebar-link" data-th-nav="contact" data-onclick="window.app.openContactView()">
+                <span>✉️</span><span>Contact Us</span>
+              </button>
+            </nav>
+
+            <div class="th-sidebar-trophy">
+              <span class="th-sidebar-trophy-icon">🏆</span>
+              <div class="th-sidebar-trophy-text">Learn<br>Practice<br>Excel</div>
+            </div>
+          </aside>
+
+          <div class="student-zone-wrap dashboard-container th-main-workspace">
 
         <!-- ====================================================================
-             STUDENT SUB-VIEW 1: CLEAN FOUR-TILE LEARNING DASHBOARD (2 × 2 GRID)
+             STUDENT SUB-VIEW 1: DISCIPLINED COURSES DASHBOARD
              ==================================================================== -->
         <div id="home-view" class="app-view">
         <div style="display: none;">
@@ -1977,198 +2031,34 @@
           <div id="user-header-level"></div>
           <div id="user-header-stars"></div>
           <div id="user-header-xp"></div>
+          <div id="cockpit-user-avatar"></div>
+          <div id="cockpit-stat-streak">0</div>
+          <div id="cockpit-stat-xp">0</div>
+          <div id="cockpit-stat-stars">0</div>
+          <div id="cockpit-grade-title">Class 3</div>
+          <select id="cockpit-grade-select"></select>
+          <div id="cockpit-enrol-status-banner"></div>
+          <div id="cockpit-subjects-grid"></div>
+          <div id="teaser-body"></div>
         </div>
 
-        <!-- MEMBER COCKPIT (DYNAMIC FOR LOGGED-IN USERS) -->
+        <!-- MEMBER COCKPIT (CLEAN MOCKUP COURSES DASHBOARD) -->
         <div id="member-cockpit-section" class="cockpit-wrap" style="display: none;">
-          <!-- Student Command Bar -->
-          <div class="cockpit-command-bar">
-            <div class="cockpit-user-identity">
-              <div class="cockpit-avatar" id="cockpit-user-avatar">🦁</div>
-              <div class="cockpit-greeting-wrap">
-                <h2 class="cockpit-greeting">Welcome back, <span id="cockpit-user-name">Learner</span>! 🌟</h2>
-                <div class="cockpit-grade-badge">
-                  <label for="cockpit-grade-select" class="cockpit-grade-label">Curriculum Grade:</label>
-                  <select id="cockpit-grade-select" class="cockpit-grade-select" data-onchange="window.app.switchDashboardGrade(this.value)">
-                    <option value="3">Class 3</option>
-                    <option value="4">Class 4</option>
-                    <option value="5">Class 5</option>
-                    <option value="6">Class 6</option>
-                    <option value="7">Class 7</option>
-                    <option value="8">Class 8</option>
-                    <option value="9">Class 9</option>
-                    <option value="10">Class 10</option>
-                  </select>
-                </div>
-              </div>
+          <div class="th-welcome-banner">
+            <div>
+              <h2 class="th-welcome-title">Welcome to TalentHunt, <span id="th-welcome-name">Learner</span>!</h2>
+              <p class="th-welcome-sub">Your Learning Journey Towards Excellence</p>
             </div>
-            <div class="cockpit-stats-cluster">
-              <!-- Animated Circular SVG Daily Goal Ring -->
-              <div class="cockpit-stat-chip cockpit-goal-chip" id="cockpit-goal-chip" title="Today's Practice Target: 10 Questions">
-                <div class="goal-ring-wrapper">
-                  <svg class="goal-ring-svg" viewBox="0 0 36 36">
-                    <circle class="goal-ring-bg" cx="18" cy="18" r="15.5"></circle>
-                    <circle id="cockpit-goal-ring-fill" class="goal-ring-fill" cx="18" cy="18" r="15.5" stroke-dasharray="97.4" stroke-dashoffset="97.4"></circle>
-                  </svg>
-                  <span id="cockpit-goal-ring-icon" class="goal-ring-icon">🎯</span>
-                </div>
-                <div class="goal-text-wrap">
-                  <div class="goal-value-line">
-                    <span id="cockpit-goal-count">0</span><span class="goal-total">/10</span>
-                  </div>
-                  <span class="stat-label">Daily Goal</span>
-                </div>
-              </div>
-              <div class="cockpit-stat-chip" title="Daily Learning Streak">
-                <span class="stat-icon">🔥</span>
-                <span class="stat-value" id="cockpit-stat-streak">0</span>
-                <span class="stat-label">Day Streak</span>
-              </div>
-              <div class="cockpit-stat-chip" title="Experience Points">
-                <span class="stat-icon">⚡</span>
-                <span class="stat-value" id="cockpit-stat-xp">0</span>
-                <span class="stat-label">XP</span>
-              </div>
-              <div class="cockpit-stat-chip" title="Mastery Stars">
-                <span class="stat-icon">⭐</span>
-                <span class="stat-value" id="cockpit-stat-stars">0</span>
-                <span class="stat-label">Stars</span>
-              </div>
-            </div>
+            <div class="th-welcome-art" aria-hidden="true">🎓</div>
           </div>
 
-          <!-- Official Credentials & Evaluation Quick Bar -->
-          <div class="cockpit-credentials-strip">
-            <button type="button" class="cockpit-cred-btn" data-onclick="window.app.openParentReportCard()" title="Generate Official Parent Progress Report Card">
-              <span>📜</span> Parent Report Card
-            </button>
-            <button type="button" class="cockpit-cred-btn" data-onclick="window.app.openCertificateHub()" title="View and Print Official Certificate of Excellence">
-              <span>🎓</span> Certificate of Excellence
-            </button>
+          <div class="th-courses-bar">
+            <span>📖 Your Courses Dashboard</span>
+            <span class="th-courses-bar-hint">Click any course card to view price &amp; enroll, or open enrolled subjects</span>
           </div>
 
-          <!-- Dynamic Action Hub (3 Engagement Cards) -->
-          <div class="cockpit-action-hub">
-            <div class="cockpit-action-card card-resume" data-onclick="window.app.resumeStudentLearning()">
-              <div class="action-card-badge">⚡ Quick Resume</div>
-              <div class="action-card-icon">📖</div>
-              <h3 class="action-card-title">Resume Learning</h3>
-              <p class="action-card-sub" id="cockpit-resume-sub">Continue chapter topics and interactive lessons</p>
-              <button type="button" class="action-card-btn">Continue &rarr;</button>
-            </div>
-
-            <div class="cockpit-action-card card-sprint" data-onclick="window.app.startDailySprint()">
-              <div class="action-card-badge">🎯 10-Q Workout</div>
-              <div class="action-card-icon">⏱️</div>
-              <h3 class="action-card-title">Daily Practice Sprint</h3>
-              <p class="action-card-sub">10 rapid questions across Core Subjects &amp; Logic</p>
-              <button type="button" class="action-card-btn">Start Sprint (10m) &rarr;</button>
-            </div>
-
-            <div class="cockpit-action-card card-olympiad" data-onclick="window.app.enterGradeOlympiadMock()">
-              <div class="action-card-badge">🏆 Official Mock</div>
-              <div class="action-card-icon">🏛️</div>
-              <h3 class="action-card-title">National Olympiad Mock</h3>
-              <p class="action-card-sub" id="cockpit-olympiad-sub">Full 60-Minute Standardized Examination</p>
-              <button type="button" class="action-card-btn">Enter Exam Hall &rarr;</button>
-            </div>
-          </div>
-
-          <!-- Daily 30-Second Brain Teaser & Logic Riddle -->
-          <div id="daily-teaser-card" class="daily-teaser-card">
-            <div class="teaser-header">
-              <div class="teaser-title-wrap">
-                <span class="teaser-icon">💡</span>
-                <div>
-                  <h4 class="teaser-title">Question of the Day &bull; 30-Second Brain Teaser</h4>
-                  <span class="teaser-subtitle">Sharpen your cognitive logic &amp; mental sharpness</span>
-                </div>
-              </div>
-              <div class="teaser-reward-badge" id="teaser-reward-badge">
-                <span>⭐ +15 XP &bull; 1 Star</span>
-              </div>
-            </div>
-            <div class="teaser-body" id="teaser-body">
-              <!-- Dynamically rendered by window.app.renderDailyTeaser() -->
-            </div>
-          </div>
-
-          <!-- Grade Subjects Mastery Grid -->
-          <div id="cockpit-enrol-status-banner"></div>
-          <div class="cockpit-section-heading">
-            <div class="heading-title-wrap">
-              <span class="heading-icon">📚</span>
-              <h3 class="heading-text"><span id="cockpit-grade-title">Class 3</span> Curriculum &amp; Subject Mastery</h3>
-            </div>
-            <span class="heading-hint">Select a subject to practice chapter-wise topics</span>
-          </div>
-          <div id="cockpit-subjects-grid" class="cockpit-subjects-grid">
-            <!-- Dynamic Subject Cards Rendered via JS -->
-          </div>
-
-          <!-- Special Masterclasses Strip -->
-          <div class="cockpit-section-heading" style="margin-top: 2rem;">
-            <div class="heading-title-wrap">
-              <span class="heading-icon">✨</span>
-              <h3 class="heading-text">Specialized Skill Masterclasses</h3>
-            </div>
-            <span class="heading-hint">Master language fluency &amp; lightning mental math</span>
-          </div>
-          <div class="cockpit-masterclasses-grid">
-            <div class="masterclass-card" data-onclick="window.app.navigateTo('grammar')" style="cursor: pointer; position: relative;">
-              <div class="masterclass-icon">📖</div>
-              <div class="masterclass-info">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-                  <h4 style="margin:0;">English Grammar Masterclass</h4>
-                  <span style="font-size:0.68rem; font-weight:700; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:2px 7px; border-radius:999px;">Universal Standalone</span>
-                </div>
-                <p>Dedicated core concept pages independent of school grade levels. Awaiting author resources.</p>
-              </div>
-              <span class="masterclass-arrow">&rarr;</span>
-            </div>
-            <div class="masterclass-card" data-onclick="window.app.navigateTo('vedic')" style="cursor: pointer; position: relative;">
-              <div class="masterclass-icon">🧮</div>
-              <div class="masterclass-info">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-                  <h4 style="margin:0;">Vedic Mathematics &amp; Mental Math</h4>
-                  <span style="font-size:0.68rem; font-weight:700; color:#b45309; background:#fef3c7; border:1px solid #fde68a; padding:2px 7px; border-radius:999px;">Universal Standalone</span>
-                </div>
-                <p>16 sacred ancient sutras for lightning-fast multiplication, squares &amp; arithmetic.</p>
-              </div>
-              <span class="masterclass-arrow">&rarr;</span>
-            </div>
-            <div class="masterclass-card" data-onclick="window.app.navigateTo('famous-tales')" style="cursor: pointer; position: relative; border-color: #fbcfe8;">
-              <div class="masterclass-icon">🌸</div>
-              <div class="masterclass-info">
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-                  <h4 style="margin:0;">Famous Tales</h4>
-                  <span style="font-size:0.68rem; font-weight:700; color:#9d174d; background:#fdf2f8; border:1px solid #fbcfe8; padding:2px 7px; border-radius:999px;">Fables &amp; Apologue</span>
-                  <span style="font-size:0.65rem; font-weight:700; color:#b45309; background:#fef3c7; border:1px solid #fde68a; padding:1px 6px; border-radius:4px;">3-Yr Pass</span>
-                </div>
-                <p>A beautiful collection of fables and Apologue. Classic moral allegories with Google AdSense reader portal.</p>
-              </div>
-              <span class="masterclass-arrow">&rarr;</span>
-            </div>
-          </div>
-
-          <!-- Zone 4: Performance Pulse & Targeted Error Review (Phase 4) -->
-          <div class="cockpit-section-heading" style="margin-top: 2rem;">
-            <div class="heading-title-wrap">
-              <span class="heading-icon">📊</span>
-              <h3 class="heading-text">Performance Pulse &amp; Weak-Spot Recovery</h3>
-            </div>
-            <span class="heading-hint">Targeted review derived from your actual test submissions</span>
-          </div>
-          <div id="cockpit-performance-pulse" class="recovery-drill-card" style="margin-top: 1rem;">
-            <div class="recovery-drill-info">
-              <h4 class="recovery-drill-title" id="cockpit-mistakes-title">🎯 Review Past Missed Questions</h4>
-              <p class="recovery-drill-desc" id="cockpit-mistakes-desc">
-                Loading your performance telemetry...
-              </p>
-            </div>
-            <button type="button" class="btn btn-gold btn-lg" id="cockpit-mistakes-btn" data-onclick="window.app.startMistakesDrill()">
-              🔁 Launch Recovery Drill &rarr;
-            </button>
+          <div id="th-courses-grid" class="th-courses-grid">
+            <!-- Dynamically rendered 10 Flip Cards (Class III–X, English Grammar & Composition, Vedic Mathematics) -->
           </div>
         </div>
 
@@ -3626,17 +3516,14 @@
              STUDENT SUB-VIEW 2: SUBJECTS LIST
              ==================================================================== -->
         <div id="subjects-view" class="app-view" style="display: none;">
-          <div class="dedicated-view-topbar" style="margin-bottom: 20px;">
+          <div class="th-subjects-topbar">
             <button class="btn btn-outline dedicated-back-btn" data-onclick="window.app.navigateTo('home')">
               <span>←</span> Back to Dashboard
             </button>
-            <div id="subjects-view-crumb" class="dedicated-view-crumb">Dashboard / <strong>Class III Curriculum</strong></div>
+            <h2 id="subjects-view-title" class="th-subjects-heading">Class III - Select a Subject</h2>
+            <div id="subjects-view-crumb" class="dedicated-view-crumb">Dashboard / <strong>Class III</strong></div>
           </div>
-          <div class="sz-section-header">
-            <h2 id="subjects-view-title" class="sz-section-title">Class III Curriculum</h2>
-            <p class="sz-section-subtitle">All topics are mapped to current NCERT Joyful Mathematics, Science, English &amp; Reasoning guidelines.</p>
-          </div>
-          <div id="all-subjects-container" class="subjects-grid">
+          <div id="all-subjects-container" class="th-subjects-grid">
             <!-- Dynamically populated -->
           </div>
         </div>
@@ -4139,6 +4026,8 @@
           </div>
         </div>
 
+          </div>
+        </div>
       </div>
     </section>
 
@@ -4161,7 +4050,7 @@
     </p>
     <div class="books-grid">
       <div class="book-card">
-        <span class="book-badge">NCERT Mathematics</span>
+        <span class="book-badge">Mathematics Foundation</span>
         <h3>Joyful Mathematics (Class 3)</h3>
         <p style="color: var(--ink); font-size: 0.95rem; line-height: 1.5;">
           Covers foundational arithmetic, place values up to 9999, fractional parts, geometry &amp; shapes, and real-world measurement.
@@ -4178,7 +4067,7 @@
       </div>
 
       <div class="book-card">
-        <span class="book-badge">NCERT English</span>
+        <span class="book-badge">English Foundation</span>
         <h3>Santoor &amp; Marigold (Class 3)</h3>
         <p style="color: var(--ink); font-size: 0.95rem; line-height: 1.5;">
           Fosters vocabulary acquisition, reading comprehension, parts of speech (nouns, verbs, adjectives), and creative communication.

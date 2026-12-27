@@ -1816,6 +1816,11 @@ class App {
     }
   }
 
+  toggleStudentSidebar() {
+    const sb = document.getElementById('th-sidebar');
+    if (sb) sb.classList.toggle('is-open');
+  }
+
   updateStudentHeaderActive(view) {
     const practiceViews = ['classes', 'grammar', 'famous-tales', 'olympiads-hub', 'vedic', 'vedic-maths', 'subjects', 'subject-detail', 'lesson', 'practice', 'olympiad-room', 'results'];
     document.querySelectorAll('.student-app-nav-link').forEach(btn => {
@@ -1824,6 +1829,17 @@ class App {
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-current', isActive ? 'page' : 'false');
     });
+
+    // Update Mockup Sidebar Active State
+    const sidebarKey = practiceViews.includes(view) && view !== 'home'
+      ? 'subjects'
+      : (view === 'analytics' || view === 'leaderboard' ? 'analytics' : view);
+    document.querySelectorAll('.th-sidebar-link').forEach(btn => {
+      const key = btn.getAttribute('data-th-nav');
+      btn.classList.toggle('active', key === sidebarKey);
+    });
+    const sb = document.getElementById('th-sidebar');
+    if (sb) sb.classList.remove('is-open');
   }
 
   // ========================================================================
@@ -1856,39 +1872,172 @@ class App {
       if (memberCockpit) memberCockpit.style.display = 'block';
       if (visitorLanding) visitorLanding.style.display = 'none';
 
-      const avatarObj = AVATARS.find(a => a.id === (this.user.avatar || 'lion')) || AVATARS[0];
-      const avatarEl = document.getElementById('cockpit-user-avatar');
-      if (avatarEl) avatarEl.textContent = avatarObj.emoji;
-
+      const displayName = this.user.display_name || this.user.username || 'Learner';
       const nameEl = document.getElementById('cockpit-user-name');
-      if (nameEl) nameEl.textContent = this.user.display_name || this.user.username || 'Learner';
-
-      const streakEl = document.getElementById('cockpit-stat-streak');
-      if (streakEl) streakEl.textContent = this.user.streak_days || 0;
-
-      const xpEl = document.getElementById('cockpit-stat-xp');
-      if (xpEl) xpEl.textContent = this.user.xp || 0;
-
-      const starsEl = document.getElementById('cockpit-stat-stars');
-      if (starsEl) starsEl.textContent = this.user.stars || 0;
+      if (nameEl) nameEl.textContent = displayName;
+      const welcomeNameEl = document.getElementById('th-welcome-name');
+      if (welcomeNameEl) welcomeNameEl.textContent = displayName;
 
       if (!this.selectedGrade) {
         this.selectedGrade = this.user.grade || 3;
       }
 
-      const gradeSelect = document.getElementById('cockpit-grade-select');
-      if (gradeSelect) gradeSelect.value = String(this.selectedGrade);
-
-      const gradeTitle = document.getElementById('cockpit-grade-title');
-      if (gradeTitle) gradeTitle.textContent = `Class ${this.selectedGrade}`;
-
-      await this.loadCockpitSubjects(this.selectedGrade);
-      this.updateDailyGoalRing();
-      this.renderDailyTeaser();
-      this.init3DCardTilt();
+      this.renderCoursesGrid();
     } else {
       if (memberCockpit) memberCockpit.style.display = 'none';
       if (visitorLanding) visitorLanding.style.display = 'block';
+    }
+  }
+
+  getDashboardCoursesCatalog() {
+    return [
+      { id: 'class-3', grade: 3, title: 'Class III', icon: '👦', price: 249 },
+      { id: 'class-4', grade: 4, title: 'Class IV', icon: '👧', price: 249 },
+      { id: 'class-5', grade: 5, title: 'Class V', icon: '🧑‍🎓', price: 249 },
+      { id: 'class-6', grade: 6, title: 'Class VI', icon: '👦', price: 299 },
+      { id: 'class-7', grade: 7, title: 'Class VII', icon: '👧', price: 299 },
+      { id: 'class-8', grade: 8, title: 'Class VIII', icon: '🤓', price: 299 },
+      { id: 'class-9', grade: 9, title: 'Class IX', icon: '👩‍🎓', price: 349 },
+      { id: 'class-10', grade: 10, title: 'Class X', icon: '👨‍🎓', price: 349 },
+      { id: 'english-grammar', grade: null, title: 'English Grammar & Composition', icon: '🪶', price: 199 },
+      { id: 'vedic-maths', grade: null, title: 'Vedic Mathematics', icon: '🕉️', price: 199 }
+    ];
+  }
+
+  renderCoursesGrid() {
+    const grid = document.getElementById('th-courses-grid');
+    if (!grid) return;
+
+    const courses = this.getDashboardCoursesCatalog();
+    grid.innerHTML = courses.map(c => {
+      const enrolled = this.isEnrolled(c.id);
+      const gradeArg = c.grade !== null ? c.grade : 'null';
+      return `
+        <div class="th-flip-card ${enrolled ? 'is-enrolled' : ''}" id="th-card-${c.id}" data-onclick="window.app.handleCourseCardClick('${c.id}', ${gradeArg})">
+          <div class="th-flip-card-inner">
+            <div class="th-flip-front">
+              <h3 class="th-card-title">${this.escapeHtml(c.title)}</h3>
+              <div class="th-card-art" aria-hidden="true">${c.icon}</div>
+              <div class="th-status-pill ${enrolled ? 'th-status-enrolled' : 'th-status-locked'}">
+                ${enrolled ? '✓ Enrolled' : '✕ Not Enrolled'}
+              </div>
+            </div>
+            <div class="th-flip-back">
+              <h4 class="th-back-title">${this.escapeHtml(c.title)}</h4>
+              <div class="th-back-price">₹${c.price}</div>
+              <div class="th-back-actions">
+                <button type="button" class="th-back-pay-btn" data-onclick="event.stopPropagation(); window.app.payAndEnrollCourse('${c.id}', ${gradeArg})">
+                  💳 Pay &amp; Enroll
+                </button>
+                <div class="th-back-secondary-row">
+                  <button type="button" class="th-back-toc-btn" data-onclick="event.stopPropagation(); window.app.previewCourseTOC('${c.id}', ${gradeArg})">
+                    📋 Contents
+                  </button>
+                  <button type="button" class="th-back-close-btn" data-onclick="event.stopPropagation(); window.app.flipCourseCard('${c.id}', false)">
+                    ↩ Back
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  flipCourseCard(courseId, forceState) {
+    const card = document.getElementById(`th-card-${courseId}`);
+    if (!card) return;
+    if (typeof forceState === 'boolean') {
+      card.classList.toggle('is-flipped', forceState);
+    } else {
+      card.classList.toggle('is-flipped');
+    }
+  }
+
+  handleCourseCardClick(courseId, grade) {
+    if (this.isEnrolled(courseId)) {
+      this.openEnrolledCourse(courseId, grade);
+      return;
+    }
+    // Flip non-enrolled card to reveal price & Razorpay payment button
+    document.querySelectorAll('.th-flip-card.is-flipped').forEach(el => {
+      if (el.id !== `th-card-${courseId}`) el.classList.remove('is-flipped');
+    });
+    this.flipCourseCard(courseId);
+  }
+
+  openEnrolledCourse(courseId, grade) {
+    if (courseId === 'english-grammar') {
+      this.navigateTo('grammar');
+      return;
+    }
+    if (courseId === 'vedic-maths') {
+      this.navigateTo('vedic-maths');
+      return;
+    }
+    if (grade) {
+      this.selectedGrade = parseInt(grade, 10);
+    }
+    this.navigateTo('subjects');
+  }
+
+  previewCourseTOC(courseId, grade) {
+    if (courseId === 'english-grammar') {
+      this.navigateTo('grammar');
+      return;
+    }
+    if (courseId === 'vedic-maths') {
+      this.navigateTo('vedic-maths');
+      return;
+    }
+    if (grade) {
+      this.selectedGrade = parseInt(grade, 10);
+    }
+    this.navigateTo('subjects');
+  }
+
+  async payAndEnrollCourse(courseId, grade) {
+    try {
+      const order = await window.api.createUnlockOrder('course', courseId, grade || this.selectedGrade);
+
+      const finalizeCourseUnlock = async (payResp = {}) => {
+        const res = await window.api.verifyUnlock({
+          razorpay_order_id: order.order_id,
+          razorpay_payment_id: payResp.razorpay_payment_id,
+          razorpay_signature: payResp.razorpay_signature
+        });
+        if (res && res.enrolments) {
+          this.userEnrolments = new Set(res.enrolments);
+        } else {
+          this.userEnrolments.add(courseId);
+        }
+        this.updateGradeSwitcherOptions();
+        this.renderCoursesGrid();
+        if (window.soundFX) window.soundFX.playFanfare();
+        alert(`🎉 Payment verified (₹${order.amount_inr})! ${order.label} is now Enrolled.`);
+      };
+
+      if (order.mode === 'live' && typeof window.Razorpay === 'function' && order.key_id) {
+        const rzp = new window.Razorpay({
+          key: order.key_id,
+          amount: order.amount_paise,
+          currency: order.currency,
+          name: 'Talent Hunt',
+          description: order.label,
+          order_id: order.order_id,
+          handler: async (response) => {
+            await finalizeCourseUnlock(response);
+          }
+        });
+        rzp.open();
+      } else {
+        const ok = window.confirm(`Sandbox Checkout:\nUnlock ${order.label} for ₹${order.amount_inr}?`);
+        if (!ok) return;
+        await finalizeCourseUnlock({});
+      }
+    } catch (err) {
+      alert(err.message || 'Failed to complete Razorpay enrolment. Please try again.');
     }
   }
 
@@ -2075,6 +2224,10 @@ class App {
         this.updateGradeSwitcherOptions();
         if (this.studentSubView === 'famous-tales') {
           this.renderFamousTales();
+        }
+        this.renderCoursesGrid();
+        if (this.studentSubView === 'subject-detail' && this.activeSubject?.id) {
+          this.renderSubjectDetail(this.activeSubject.id);
         }
         await this.loadCockpitSubjects(this.selectedGrade);
 
@@ -2784,7 +2937,7 @@ class App {
     }
   }
 
-  renderSubjectsView() {
+  async renderSubjectsView() {
     const container = document.getElementById('all-subjects-container');
     if (!container) return;
 
@@ -2793,36 +2946,58 @@ class App {
     const roman = romanGrades[grade] || grade;
 
     const crumbEl = document.getElementById('subjects-view-crumb');
-    if (crumbEl) crumbEl.innerHTML = `Dashboard / <strong>Class ${roman} Curriculum</strong>`;
+    if (crumbEl) crumbEl.innerHTML = `Dashboard / <strong>Class ${roman}</strong>`;
     const titleEl = document.getElementById('subjects-view-title');
-    if (titleEl) titleEl.textContent = `Class ${roman} Curriculum`;
+    if (titleEl) titleEl.textContent = `Class ${roman} - Select a Subject`;
+
+    container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:#64748b;">Loading subjects...</div>';
+
+    try {
+      const data = await window.api.getSubjects(grade);
+      this.subjects = data.subjects || [];
+    } catch (e) {
+      console.error('Failed to load subjects for grade', grade, e);
+    }
 
     const cleanTitle = (name) => {
       if (!name) return '';
       return name
         .replace(/^Class \d+\s+/i, '')
-        .replace(/^Class [IVX]+\s+/i, '');
+        .replace(/^Class [IVX]+\s+/i, '')
+        .replace(/^Mathematics$/i, 'Maths');
     };
 
-    container.innerHTML = this.subjects.map(s => {
+    const getSubjectArt = (slug) => {
+      if (slug.includes('math')) return '🔢';
+      if (slug.includes('eng')) return '📖';
+      if (slug.includes('sci')) return '🧪';
+      if (slug.includes('apt')) return '🧩';
+      if (slug.includes('comp')) return '💻';
+      return '📘';
+    };
+
+    const subjectCardsHtml = this.subjects.map(s => {
       const isUnderProgress = s.under_progress || (typeof s.question_count === 'number' && s.question_count > 0 && s.question_count < 10);
       return `
-      <div class="subject-card ${s.slug === 'mathematics' ? 'subject-card-math' : (s.slug === 'english' ? 'subject-card-english' : (s.slug.includes('science') ? 'subject-card-science' : 'subject-card-aptitude'))}" data-onclick="window.app.navigateTo('subject-detail', { subjectId: '${s.id}' })">
-        <div class="subject-card-header">
-          <div class="subject-icon-box">${s.icon}</div>
-          <div>
-            <div class="subject-tag">Grade ${grade} Curriculum ${isUnderProgress ? '<span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:0.7rem;font-weight:700;border:1px solid #f59e0b;">🚧 Under Progress</span>' : ''}</div>
-            <h3 class="subject-title">${cleanTitle(s.name)}</h3>
-          </div>
-        </div>
-        <p class="subject-desc">${isUnderProgress ? 'Initial chapters are live; additional curriculum topics &amp; practice sets are currently under progress.' : s.description}</p>
-        <div class="subject-meta">
-          <span>${isUnderProgress ? `${s.question_count} Starter Qs • Under Progress` : `${s.topic_count} Core Chapters`}</span>
-          <button class="btn btn-primary btn-sm">Open Chapters &rarr;</button>
-        </div>
+      <div class="th-subject-select-card" data-onclick="window.app.navigateTo('subject-detail', { subjectId: '${s.id}' })">
+        <div class="th-subject-select-icon">${getSubjectArt(s.slug || s.id)}</div>
+        <h3 class="th-subject-select-title">${this.escapeHtml(cleanTitle(s.name))}</h3>
+        <div class="th-subject-select-meta">${isUnderProgress ? '🚧 Under Progress' : `${s.topic_count} Chapters • ${s.question_count} Qs`}</div>
+        <button type="button" class="th-start-learning-btn">Start Learning &rsaquo;</button>
       </div>
     `;
     }).join('');
+
+    const olympiadCardHtml = `
+      <div class="th-subject-select-card" data-onclick="window.app.openOlympiadSelectorModal(${grade})">
+        <div class="th-subject-select-icon">🏆</div>
+        <h3 class="th-subject-select-title">Olympiad</h3>
+        <div class="th-subject-select-meta">Mock Exams &amp; Achievers</div>
+        <button type="button" class="th-start-learning-btn">Start Learning &rsaquo;</button>
+      </div>
+    `;
+
+    container.innerHTML = subjectCardsHtml + olympiadCardHtml;
   }
 
   async renderSubjectDetail(subjectId) {
@@ -2889,18 +3064,19 @@ class App {
       const units = data.units || [];
       const courseId = this.resolveCourseIdFromSubject(subject.id);
       const isEnr = this.isEnrolled(courseId) || this.isEnrolled(subject.id);
+      const topicPrice = subject.grade >= 9 ? 49 : (subject.grade >= 6 ? 39 : 29);
 
       const lockedTeaserBanner = !isEnr ? `
         <div style="background: linear-gradient(135deg, #fffdf7, #fef3c7); border: 1.5px solid #f59e0b; border-radius: 14px; padding: 16px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
           <div style="display: flex; align-items: center; gap: 12px;">
             <span style="font-size: 1.6rem;">🔒</span>
             <div>
-              <strong style="color: var(--navy); font-size: 0.95rem;">Curriculum Preview Mode</strong>
-              <p style="margin: 2px 0 0; color: #78350f; font-size: 0.85rem;">You are exploring the chapter syllabus. Practice question sets and audio lectures are locked for enrolled learners.</p>
+              <strong style="color: var(--navy); font-size: 0.95rem;">Table of Contents Preview</strong>
+              <p style="margin: 2px 0 0; color: #78350f; font-size: 0.85rem;">You can view the chapter list below. Buy individual chapters (₹${topicPrice} each) or enroll in the full class to unlock everything.</p>
             </div>
           </div>
           <button class="btn btn-gold btn-sm" data-onclick="window.app.showEnrolModal('${courseId}')" style="font-weight: 700; white-space: nowrap;">
-            🔓 Enrol &amp; Unlock All Units &rarr;
+            🔓 Enrol &amp; Unlock Full Class &rarr;
           </button>
         </div>
       ` : '';
@@ -2920,29 +3096,44 @@ class App {
                   </div>
                   <div class="unit-header-actions">
                     <span class="unit-q-badge">${u.question_count} Questions</span>
-                    <div class="unit-difficulty-picker">
-                      <button class="diff-pill-btn diff-pill-easy" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'easy')" title="Foundation level drill (Easy)">🟢 Easy</button>
-                      <button class="diff-pill-btn diff-pill-medium" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'medium')" title="Standard Curriculum drill (Medium)">🟡 Medium</button>
-                      <button class="diff-pill-btn diff-pill-hard" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'hard')" title="Olympiad HOTS drill (Hard)">🔴 Hard</button>
-                    </div>
-                    <button class="btn btn-gold btn-sm" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}')" title="Tier 1: Quick untimed Topic Practice Drill">
-                      🎯 Drill
-                    </button>
-                    <button class="btn btn-primary btn-sm" data-onclick="window.app.startUnitMasteryTest('${u.id}', '${subject.id}')" title="Tier 2: Chapter Mastery Test (25 Qs • 30 Min)">
-                      ⏱️ Mastery (25 Qs)
-                    </button>
+                    ${isEnr ? `
+                      <div class="unit-difficulty-picker">
+                        <button class="diff-pill-btn diff-pill-easy" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'easy')" title="Foundation level drill (Easy)">🟢 Easy</button>
+                        <button class="diff-pill-btn diff-pill-medium" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'medium')" title="Standard Curriculum drill (Medium)">🟡 Medium</button>
+                        <button class="diff-pill-btn diff-pill-hard" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}', 'hard')" title="Olympiad HOTS drill (Hard)">🔴 Hard</button>
+                      </div>
+                      <button class="btn btn-gold btn-sm" data-onclick="window.app.startUnitPractice('${u.id}', '${subject.id}')" title="Tier 1: Quick untimed Topic Practice Drill">
+                        🎯 Drill
+                      </button>
+                      <button class="btn btn-primary btn-sm" data-onclick="window.app.startUnitMasteryTest('${u.id}', '${subject.id}')" title="Tier 2: Chapter Mastery Test (25 Qs • 30 Min)">
+                        ⏱️ Mastery (25 Qs)
+                      </button>
+                    ` : `
+                      <button class="btn btn-gold btn-sm" data-onclick="window.app.showEnrolModal('${courseId}')">
+                        🔒 Unlock Class
+                      </button>
+                    `}
                   </div>
                 </div>
                 ${u.sections && u.sections.length > 0 ? `
                   <div class="unit-subtopics-list">
-                    ${u.sections.map(sec => `
+                    ${u.sections.map(sec => {
+                      const secUnlocked = isEnr || this.isEnrolled(sec.id);
+                      return `
                       <div class="subtopic-pill">
                         <span class="subtopic-name" title="${this.escapeHtml(sec.title)}">📘 ${this.escapeHtml(sec.title)}</span>
-                        <button class="subtopic-btn" data-onclick="window.app.navigateTo('practice', { topicId: '${sec.id}', subjectId: '${subject.id}' })">
-                          ${sec.count} Qs &rarr;
-                        </button>
+                        ${secUnlocked ? `
+                          <button class="subtopic-btn" data-onclick="window.app.navigateTo('practice', { topicId: '${sec.id}', subjectId: '${subject.id}' })">
+                            ${sec.count} Qs &rarr;
+                          </button>
+                        ` : `
+                          <button class="subtopic-btn" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;" data-onclick="window.app.showEnrolModal({ item_type: 'topic', item_id: '${sec.id}', subject_id: '${subject.id}', grade: ${subject.grade || 3}, topic_price_inr: ${topicPrice} })">
+                            🔒 Buy Chapter (₹${topicPrice})
+                          </button>
+                        `}
                       </div>
-                    `).join('')}
+                    `;
+                    }).join('')}
                   </div>
                 ` : ''}
               </div>
@@ -5565,7 +5756,7 @@ class App {
         english: {
           name: 'English',
           icon: '📖',
-          chapters: ['CBSE Prose Reading & Detailed Inference', 'Kinds of Sentences (Declarative, Interrogative)', 'Nouns: Gender & Possessive Forms', 'Simple Present, Past & Future Tenses', 'Articles: A, An, The & Omission Rules', 'Informal Letters & Paragraph Writing']
+          chapters: ['Prose Reading & Detailed Inference', 'Kinds of Sentences (Declarative, Interrogative)', 'Nouns: Gender & Possessive Forms', 'Simple Present, Past & Future Tenses', 'Articles: A, An, The & Omission Rules', 'Informal Letters & Paragraph Writing']
         }
       },
       5: {
@@ -5616,7 +5807,7 @@ class App {
         english: {
           name: 'English',
           icon: '📖',
-          chapters: ['Honeycomb Core CBSE Prose & Thematic Poetry', 'An Alien Hand Supplementary Reader Narratives', 'Direct & Indirect Reported Speech', 'Phrasal Verbs & Idiomatic Collocations', 'Clauses (Noun, Adjective, Adverbial Clauses)', 'Determiners & Quantifiers', 'Formal Letters to Editor & Article Construction']
+          chapters: ['Honeycomb Core Prose & Thematic Poetry', 'An Alien Hand Supplementary Reader Narratives', 'Direct & Indirect Reported Speech', 'Phrasal Verbs & Idiomatic Collocations', 'Clauses (Noun, Adjective, Adverbial Clauses)', 'Determiners & Quantifiers', 'Formal Letters to Editor & Article Construction']
         }
       },
       8: {
@@ -5775,7 +5966,7 @@ class App {
         badge: 'Module 1 · Foundations',
         icon: '🔤',
         subtitle: 'The 8 Fundamental Building Blocks of English Syntax & Grammar',
-        curriculumPlan: 'Covers identification, classification, usage rules, and common grammatical traps for all 8 parts of speech across CBSE Standards 3–10 and Olympiads.',
+        curriculumPlan: 'Covers identification, classification, usage rules, and common grammatical traps for all 8 parts of speech across Standards 3–10 and Olympiads.',
         subtopics: [
           {
             name: '1. Nouns: Types, Countability & Number Rules',
@@ -6008,7 +6199,7 @@ class App {
           {
             name: '4. Essential Idioms & Proverbs',
             rule: 'An idiom is a phrase where the figurative meaning cannot be understood from the literal words. Essential idioms for exams:\n• Burn the midnight oil = study or work late into the night\n• Spill the beans = reveal a secret prematurely\n• Bite the bullet = face a difficult situation with courage\n• Barking up the wrong tree = pursuing a mistaken line of thought\n• Cut corners = do something poorly to save time or money',
-            examples: '• She burned the midnight oil to prepare for her final CBSE board exam.',
+            examples: '• She burned the midnight oil to prepare for her final board exam.',
             trap: '⚠️ Common Trap: Misremembering the exact wording of idioms. E.g., it is "a blessing in disguise" (not "a blessing in surprise").'
           },
           {
@@ -6075,7 +6266,7 @@ class App {
         badge: 'Module 4 · Composition',
         icon: '✍️',
         subtitle: 'Reported Speech, Punctuation Mechanics, Synthesis & Formal Composition',
-        curriculumPlan: 'Focuses on direct and indirect speech transformations, punctuation mechanics, sentence synthesis, analytical paragraph writing, and CBSE formal letter formats.',
+        curriculumPlan: 'Focuses on direct and indirect speech transformations, punctuation mechanics, sentence synthesis, analytical paragraph writing, and formal letter formats.',
         subtopics: [
           {
             name: '1. Direct to Indirect (Reported) Speech',
@@ -6096,10 +6287,10 @@ class App {
             trap: '⚠️ Common Trap: Dangling Participles! "Walking in the garden, a snake bit him" implies the snake was walking in the garden! Correct: "While he was walking in the garden, a snake bit him."'
           },
           {
-            name: '4. CBSE Formal Letter & Email Format',
-            rule: 'The standardized CBSE format for formal letters (Letter to Editor, Complaint, Inquiry):\n1. Sender\'s Address (Top Left)\n2. Date (e.g., 10 November 2026)\n3. Receiver\'s Designation and Address (e.g., The Editor, The Times of India)\n4. Subject (Concise, underlined or bold, highlighting the core grievance/topic)\n5. Salutation (Sir / Madam)\n6. Body in 3 Paragraphs: Paragraph 1 (Introduction & purpose), Paragraph 2 (Detailed causes & impact), Paragraph 3 (Appeal/remedial action)\n7. Complimentary Close (Yours sincerely / Yours faithfully)\n8. Sender\'s Full Name & Designation.',
+            name: '4. Formal Letter & Email Format',
+            rule: 'The standardized format for formal letters (Letter to Editor, Complaint, Inquiry):\n1. Sender\'s Address (Top Left)\n2. Date (e.g., 10 November 2026)\n3. Receiver\'s Designation and Address (e.g., The Editor, The Times of India)\n4. Subject (Concise, underlined or bold, highlighting the core grievance/topic)\n5. Salutation (Sir / Madam)\n6. Body in 3 Paragraphs: Paragraph 1 (Introduction & purpose), Paragraph 2 (Detailed causes & impact), Paragraph 3 (Appeal/remedial action)\n7. Complimentary Close (Yours sincerely / Yours faithfully)\n8. Sender\'s Full Name & Designation.',
             examples: '• Closing: "Yours sincerely" (never write "Your\'s" with an apostrophe!).',
-            trap: '⚠️ Common Trap: Writing "Your\'s faithfully" or "Your\'s sincerely" with an apostrophe is a major mark-deduction penalty in CBSE board exams! Possessive pronouns never take an apostrophe.'
+            trap: '⚠️ Common Trap: Writing "Your\'s faithfully" or "Your\'s sincerely" with an apostrophe is a major mark-deduction penalty in board exams! Possessive pronouns never take an apostrophe.'
           },
           {
             name: '5. Analytical Paragraph & Argumentative Writing',
@@ -6171,7 +6362,7 @@ class App {
             explanation: 'Two independent clauses can be joined either with a semicolon or with a semicolon followed by a conjunctive adverb ("consequently") and a comma.'
           },
           {
-            q: 'In a formal CBSE letter, what is the grammatically correct complimentary subscription?',
+            q: 'In a formal letter, what is the grammatically correct complimentary subscription?',
             options: [
               'Your\'s sincerely,',
               'Yours\' sincerely,',
