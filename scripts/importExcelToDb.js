@@ -46,10 +46,10 @@ ALL_SUBJECTS.push({
 ALL_SUBJECTS.push({
   id: 'computer-class10',
   slug: 'computer-class10',
-  name: 'Class 10 Computer Applications',
+  name: 'Class 10 Computer Application & Artificial Intelligence',
   icon: '💻',
   color: '#0284C7',
-  description: 'Computer Applications, Information Technology & Networking curriculum for Class 10.',
+  description: 'Computer Application, Computer Operation & Artificial Intelligence curriculum for Class 10.',
   grade: 10
 });
 

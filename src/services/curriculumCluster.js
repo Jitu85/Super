@@ -215,13 +215,23 @@ const CBSE_UNIT_TEMPLATES = {
 
   computer: [
     {
-      unit_key: 'computer_applications',
+      unit_key: 'computer_operation',
       unit_num: 1,
-      title: 'Unit 1: Computer Applications & Digital Foundations (Under Progress)',
+      title: 'Unit 1: Computer Operation & Applications',
       icon: '💻',
-      description: 'Internet fundamentals, HTML/web basics, networking, and cyber safety. Additional chapters are currently under progress.',
+      description: 'Computer operations, hardware, software, internet fundamentals, and digital applications.',
       matchKeywords: [
-        'computer', 'html', 'python', 'network', 'cyber', 'database', 'sql', 'internet', 'web', 'ict'
+        'computer operation', 'computer', 'html', 'network', 'cyber', 'database', 'sql', 'internet', 'web', 'ict'
+      ]
+    },
+    {
+      unit_key: 'artificial_intelligence',
+      unit_num: 2,
+      title: 'Unit 2: Artificial Intelligence',
+      icon: '🤖',
+      description: 'Foundations of Artificial Intelligence, machine learning concepts, data, and real-world AI applications.',
+      matchKeywords: [
+        'artificial intelligence', 'ai', 'machine learning', 'neural', 'nlp', 'deep learning', 'python'
       ]
     }
   ]

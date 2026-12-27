@@ -59042,5 +59042,2905 @@
     "hint": "Review the fundamental rules and concepts of Computation Operations.",
     "has_image": true,
     "image_filename": "2036.svg"
+  },
+  {
+    "id": "q-master-2037",
+    "q_no": 2037,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "In the AI–ML–DL relationship, what is the role of Artificial Neural Networks (ANNs) and frameworks?",
+    "raw_text": "In the AI–ML–DL relationship, what is the role of Artificial Neural Networks (ANNs) and frameworks?",
+    "options": [
+      "ANNs copy spreadsheets; frameworks hide all metrics",
+      "ANNs are inspired by the human brain/nervous system; frameworks provide shared structure and best practices",
+      "ML is a subset of DL",
+      "ANNs work best only on tiny unlabelled tables"
+    ],
+    "raw_options": [
+      "ANNs copy spreadsheets; frameworks hide all metrics",
+      "ANNs are inspired by the human brain/nervous system; frameworks provide shared structure and best practices",
+      "ML is a subset of DL",
+      "ANNs work best only on tiny unlabelled tables"
+    ],
+    "correct_answer": "ANNs are inspired by the human brain/nervous system; frameworks provide shared structure and best practices",
+    "explanation": "ANNs are modeled on the human brain, and frameworks provide structured best practices.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2038",
+    "q_no": 2038,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "Which best describes Artificial Intelligence vs. a merely automated “smart” appliance?",
+    "raw_text": "Which best describes Artificial Intelligence vs. a merely automated “smart” appliance?",
+    "options": [
+      "Any appliance with a timer is AI",
+      "AI mimics human traits like learning and reasoning; a basic alarm clock or fixed-cycle washer is not AI- enabled",
+      "AI cannot learn from data",
+      "Smart devices never use sensors"
+    ],
+    "raw_options": [
+      "Any appliance with a timer is AI",
+      "AI mimics human traits like learning and reasoning; a basic alarm clock or fixed-cycle washer is not AI- enabled",
+      "AI cannot learn from data",
+      "Smart devices never use sensors"
+    ],
+    "correct_answer": "AI mimics human traits like learning and reasoning; a basic alarm clock or fixed-cycle washer is not AI- enabled",
+    "explanation": "AI learns and reasons from data, unlike basic timers or fixed-cycle appliances.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2039",
+    "q_no": 2039,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which HTML tag and attributes correctly embed SamsMusic.mp3 so that it autoplays on load with visible Play, Pause, and Volume controls?",
+    "raw_text": "Which HTML tag and attributes correctly embed SamsMusic.mp3 so that it autoplays on load with visible Play, Pause, and Volume controls?",
+    "options": [
+      "<audio src=\"SamsMusic.mp3\" autoplay controls>",
+      "<music file=\"SamsMusic.mp3\" play=\"auto\" bar=\"true\">",
+      "<embed src=\"SamsMusic.mp3\" loop=\"false\" hidden=\"true\">",
+      "<sound url=\"SamsMusic.mp3\" start=\"true\">"
+    ],
+    "raw_options": [
+      "<audio src=\"SamsMusic.mp3\" autoplay controls>",
+      "<music file=\"SamsMusic.mp3\" play=\"auto\" bar=\"true\">",
+      "<embed src=\"SamsMusic.mp3\" loop=\"false\" hidden=\"true\">",
+      "<sound url=\"SamsMusic.mp3\" start=\"true\">"
+    ],
+    "correct_answer": "<audio src=\"SamsMusic.mp3\" autoplay controls>",
+    "explanation": "The <audio> tag with autoplay and controls plays audio automatically with visible player controls.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2040",
+    "q_no": 2040,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "For the EV battery confusion matrix (TP=590, FP=20, FN=10, TN=80, total 700), what are FP and Precision?",
+    "raw_text": "For the EV battery confusion matrix (TP=590, FP=20, FN=10, TN=80, total 700), what are FP and Precision?",
+    "options": [
+      "FP=10, Precision 0.50",
+      "FP=20, Precision ≈ 0.967 (590/610)",
+      "FP=80, Precision 0.85",
+      "FP=590, Precision 0.98 53)"
+    ],
+    "raw_options": [
+      "FP=10, Precision 0.50",
+      "FP=20, Precision ≈ 0.967 (590/610)",
+      "FP=80, Precision 0.85",
+      "FP=590, Precision 0.98 53)"
+    ],
+    "correct_answer": "FP=20, Precision ≈ 0.967 (590/610)",
+    "explanation": "FP is 20 and Precision = 590/(590+20) ≈ 0.967.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2041",
+    "q_no": 2041,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which is NOT a valid attribute of the HTML <font> tag?",
+    "raw_text": "Which is NOT a valid attribute of the HTML <font> tag?",
+    "options": [
+      "face",
+      "size",
+      "color",
+      "type"
+    ],
+    "raw_options": [
+      "face",
+      "size",
+      "color",
+      "type"
+    ],
+    "correct_answer": "type",
+    "explanation": "HTML <font> supports face, size, and color, but not type.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2042",
+    "q_no": 2042,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "Which statement about overfitting and train-test split is TRUE?",
+    "raw_text": "Which statement about overfitting and train-test split is TRUE?",
+    "options": [
+      "Overfitting performs poorly on training data and well on unseen test data",
+      "Train-test split estimates generalization on new data; overfitting memorizes training data and fails on test data",
+      "Overfitting is recommended for final evaluation",
+      "Splitting data reduces model reliability"
+    ],
+    "raw_options": [
+      "Overfitting performs poorly on training data and well on unseen test data",
+      "Train-test split estimates generalization on new data; overfitting memorizes training data and fails on test data",
+      "Overfitting is recommended for final evaluation",
+      "Splitting data reduces model reliability"
+    ],
+    "correct_answer": "Train-test split estimates generalization on new data; overfitting memorizes training data and fails on test data",
+    "explanation": "Overfitting memorizes training data and performs poorly on unseen test data.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2043",
+    "q_no": 2043,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "Identify the imperative sentence from the following:",
+    "raw_text": "Identify the imperative sentence from the following:",
+    "options": [
+      "Shut the front door.",
+      "She is a talented artist.",
+      "Are you feeling better?",
+      "You were amazing!"
+    ],
+    "raw_options": [
+      "Shut the front door.",
+      "She is a talented artist.",
+      "Are you feeling better?",
+      "You were amazing!"
+    ],
+    "correct_answer": "Shut the front door.",
+    "explanation": "'Shut the front door.' issues a command, making it an imperative sentence.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2044",
+    "q_no": 2044,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "How many Sustainable Development Goals (SDGs) are set by the UN, and which is NOT a benefit of using kulhads over plastic/paper cups?",
+    "raw_text": "How many Sustainable Development Goals (SDGs) are set by the UN, and which is NOT a benefit of using kulhads over plastic/paper cups?",
+    "options": [
+      "10; lower plastic waste",
+      "17; increased fuel consumption if unmanaged",
+      "19; fewer trees cut",
+      "18; potter livelihoods"
+    ],
+    "raw_options": [
+      "10; lower plastic waste",
+      "17; increased fuel consumption if unmanaged",
+      "19; fewer trees cut",
+      "18; potter livelihoods"
+    ],
+    "correct_answer": "17; increased fuel consumption if unmanaged",
+    "explanation": "The UN has 17 SDGs; unmanaged kulhad production can increase fuel/clay consumption.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2045",
+    "q_no": 2045,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "Which learning paradigm matches: (i) predicting diabetes/prices from labelled data, (ii) grouping songs by tempo/intensity without labels, and (iii) learning via rewards/penalties?",
+    "raw_text": "Which learning paradigm matches: (i) predicting diabetes/prices from labelled data, (ii) grouping songs by tempo/intensity without labels, and (iii) learning via rewards/penalties?",
+    "options": [
+      "Unsupervised, Supervised, Reinforcement",
+      "Supervised, Unsupervised, Reinforcement",
+      "Reinforcement, Supervised, Unsupervised",
+      "Clustering, Regression, Classification"
+    ],
+    "raw_options": [
+      "Unsupervised, Supervised, Reinforcement",
+      "Supervised, Unsupervised, Reinforcement",
+      "Reinforcement, Supervised, Unsupervised",
+      "Clustering, Regression, Classification"
+    ],
+    "correct_answer": "Supervised, Unsupervised, Reinforcement",
+    "explanation": "Labelled prediction is Supervised, unlabelled grouping is Unsupervised, and reward-based learning is Reinforcement.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2046",
+    "q_no": 2046,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Which accessibility function ignores brief or repeated keystrokes for users with hand tremors, and what does OLTP stand for?",
+    "raw_text": "Which accessibility function ignores brief or repeated keystrokes for users with hand tremors, and what does OLTP stand for?",
+    "options": [
+      "Sticky keys; Online Transaction Protocol",
+      "Filter keys; Online Transaction Processing",
+      "Toggle keys; On Line Transfer Protocol",
+      "Insert key; OverLine Transaction Protocol"
+    ],
+    "raw_options": [
+      "Sticky keys; Online Transaction Protocol",
+      "Filter keys; Online Transaction Processing",
+      "Toggle keys; On Line Transfer Protocol",
+      "Insert key; OverLine Transaction Protocol"
+    ],
+    "correct_answer": "Filter keys; Online Transaction Processing",
+    "explanation": "Filter keys ignore brief/repeated keystrokes, and OLTP stands for Online Transaction Processing.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2047",
+    "q_no": 2047,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Repeating the same data field across multiple tables is known as ______, and ensuring changes reflect across all tables ensures ______:",
+    "raw_text": "Repeating the same data field across multiple tables is known as ______, and ensuring changes reflect across all tables ensures ______:",
+    "options": [
+      "Data privacy; Data sharing",
+      "Data redundancy; Data consistency",
+      "Data inconsistency; Organised storage",
+      "Indexing; Sorting"
+    ],
+    "raw_options": [
+      "Data privacy; Data sharing",
+      "Data redundancy; Data consistency",
+      "Data inconsistency; Organised storage",
+      "Indexing; Sorting"
+    ],
+    "correct_answer": "Data redundancy; Data consistency",
+    "explanation": "Repeating data causes data redundancy, while syncing updates maintains data consistency.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2048",
+    "q_no": 2048,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Submitting a colleague’s or online source’s work as your own is called plagiarism, and violating creator rights infringes IPR. Which practice helps avoid it?",
+    "raw_text": "Submitting a colleague’s or online source’s work as your own is called plagiarism, and violating creator rights infringes IPR. Which practice helps avoid it?",
+    "options": [
+      "Removing author names",
+      "Citing sources, paraphrasing properly, and obtaining permission/licenses",
+      "Sharing account passwords",
+      "Leaving sessions logged in"
+    ],
+    "raw_options": [
+      "Removing author names",
+      "Citing sources, paraphrasing properly, and obtaining permission/licenses",
+      "Sharing account passwords",
+      "Leaving sessions logged in"
+    ],
+    "correct_answer": "Citing sources, paraphrasing properly, and obtaining permission/licenses",
+    "explanation": "Citing sources, paraphrasing properly, and obtaining permission prevent plagiarism and IPR infringement.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2049",
+    "q_no": 2049,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Which statement about HTML tags and comments is TRUE?",
+    "raw_text": "Which statement about HTML tags and comments is TRUE?",
+    "options": [
+      "<br> is a container tag; comments start with #",
+      "<b> is an empty tag; visited links default to green",
+      "Comments start with <!--; visited links (vlink) default to purple",
+      "<h1> is the smallest heading and <h6> is the largest"
+    ],
+    "raw_options": [
+      "<br> is a container tag; comments start with #",
+      "<b> is an empty tag; visited links default to green",
+      "Comments start with <!--; visited links (vlink) default to purple",
+      "<h1> is the smallest heading and <h6> is the largest"
+    ],
+    "correct_answer": "Comments start with <!--; visited links (vlink) default to purple",
+    "explanation": "HTML comments use <!-- ... --> and visited links default to purple.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2050",
+    "q_no": 2050,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "In POP3, what does the number “3” signify?",
+    "raw_text": "In POP3, what does the number “3” signify?",
+    "options": [
+      "Three computers involved",
+      "The year 2003",
+      "Three main email servers",
+      "Third version of Post Office Protocol"
+    ],
+    "raw_options": [
+      "Three computers involved",
+      "The year 2003",
+      "Three main email servers",
+      "Third version of Post Office Protocol"
+    ],
+    "correct_answer": "Third version of Post Office Protocol",
+    "explanation": "The '3' in POP3 indicates the third version of the Post Office Protocol.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2051",
+    "q_no": 2051,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "Which file extension is commonly used for image files, and which is NOT a Sustainable Development Goal (SDG)?",
+    "raw_text": "Which file extension is commonly used for image files, and which is NOT a Sustainable Development Goal (SDG)?",
+    "options": [
+      ".txt; No Poverty",
+      ".jpg; Population",
+      ".exe; Quality Education",
+      ".mp3; Reduced Inequalities"
+    ],
+    "raw_options": [
+      ".txt; No Poverty",
+      ".jpg; Population",
+      ".exe; Quality Education",
+      ".mp3; Reduced Inequalities"
+    ],
+    "correct_answer": ".jpg; Population",
+    "explanation": ".jpg is a common image extension, and 'Population' is not a UN SDG.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2052",
+    "q_no": 2052,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Which protocol is used for remote login to another computer over a network?",
+    "raw_text": "Which protocol is used for remote login to another computer over a network?",
+    "options": [
+      "SMTP",
+      "Telnet / SSH",
+      "IMAP",
+      "ARP"
+    ],
+    "raw_options": [
+      "SMTP",
+      "Telnet / SSH",
+      "IMAP",
+      "ARP"
+    ],
+    "correct_answer": "Telnet / SSH",
+    "explanation": "Telnet and SSH allow remote login to another computer over a network.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2053",
+    "q_no": 2053,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "What is the default option for maintaining referential integrity in Base, and what is the small text shown on hovering over a form control?",
+    "raw_text": "What is the default option for maintaining referential integrity in Base, and what is the small text shown on hovering over a form control?",
+    "options": [
+      "Set NULL; tool-hint",
+      "No Action; tool-tip",
+      "Set Default; tool-text",
+      "Update Cascade; tool-msg"
+    ],
+    "raw_options": [
+      "Set NULL; tool-hint",
+      "No Action; tool-tip",
+      "Set Default; tool-text",
+      "Update Cascade; tool-msg"
+    ],
+    "correct_answer": "No Action; tool-tip",
+    "explanation": "No Action is Base's default referential integrity option, and hover text is a tool-tip.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2054",
+    "q_no": 2054,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "In mobile communication, what does G stand for, and what distinguishes MMS from SMS?",
+    "raw_text": "In mobile communication, what does G stand for, and what distinguishes MMS from SMS?",
+    "options": [
+      "Gateway; SMS supports 4K video",
+      "Generation; SMS is short text while MMS supports multimedia (images, audio, video)",
+      "Gigabit; MMS cannot be sent over cellular networks",
+      "Global; SMS requires an email client"
+    ],
+    "raw_options": [
+      "Gateway; SMS supports 4K video",
+      "Generation; SMS is short text while MMS supports multimedia (images, audio, video)",
+      "Gigabit; MMS cannot be sent over cellular networks",
+      "Global; SMS requires an email client"
+    ],
+    "correct_answer": "Generation; SMS is short text while MMS supports multimedia (images, audio, video)",
+    "explanation": "G stands for Generation in mobile networks; SMS sends text and MMS sends multimedia.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2055",
+    "q_no": 2055,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Why is https://www.practicepayment.com preferred over http://www.practicepayment.com?",
+    "raw_text": "Why is https://www.practicepayment.com preferred over http://www.practicepayment.com?",
+    "options": [
+      "It loads without an ISP",
+      "S stands for Secure, encrypting data in transit (e.g., payments and credentials)",
+      "It bypasses DNS resolution",
+      "It disables caching"
+    ],
+    "raw_options": [
+      "It loads without an ISP",
+      "S stands for Secure, encrypting data in transit (e.g., payments and credentials)",
+      "It bypasses DNS resolution",
+      "It disables caching"
+    ],
+    "correct_answer": "S stands for Secure, encrypting data in transit (e.g., payments and credentials)",
+    "explanation": "HTTPS encrypts data in transit using TLS/SSL to protect sensitive information.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2056",
+    "q_no": 2056,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which of the following is NOT an e-Shopping portal?",
+    "raw_text": "Which of the following is NOT an e-Shopping portal?",
+    "options": [
+      "Swayam",
+      "Flipkart",
+      "Amazon",
+      "Snapdeal"
+    ],
+    "raw_options": [
+      "Swayam",
+      "Flipkart",
+      "Amazon",
+      "Snapdeal"
+    ],
+    "correct_answer": "Swayam",
+    "explanation": "Swayam is an educational MOOC portal, not an e-Shopping site.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2057",
+    "q_no": 2057,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "How does CSS outline differ from border?",
+    "raw_text": "How does CSS outline differ from border?",
+    "options": [
+      "Outlines always take up layout space and push neighboring elements",
+      "Outlines are drawn outside the border, do not occupy layout space, and cannot be styled per side as easily as borders",
+      "Borders cannot have colors, whereas outlines must be colored",
+      "Outlines only apply to <img> tags"
+    ],
+    "raw_options": [
+      "Outlines always take up layout space and push neighboring elements",
+      "Outlines are drawn outside the border, do not occupy layout space, and cannot be styled per side as easily as borders",
+      "Borders cannot have colors, whereas outlines must be colored",
+      "Outlines only apply to <img> tags"
+    ],
+    "correct_answer": "Borders cannot have colors, whereas outlines must be colored",
+    "explanation": "CSS outline is drawn outside the border without taking up layout space.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2058",
+    "q_no": 2058,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Software for which a fee must be paid and that remains the property of its creator is called:",
+    "raw_text": "Software for which a fee must be paid and that remains the property of its creator is called:",
+    "options": [
+      "Open source",
+      "Freeware",
+      "Proprietary software",
+      "Public domain"
+    ],
+    "raw_options": [
+      "Open source",
+      "Freeware",
+      "Proprietary software",
+      "Public domain"
+    ],
+    "correct_answer": "Proprietary software",
+    "explanation": "Paid software owned by its creator is proprietary software.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2059",
+    "q_no": 2059,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which hyperlink opens http://www.Mywebsite.com in a new window/tab with text Click to Open?",
+    "raw_text": "Which hyperlink opens http://www.Mywebsite.com in a new window/tab with text Click to Open?",
+    "options": [
+      "<a href=\"http://www.Mywebsite.com\" new=\"window\">Click to Open</a>",
+      "<a url=\"http://www.Mywebsite.com\" open=\"_blank\">Click to Open</a>",
+      "<a href=\"http://www.Mywebsite.com\" target=\"_blank\">Click to Open</a>",
+      "<link href=\"http://www.Mywebsite.com\" target=\"_new\">Click to Open</link>"
+    ],
+    "raw_options": [
+      "<a href=\"http://www.Mywebsite.com\" new=\"window\">Click to Open</a>",
+      "<a url=\"http://www.Mywebsite.com\" open=\"_blank\">Click to Open</a>",
+      "<a href=\"http://www.Mywebsite.com\" target=\"_blank\">Click to Open</a>",
+      "<link href=\"http://www.Mywebsite.com\" target=\"_new\">Click to Open</link>"
+    ],
+    "correct_answer": "<a href=\"http://www.Mywebsite.com\" target=\"_blank\">Click to Open</a>",
+    "explanation": "The target=\"_blank\" attribute on <a> opens the linked URL in a new browser tab or window.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2060",
+    "q_no": 2060,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "In the buggy code <audio controls autoplay><source src=\"GulzarNote1.mp3\"></audio controls>, what is the error?",
+    "raw_text": "In the buggy code <audio controls autoplay><source src=\"GulzarNote1.mp3\"></audio controls>, what is the error?",
+    "options": [
+      "autoplay cannot be used with <source>",
+      "The closing tag should be </audio>, not </audio controls>",
+      "<source> must be self-closed with />",
+      "controls must be placed inside <head>"
+    ],
+    "raw_options": [
+      "autoplay cannot be used with <source>",
+      "The closing tag should be </audio>, not </audio controls>",
+      "<source> must be self-closed with />",
+      "controls must be placed inside <head>"
+    ],
+    "correct_answer": "The closing tag should be </audio>, not </audio controls>",
+    "explanation": "Closing tags never repeat attributes; the valid closing tag is </audio>.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2061",
+    "q_no": 2061,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "Which NLP application converts natural speech into text in real time?",
+    "raw_text": "Which NLP application converts natural speech into text in real time?",
+    "options": [
+      "Keyword extraction tool",
+      "Book translation from English to Hindi",
+      "Auto-generated captions on YouTube",
+      "Classifying raw text into pre-defined groups"
+    ],
+    "raw_options": [
+      "Keyword extraction tool",
+      "Book translation from English to Hindi",
+      "Auto-generated captions on YouTube",
+      "Classifying raw text into pre-defined groups"
+    ],
+    "correct_answer": "Auto-generated captions on YouTube",
+    "explanation": "Real-time auto-generated captions convert speech to text via NLP.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2062",
+    "q_no": 2062,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which feature removes unwanted outer parts of an inserted image, and which checkbox prevents accidental edits to a Table of Contents?",
+    "raw_text": "Which feature removes unwanted outer parts of an inserted image, and which checkbox prevents accidental edits to a Table of Contents?",
+    "options": [
+      "Resize; Manual changes",
+      "Crop; Protected against manual changes",
+      "Recolor; Password",
+      "Rotate; Allow only manual changes"
+    ],
+    "raw_options": [
+      "Resize; Manual changes",
+      "Crop; Protected against manual changes",
+      "Recolor; Password",
+      "Rotate; Allow only manual changes"
+    ],
+    "correct_answer": "Crop; Protected against manual changes",
+    "explanation": "Crop removes outer image parts, and 'Protected against manual changes' locks a Table of Contents.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2063",
+    "q_no": 2063,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "Which tabular format is NOT a dataset storage format, and what does SQL stand for in DBMS?",
+    "raw_text": "Which tabular format is NOT a dataset storage format, and what does SQL stand for in DBMS?",
+    "options": [
+      "CSV; Sequential Query Link",
+      "Website; Structured Query Language",
+      "Spreadsheet; System Queue Logic",
+      "TXT; Standard Question List"
+    ],
+    "raw_options": [
+      "CSV; Sequential Query Link",
+      "Website; Structured Query Language",
+      "Spreadsheet; System Queue Logic",
+      "TXT; Standard Question List"
+    ],
+    "correct_answer": "Website; Structured Query Language",
+    "explanation": "A website is not a tabular dataset file format; SQL stands for Structured Query Language.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2064",
+    "q_no": 2064,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "An e-commerce platform recommending “Customers who bought product X also bought product Y” uses which model?",
+    "raw_text": "An e-commerce platform recommending “Customers who bought product X also bought product Y” uses which model?",
+    "options": [
+      "Classification model",
+      "Regression model",
+      "Association model",
+      "Clustering model"
+    ],
+    "raw_options": [
+      "Classification model",
+      "Regression model",
+      "Association model",
+      "Clustering model"
+    ],
+    "correct_answer": "Association model",
+    "explanation": "Recommending items frequently bought together uses an Association model.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2065",
+    "q_no": 2065,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "When Prediction = No and Reality = Yes, which evaluation outcome is it?",
+    "raw_text": "When Prediction = No and Reality = Yes, which evaluation outcome is it?",
+    "options": [
+      "True Positive (TP)",
+      "False Positive (FP)",
+      "False Negative (FN)",
+      "True Negative (TN)"
+    ],
+    "raw_options": [
+      "True Positive (TP)",
+      "False Positive (FP)",
+      "False Negative (FN)",
+      "True Negative (TN)"
+    ],
+    "correct_answer": "False Negative (FN)",
+    "explanation": "Predicting No when Reality is Yes is a False Negative (FN).",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2066",
+    "q_no": 2066,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which data model organizes linked records in a tree-like structure, and which SQL data type stores both date and time together?",
+    "raw_text": "Which data model organizes linked records in a tree-like structure, and which SQL data type stores both date and time together?",
+    "options": [
+      "Relational; VARCHAR",
+      "Hierarchical; Timestamp",
+      "Network; CHAR",
+      "Fictional; INTEGER"
+    ],
+    "raw_options": [
+      "Relational; VARCHAR",
+      "Hierarchical; Timestamp",
+      "Network; CHAR",
+      "Fictional; INTEGER"
+    ],
+    "correct_answer": "Hierarchical; Timestamp",
+    "explanation": "The Hierarchical model uses a tree structure, and Timestamp stores both date and time.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2067",
+    "q_no": 2067,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "In a Neural Network diagram, which layer receives raw input data and passes it to the hidden layers?",
+    "raw_text": "In a Neural Network diagram, which layer receives raw input data and passes it to the hidden layers?",
+    "options": [
+      "Output layer",
+      "Input layer",
+      "Pooling layer",
+      "Flatten layer"
+    ],
+    "raw_options": [
+      "Output layer",
+      "Input layer",
+      "Pooling layer",
+      "Flatten layer"
+    ],
+    "correct_answer": "Input layer",
+    "explanation": "The Input layer receives raw data and passes it to hidden layers.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2068",
+    "q_no": 2068,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which feature acts as a reference point for an image or drawing in LibreOffice Writer, and how many heading levels does Writer support?",
+    "raw_text": "Which feature acts as a reference point for an image or drawing in LibreOffice Writer, and how many heading levels does Writer support?",
+    "options": [
+      "Alignment; 9",
+      "Anchoring; 10",
+      "Grouping; 11",
+      "Resizing; 12"
+    ],
+    "raw_options": [
+      "Alignment; 9",
+      "Anchoring; 10",
+      "Grouping; 11",
+      "Resizing; 12"
+    ],
+    "correct_answer": "Anchoring; 10",
+    "explanation": "Anchoring sets an image's reference point; LibreOffice Writer supports 10 heading levels.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2069",
+    "q_no": 2069,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which statement correctly contrasts a Website, a Web Page, and a Blog?",
+    "raw_text": "Which statement correctly contrasts a Website, a Web Page, and a Blog?",
+    "options": [
+      "A website is one document; a web page is a collection of domains",
+      "A web page is a single document; a website is a collection of linked pages; a blog regularly publishes dated posts",
+      "A blog cannot contain multimedia",
+      "Email addresses and URLs are identical in structure"
+    ],
+    "raw_options": [
+      "A website is one document; a web page is a collection of domains",
+      "A web page is a single document; a website is a collection of linked pages; a blog regularly publishes dated posts",
+      "A blog cannot contain multimedia",
+      "Email addresses and URLs are identical in structure"
+    ],
+    "correct_answer": "A web page is a single document; a website is a collection of linked pages; a blog regularly publishes dated posts",
+    "explanation": "A web page is a single document, a website is a collection of pages, and a blog publishes dated posts.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2070",
+    "q_no": 2070,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "What is the default bullet style for an unordered list (<ul>) and default starting value for an ordered list (<ol>)?",
+    "raw_text": "What is the default bullet style for an unordered list (<ul>) and default starting value for an ordered list (<ol>)?",
+    "options": [
+      "square and a",
+      "disc and 1",
+      "circle and i",
+      "none and 0"
+    ],
+    "raw_options": [
+      "square and a",
+      "disc and 1",
+      "circle and i",
+      "none and 0"
+    ],
+    "correct_answer": "disc and 1",
+    "explanation": "HTML <ul> defaults to disc bullets and <ol> defaults to starting at 1.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2071",
+    "q_no": 2071,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which of the following is NOT an e-Reservation portal in India?",
+    "raw_text": "Which of the following is NOT an e-Reservation portal in India?",
+    "options": [
+      "irctc.co.in",
+      "yatra.com",
+      "makemytrip.com",
+      "amazon.in"
+    ],
+    "raw_options": [
+      "irctc.co.in",
+      "yatra.com",
+      "makemytrip.com",
+      "amazon.in"
+    ],
+    "correct_answer": "amazon.in",
+    "explanation": "Amazon.in is an e-commerce marketplace, not an e-Reservation travel portal.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2072",
+    "q_no": 2072,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which of the following is a real-time text communication service on the Internet?",
+    "raw_text": "Which of the following is a real-time text communication service on the Internet?",
+    "options": [
+      "e-Learning",
+      "FTP",
+      "Video conferencing",
+      "Chat"
+    ],
+    "raw_options": [
+      "e-Learning",
+      "FTP",
+      "Video conferencing",
+      "Chat"
+    ],
+    "correct_answer": "Chat",
+    "explanation": "Chat provides real-time text communication over the Internet.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2073",
+    "q_no": 2073,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "What is the primary difference between HTTP and FTP?",
+    "raw_text": "What is the primary difference between HTTP and FTP?",
+    "options": [
+      "HTTP transfers files in bulk; FTP only renders web pages",
+      "HTTP delivers web documents/hypertext; FTP is dedicated to transferring files between client and server",
+      "HTTP requires encryption; FTP is browser-only",
+      "There is no difference"
+    ],
+    "raw_options": [
+      "HTTP transfers files in bulk; FTP only renders web pages",
+      "HTTP delivers web documents/hypertext; FTP is dedicated to transferring files between client and server",
+      "HTTP requires encryption; FTP is browser-only",
+      "There is no difference"
+    ],
+    "correct_answer": "HTTP delivers web documents/hypertext; FTP is dedicated to transferring files between client and server",
+    "explanation": "HTTP transfers web hypertext documents, whereas FTP is built for file transfers.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2074",
+    "q_no": 2074,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which protocol provides secure, encrypted file transfer between a client and server?",
+    "raw_text": "Which protocol provides secure, encrypted file transfer between a client and server?",
+    "options": [
+      "Telnet",
+      "HTTP",
+      "SFTP",
+      "POP3"
+    ],
+    "raw_options": [
+      "Telnet",
+      "HTTP",
+      "SFTP",
+      "POP3"
+    ],
+    "correct_answer": "SFTP",
+    "explanation": "SFTP (SSH File Transfer Protocol) encrypts file transfers between client and server.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2075",
+    "q_no": 2075,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which HTML anchor creates a mail link displaying Send Mail for mohsin@xyz.com?",
+    "raw_text": "Which HTML anchor creates a mail link displaying Send Mail for mohsin@xyz.com?",
+    "options": [
+      "<a href=\"email:mohsin@xyz.com\">Send Mail</a>",
+      "<a href=\"mailto:mohsin@xyz.com\">Send Mail</a>",
+      "<mail to=\"mohsin@xyz.com\">Send Mail</mail>",
+      "<link mail=\"mohsin@xyz.com\">Send Mail</link>"
+    ],
+    "raw_options": [
+      "<a href=\"email:mohsin@xyz.com\">Send Mail</a>",
+      "<a href=\"mailto:mohsin@xyz.com\">Send Mail</a>",
+      "<mail to=\"mohsin@xyz.com\">Send Mail</mail>",
+      "<link mail=\"mohsin@xyz.com\">Send Mail</link>"
+    ],
+    "correct_answer": "<a href=\"mailto:mohsin@xyz.com\">Send Mail</a>",
+    "explanation": "The mailto: scheme inside <a href> opens the user's default email client.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2076",
+    "q_no": 2076,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Which tag set is used to create a description list in HTML?",
+    "raw_text": "Which tag set is used to create a description list in HTML?",
+    "options": [
+      "<ul>, <li>, <ol>",
+      "<dl>, <dt>, <dd>",
+      "<table>, <tr>, <td>",
+      "<dir>, <menu>, <item>"
+    ],
+    "raw_options": [
+      "<ul>, <li>, <ol>",
+      "<dl>, <dt>, <dd>",
+      "<table>, <tr>, <td>",
+      "<dir>, <menu>, <item>"
+    ],
+    "correct_answer": "<dl>, <dt>, <dd>",
+    "explanation": "Description lists are defined with <dl> (list), <dt> (term), and <dd> (description).",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2077",
+    "q_no": 2077,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "To apply a specific paragraph style to multiple non-contiguous sections of a document quickly, use:",
+    "raw_text": "To apply a specific paragraph style to multiple non-contiguous sections of a document quickly, use:",
+    "options": [
+      "Update Style",
+      "Fill Format",
+      "Drag and Drop",
+      "Load Styles"
+    ],
+    "raw_options": [
+      "Update Style",
+      "Fill Format",
+      "Drag and Drop",
+      "Load Styles"
+    ],
+    "correct_answer": "Fill Format",
+    "explanation": "Fill Format lets you quickly apply a style to multiple non-contiguous selections.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2078",
+    "q_no": 2078,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "In the SMART goal framework, what does A stand for, and what is the first step in goal setting?",
+    "raw_text": "In the SMART goal framework, what does A stand for, and what is the first step in goal setting?",
+    "options": [
+      "Automatic; taking feedback",
+      "Achievable; defining clear/SMART goals aligned with strengths",
+      "Arbitrary; ignoring timelines",
+      "Abstract; asking strangers"
+    ],
+    "raw_options": [
+      "Automatic; taking feedback",
+      "Achievable; defining clear/SMART goals aligned with strengths",
+      "Arbitrary; ignoring timelines",
+      "Abstract; asking strangers"
+    ],
+    "correct_answer": "Achievable; defining clear/SMART goals aligned with strengths",
+    "explanation": "In SMART goals, A stands for Achievable, starting with clear goals aligned to strengths.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2079",
+    "q_no": 2079,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "What does downloading a file mean?",
+    "raw_text": "What does downloading a file mean?",
+    "options": [
+      "Transferring files from local device to remote server",
+      "Copying files from a remote server to a local device",
+      "Streaming video without saving",
+      "Modifying files directly on a remote server"
+    ],
+    "raw_options": [
+      "Transferring files from local device to remote server",
+      "Copying files from a remote server to a local device",
+      "Streaming video without saving",
+      "Modifying files directly on a remote server"
+    ],
+    "correct_answer": "Copying files from a remote server to a local device",
+    "explanation": "Downloading copies a file from a remote server onto your local device.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2080",
+    "q_no": 2080,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "On a word-frequency vs. value curve, what does the low-frequency tail represent, and what does TF-IDF measure?",
+    "raw_text": "On a word-frequency vs. value curve, what does the low-frequency tail represent, and what does TF-IDF measure?",
+    "options": [
+      "Stop words; file size",
+      "Rare/informative words; Term Frequency–Inverse Document Frequency (importance of a term relative to the corpus)",
+      "Punctuation only; model accuracy",
+      "Image resolution; latency"
+    ],
+    "raw_options": [
+      "Stop words; file size",
+      "Rare/informative words; Term Frequency–Inverse Document Frequency (importance of a term relative to the corpus)",
+      "Punctuation only; model accuracy",
+      "Image resolution; latency"
+    ],
+    "correct_answer": "Rare/informative words; Term Frequency–Inverse Document Frequency (importance of a term relative to the corpus)",
+    "explanation": "Low-frequency tail words carry high value; TF-IDF measures term importance across a corpus.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2081",
+    "q_no": 2081,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "Turning appliances on/off remotely via the internet exemplifies IoT; what does a 1280 × 1024 display resolution indicate?",
+    "raw_text": "Turning appliances on/off remotely via the internet exemplifies IoT; what does a 1280 × 1024 display resolution indicate?",
+    "options": [
+      "1280 colors and 1024 Hz",
+      "1280 pixels horizontally by 1024 pixels vertically",
+      "Aspect ratio only",
+      "Storage capacity in MB"
+    ],
+    "raw_options": [
+      "1280 colors and 1024 Hz",
+      "1280 pixels horizontally by 1024 pixels vertically",
+      "Aspect ratio only",
+      "Storage capacity in MB"
+    ],
+    "correct_answer": "1280 pixels horizontally by 1024 pixels vertically",
+    "explanation": "1280 x 1024 resolution means 1280 horizontal pixels by 1024 vertical pixels.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2082",
+    "q_no": 2082,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Which CSS rule centers <p> text and makes it red?",
+    "raw_text": "Which CSS rule centers <p> text and makes it red?",
+    "options": [
+      "p { text-align: center; color: red; }",
+      "p { align: center; text-color: red; }",
+      "<p> { alignment: center; font-color: red; }",
+      "p { text-position: center; fgcolor: red; }"
+    ],
+    "raw_options": [
+      "p { text-align: center; color: red; }",
+      "p { align: center; text-color: red; }",
+      "<p> { alignment: center; font-color: red; }",
+      "p { text-position: center; fgcolor: red; }"
+    ],
+    "correct_answer": "p { text-align: center; color: red; }",
+    "explanation": "CSS uses text-align: center for centering text and color for text color.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2083",
+    "q_no": 2083,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "Which NLP stage rejects the semantically contradictory phrase \"hot ice cream\"?",
+    "raw_text": "Which NLP stage rejects the semantically contradictory phrase \"hot ice cream\"?",
+    "options": [
+      "Lexical Analysis",
+      "Syntactic Analysis",
+      "Semantic Analysis",
+      "Discourse Integration"
+    ],
+    "raw_options": [
+      "Lexical Analysis",
+      "Syntactic Analysis",
+      "Semantic Analysis",
+      "Discourse Integration"
+    ],
+    "correct_answer": "Semantic Analysis",
+    "explanation": "Semantic Analysis checks meaning and flags contradictions like 'hot ice cream'.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2084",
+    "q_no": 2084,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "In the Bag of Words (BoW) pipeline, how do Script-bots differ from Smart-bots?",
+    "raw_text": "In the Bag of Words (BoW) pipeline, how do Script-bots differ from Smart-bots?",
+    "options": [
+      "Script-bots are AI-driven; Smart-bots only follow fixed menus",
+      "Script-bots follow rule-based scripts with limited flexibility; Smart-bots are flexible, learn/query larger databases, and handle broader queries",
+      "Neither uses text data",
+      "Smart-bots cannot answer FAQs"
+    ],
+    "raw_options": [
+      "Script-bots are AI-driven; Smart-bots only follow fixed menus",
+      "Script-bots follow rule-based scripts with limited flexibility; Smart-bots are flexible, learn/query larger databases, and handle broader queries",
+      "Neither uses text data",
+      "Smart-bots cannot answer FAQs"
+    ],
+    "correct_answer": "Script-bots follow rule-based scripts with limited flexibility; Smart-bots are flexible, learn/query larger databases, and handle broader queries",
+    "explanation": "Script-bots follow fixed rules, whereas Smart-bots learn and query broader databases.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2085",
+    "q_no": 2085,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "In the sentence “On seeing her son’s result, Pooja’s face turned red with anger,” the word “red” demonstrates which characteristic of natural language?",
+    "raw_text": "In the sentence “On seeing her son’s result, Pooja’s face turned red with anger,” the word “red” demonstrates which characteristic of natural language?",
+    "options": [
+      "Redundancy",
+      "Context-dependent meaning",
+      "Grammatical structure",
+      "Temporal change"
+    ],
+    "raw_options": [
+      "Redundancy",
+      "Context-dependent meaning",
+      "Grammatical structure",
+      "Temporal change"
+    ],
+    "correct_answer": "Context-dependent meaning",
+    "explanation": "The word 'red' meaning anger shows that natural language meaning depends on context.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2086",
+    "q_no": 2086,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "What is the correct order of the AI Project Cycle stages?",
+    "raw_text": "What is the correct order of the AI Project Cycle stages?",
+    "options": [
+      "Modelling → Data Acquisition → Evaluation → Problem Scoping → Data Exploration",
+      "Problem Scoping → Data Acquisition → Data Exploration → Modelling → Evaluation",
+      "Data Exploration → Problem Scoping → Evaluation → Data Acquisition → Modelling",
+      "Evaluation → Data Exploration → Data Acquisition → Modelling → Problem Scoping"
+    ],
+    "raw_options": [
+      "Modelling → Data Acquisition → Evaluation → Problem Scoping → Data Exploration",
+      "Problem Scoping → Data Acquisition → Data Exploration → Modelling → Evaluation",
+      "Data Exploration → Problem Scoping → Evaluation → Data Acquisition → Modelling",
+      "Evaluation → Data Exploration → Data Acquisition → Modelling → Problem Scoping"
+    ],
+    "correct_answer": "Problem Scoping → Data Acquisition → Data Exploration → Modelling → Evaluation",
+    "explanation": "The AI Project Cycle flows: Problem Scoping -> Data Acquisition -> Data Exploration -> Modelling -> Evaluation.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2087",
+    "q_no": 2087,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Unequal access to digital technology between urban and rural areas is known as:",
+    "raw_text": "Unequal access to digital technology between urban and rural areas is known as:",
+    "options": [
+      "Netiquette",
+      "Digital Divide",
+      "Phishing",
+      "Plagiarism"
+    ],
+    "raw_options": [
+      "Netiquette",
+      "Digital Divide",
+      "Phishing",
+      "Plagiarism"
+    ],
+    "correct_answer": "Digital Divide",
+    "explanation": "Unequal access to digital technology between regions is the Digital Divide.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2088",
+    "q_no": 2088,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "What is the range of possible pixel values in a byte image format?",
+    "raw_text": "What is the range of possible pixel values in a byte image format?",
+    "options": [
+      "0 to 100",
+      "0 to 255",
+      "1 to 256",
+      "−128 to 127"
+    ],
+    "raw_options": [
+      "0 to 100",
+      "0 to 255",
+      "1 to 256",
+      "−128 to 127"
+    ],
+    "correct_answer": "0 to 255",
+    "explanation": "An 8-bit (byte) image pixel stores values from 0 to 255.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2089",
+    "q_no": 2089,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "Which Data Science task is NOT associated with genetics/genomics, and what is a key Computer Vision role in autonomous vehicles?",
+    "raw_text": "Which Data Science task is NOT associated with genetics/genomics, and what is a key Computer Vision role in autonomous vehicles?",
+    "options": [
+      "Analyzing drug reactions; object detection & audio playback",
+      "Finding a relative’s street address on the web; object detection, navigation, and environment monitoring",
+      "Studying DNA health impact; fuel-cap locking",
+      "Genomic sequencing; seat heating"
+    ],
+    "raw_options": [
+      "Analyzing drug reactions; object detection & audio playback",
+      "Finding a relative’s street address on the web; object detection, navigation, and environment monitoring",
+      "Studying DNA health impact; fuel-cap locking",
+      "Genomic sequencing; seat heating"
+    ],
+    "correct_answer": "Finding a relative’s street address on the web; object detection, navigation, and environment monitoring",
+    "explanation": "Finding an address on the web is not genomics; autonomous vehicles use CV for detection and navigation.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2090",
+    "q_no": 2090,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "In HTML tables, which attributes merge cells across columns and rows, and which attribute adds internal cell padding?",
+    "raw_text": "In HTML tables, which attributes merge cells across columns and rows, and which attribute adds internal cell padding?",
+    "options": [
+      "rowspan, colspan, cellspacing",
+      "colspan, rowspan, cellpadding",
+      "merge, split, margin",
+      "spanx, spany, pad"
+    ],
+    "raw_options": [
+      "rowspan, colspan, cellspacing",
+      "colspan, rowspan, cellpadding",
+      "merge, split, margin",
+      "spanx, spany, pad"
+    ],
+    "correct_answer": "colspan, rowspan, cellpadding",
+    "explanation": "colspan merges columns, rowspan merges rows, and cellpadding adds inner cell spacing.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2091",
+    "q_no": 2091,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "In the movie review sentiment model (TP=300, FP=40, FN=60, TN=100 out of 500), what are Precision and Recall?",
+    "raw_text": "In the movie review sentiment model (TP=300, FP=40, FN=60, TN=100 out of 500), what are Precision and Recall?",
+    "options": [
+      "Precision ≈ 0.882, Recall ≈ 0.833",
+      "Precision = 0.750, Recall = 0.600",
+      "Precision = 0.800, Recall = 0.900",
+      "Precision = 0.900, Recall = 0.800"
+    ],
+    "raw_options": [
+      "Precision ≈ 0.882, Recall ≈ 0.833",
+      "Precision = 0.750, Recall = 0.600",
+      "Precision = 0.800, Recall = 0.900",
+      "Precision = 0.900, Recall = 0.800"
+    ],
+    "correct_answer": "Precision ≈ 0.882, Recall ≈ 0.833",
+    "explanation": "Precision = 300/(300+40) ≈ 0.882 and Recall = 300/(300+60) ≈ 0.833.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2092",
+    "q_no": 2092,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "What do TCP/IP and WWW stand for?",
+    "raw_text": "What do TCP/IP and WWW stand for?",
+    "options": [
+      "Transmission Control Protocol/Internet Protocol; World Wide Web",
+      "Transfer Cable Protocol/IP; Wide Web World",
+      "Terminal Control Path/IP; Web Wire Network",
+      "Transport Core Protocol/Interface; World Web Wait"
+    ],
+    "raw_options": [
+      "Transmission Control Protocol/Internet Protocol; World Wide Web",
+      "Transfer Cable Protocol/IP; Wide Web World",
+      "Terminal Control Path/IP; Web Wire Network",
+      "Transport Core Protocol/Interface; World Web Wait"
+    ],
+    "correct_answer": "Transmission Control Protocol/Internet Protocol; World Wide Web",
+    "explanation": "TCP/IP stands for Transmission Control Protocol/Internet Protocol and WWW for World Wide Web.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2093",
+    "q_no": 2093,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which of the following is NOT a valid way to create a query in LibreOffice Base?",
+    "raw_text": "Which of the following is NOT a valid way to create a query in LibreOffice Base?",
+    "options": [
+      "Using a Wizard",
+      "In Design View",
+      "In SQL View",
+      "In Datasheet View"
+    ],
+    "raw_options": [
+      "Using a Wizard",
+      "In Design View",
+      "In SQL View",
+      "In Datasheet View"
+    ],
+    "correct_answer": "In Datasheet View",
+    "explanation": "Queries in Base are created via Wizard, Design View, or SQL View—not Datasheet View.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2094",
+    "q_no": 2094,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "For the cyber-attack AI model (TP=1000, TN=250, FP=200, FN=50 out of 1500), what is the Precision?",
+    "raw_text": "For the cyber-attack AI model (TP=1000, TN=250, FP=200, FN=50 out of 1500), what is the Precision?",
+    "options": [
+      "0.500",
+      "0.833 (1000/1200)",
+      "0.952",
+      "0.667"
+    ],
+    "raw_options": [
+      "0.500",
+      "0.833 (1000/1200)",
+      "0.952",
+      "0.667"
+    ],
+    "correct_answer": "0.833 (1000/1200)",
+    "explanation": "Precision = TP/(TP+FP) = 1000/(1000+200) = 0.833.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2095",
+    "q_no": 2095,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "Which statement correctly differentiates Computer Vision from Image Processing?",
+    "raw_text": "Which statement correctly differentiates Computer Vision from Image Processing?",
+    "options": [
+      "They are identical",
+      "Computer Vision enhances images while Image Processing does not",
+      "Computer Vision is a superset of Image Processing",
+      "Image Processing is a superset of Computer Vision"
+    ],
+    "raw_options": [
+      "They are identical",
+      "Computer Vision enhances images while Image Processing does not",
+      "Computer Vision is a superset of Image Processing",
+      "Image Processing is a superset of Computer Vision"
+    ],
+    "correct_answer": "Computer Vision is a superset of Image Processing",
+    "explanation": "Computer Vision is a broader field (superset) that encompasses Image Processing.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2096",
+    "q_no": 2096,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "What is the purpose of the start attribute in the HTML <ol> tag?",
+    "raw_text": "What is the purpose of the start attribute in the HTML <ol> tag?",
+    "options": [
+      "To change bullet type",
+      "To specify total items",
+      "To nest lists",
+      "To set the starting number of the list"
+    ],
+    "raw_options": [
+      "To change bullet type",
+      "To specify total items",
+      "To nest lists",
+      "To set the starting number of the list"
+    ],
+    "correct_answer": "To set the starting number of the list",
+    "explanation": "The start attribute on <ol> sets the starting number of an ordered list.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2097",
+    "q_no": 2097,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Which statement about MOOCs, e-Banking, and Bluetooth is accurate?",
+    "raw_text": "Which statement about MOOCs, e-Banking, and Bluetooth is accurate?",
+    "options": [
+      "MOOCs are paid offline degrees; Bluetooth is a web service",
+      "MOOCs enable open online courses; e-Banking offers 24/7 digital banking; Bluetooth is short-range transfer rather than a web service",
+      "e-Banking eliminates all security risks",
+      "Digital divide means having too many devices"
+    ],
+    "raw_options": [
+      "MOOCs are paid offline degrees; Bluetooth is a web service",
+      "MOOCs enable open online courses; e-Banking offers 24/7 digital banking; Bluetooth is short-range transfer rather than a web service",
+      "e-Banking eliminates all security risks",
+      "Digital divide means having too many devices"
+    ],
+    "correct_answer": "MOOCs enable open online courses; e-Banking offers 24/7 digital banking; Bluetooth is short-range transfer rather than a web service",
+    "explanation": "MOOCs provide open online courses, e-Banking offers 24/7 banking, and Bluetooth is short-range wireless.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2098",
+    "q_no": 2098,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "Why is a False Negative (FN) especially costly in a viral outbreak or spam filter?",
+    "raw_text": "Why is a False Negative (FN) especially costly in a viral outbreak or spam filter?",
+    "options": [
+      "It wastes server storage",
+      "A positive/harmful case (infected patient or spam email) is missed and labeled negative/safe",
+      "It increases training speed",
+      "It forces True Negatives to zero"
+    ],
+    "raw_options": [
+      "It wastes server storage",
+      "A positive/harmful case (infected patient or spam email) is missed and labeled negative/safe",
+      "It increases training speed",
+      "It forces True Negatives to zero"
+    ],
+    "correct_answer": "A positive/harmful case (infected patient or spam email) is missed and labeled negative/safe",
+    "explanation": "A False Negative misses a positive/harmful case such as an infected patient or spam.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2099",
+    "q_no": 2099,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "In Calc, which type of hyperlink uses the complete path/location where the linked file is stored?",
+    "raw_text": "In Calc, which type of hyperlink uses the complete path/location where the linked file is stored?",
+    "options": [
+      "Absolute hyperlink",
+      "Mixed hyperlink",
+      "Relative hyperlink",
+      "Static hyperlink"
+    ],
+    "raw_options": [
+      "Absolute hyperlink",
+      "Mixed hyperlink",
+      "Relative hyperlink",
+      "Static hyperlink"
+    ],
+    "correct_answer": "Absolute hyperlink",
+    "explanation": "An Absolute hyperlink stores the complete file path/URL.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2100",
+    "q_no": 2100,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "What is the most essential software that starts on boot, and what opens on right-clicking a file/folder?",
+    "raw_text": "What is the most essential software that starts on boot, and what opens on right-clicking a file/folder?",
+    "options": [
+      "Browser; Print Dialog",
+      "Operating System; Shortcut/Context Menu",
+      "Spreadsheet; Task Manager",
+      "Antivirus; BIOS Setup"
+    ],
+    "raw_options": [
+      "Browser; Print Dialog",
+      "Operating System; Shortcut/Context Menu",
+      "Spreadsheet; Task Manager",
+      "Antivirus; BIOS Setup"
+    ],
+    "correct_answer": "Operating System; Shortcut/Context Menu",
+    "explanation": "The Operating System boots the computer, and right-clicking opens the shortcut/context menu.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2101",
+    "q_no": 2101,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which tool changes an image to black and white, grayscale, or a watermark, and which feature builds an automated index from headings?",
+    "raw_text": "Which tool changes an image to black and white, grayscale, or a watermark, and which feature builds an automated index from headings?",
+    "options": [
+      "Image Crop; Template",
+      "Image Mode; Table of Contents",
+      "Image Align; Styles",
+      "Image Size; Header"
+    ],
+    "raw_options": [
+      "Image Crop; Template",
+      "Image Mode; Table of Contents",
+      "Image Align; Styles",
+      "Image Size; Header"
+    ],
+    "correct_answer": "Image Mode; Table of Contents",
+    "explanation": "Image Mode changes color modes (grayscale/watermark), and Table of Contents builds an index.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2102",
+    "q_no": 2102,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which <video> snippet sets width to 350px, height to 250px, shows controls, and loads GulzarMovie1.mp4?",
+    "raw_text": "Which <video> snippet sets width to 350px, height to 250px, shows controls, and loads GulzarMovie1.mp4?",
+    "options": [
+      "<video width=\"350\" height=\"250\" controls><source src=\"GulzarMovie1.mp4\" type=\"video/mp4\"></video>",
+      "<movie size=\"350x250\" src=\"GulzarMovie1.mp4\">",
+      "<video w=\"350\" h=\"250\" bar=\"yes\">GulzarMovie1.mp4</video>",
+      "<embed video=\"GulzarMovie1.mp4\" controls>"
+    ],
+    "raw_options": [
+      "<video width=\"350\" height=\"250\" controls><source src=\"GulzarMovie1.mp4\" type=\"video/mp4\"></video>",
+      "<movie size=\"350x250\" src=\"GulzarMovie1.mp4\">",
+      "<video w=\"350\" h=\"250\" bar=\"yes\">GulzarMovie1.mp4</video>",
+      "<embed video=\"GulzarMovie1.mp4\" controls>"
+    ],
+    "correct_answer": "<video width=\"350\" height=\"250\" controls><source src=\"GulzarMovie1.mp4\" type=\"video/mp4\"></video>",
+    "explanation": "The <video> element uses width, height, and controls attributes with a <source> child.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2103",
+    "q_no": 2103,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "Which pair correctly maps Regression vs. Classification?",
+    "raw_text": "Which pair correctly maps Regression vs. Classification?",
+    "options": [
+      "Blood pressure/sales/share price → Classification; Diabetes yes/no → Regression",
+      "Blood pressure/sales/share price → Regression; Diabetes yes/no → Classification",
+      "Both require unlabelled clusters",
+      "Neither uses historical data"
+    ],
+    "raw_options": [
+      "Blood pressure/sales/share price → Classification; Diabetes yes/no → Regression",
+      "Blood pressure/sales/share price → Regression; Diabetes yes/no → Classification",
+      "Both require unlabelled clusters",
+      "Neither uses historical data"
+    ],
+    "correct_answer": "Blood pressure/sales/share price → Regression; Diabetes yes/no → Classification",
+    "explanation": "Predicting continuous values is Regression, while predicting categories (yes/no) is Classification.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2104",
+    "q_no": 2104,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "Breaking down big goals into smaller parts makes them:",
+    "raw_text": "Breaking down big goals into smaller parts makes them:",
+    "options": [
+      "specific",
+      "measurable",
+      "achievable",
+      "realistic"
+    ],
+    "raw_options": [
+      "specific",
+      "measurable",
+      "achievable",
+      "realistic"
+    ],
+    "correct_answer": "achievable",
+    "explanation": "Breaking big goals into smaller steps makes them achievable.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2105",
+    "q_no": 2105,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "In LibreOffice Calc, what is the default file extension, and which menu contains the Goal Seek tool?",
+    "raw_text": "In LibreOffice Calc, what is the default file extension, and which menu contains the Goal Seek tool?",
+    "options": [
+      ".odg; Data",
+      ".odt; Insert",
+      ".odc; Functions",
+      ".ods; Tools"
+    ],
+    "raw_options": [
+      ".odg; Data",
+      ".odt; Insert",
+      ".odc; Functions",
+      ".ods; Tools"
+    ],
+    "correct_answer": ".ods; Tools",
+    "explanation": "LibreOffice Calc saves as .ods and places Goal Seek under the Tools menu.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2106",
+    "q_no": 2106,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "Which learning approach is most suitable for training an AI model to park a car correctly using rewards and penalties?",
+    "raw_text": "Which learning approach is most suitable for training an AI model to park a car correctly using rewards and penalties?",
+    "options": [
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Transfer Learning",
+      "Reinforcement Learning"
+    ],
+    "raw_options": [
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Transfer Learning",
+      "Reinforcement Learning"
+    ],
+    "correct_answer": "Reinforcement Learning",
+    "explanation": "Learning through rewards and penalties is Reinforcement Learning.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2107",
+    "q_no": 2107,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "Which of the following should a strong password consist of?",
+    "raw_text": "Which of the following should a strong password consist of?",
+    "options": [
+      "Only letters",
+      "Numbers and special characters",
+      "Name of a person",
+      "Letters, numbers, and special characters"
+    ],
+    "raw_options": [
+      "Only letters",
+      "Numbers and special characters",
+      "Name of a person",
+      "Letters, numbers, and special characters"
+    ],
+    "correct_answer": "Letters, numbers, and special characters",
+    "explanation": "A strong password combines letters, numbers, and special characters.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2108",
+    "q_no": 2108,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which of the following is an example of a chemical hazard, and what does CPR stand for?",
+    "raw_text": "Which of the following is an example of a chemical hazard, and what does CPR stand for?",
+    "options": [
+      "Slippery floors; Computer Pulmonary Recovery",
+      "Exposure to toxic cleaning agents; Cardio Pulmonary Resuscitation",
+      "Excessive noise; Co-axial Pressure Release",
+      "Poor lighting; Calculator Pulse Rate"
+    ],
+    "raw_options": [
+      "Slippery floors; Computer Pulmonary Recovery",
+      "Exposure to toxic cleaning agents; Cardio Pulmonary Resuscitation",
+      "Excessive noise; Co-axial Pressure Release",
+      "Poor lighting; Calculator Pulse Rate"
+    ],
+    "correct_answer": "Exposure to toxic cleaning agents; Cardio Pulmonary Resuscitation",
+    "explanation": "Toxic cleaning agents are a chemical hazard, and CPR stands for Cardio Pulmonary Resuscitation.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2109",
+    "q_no": 2109,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Which statement best distinguishes a Web Server from a Web Client?",
+    "raw_text": "Which statement best distinguishes a Web Server from a Web Client?",
+    "options": [
+      "Clients store websites; servers only display them",
+      "Servers host and serve resources (e.g., Apache/Nginx); clients request and render them (e.g., Chrome/Edge)",
+      "Both refer exclusively to mobile apps",
+      "Web servers cannot use IP addresses"
+    ],
+    "raw_options": [
+      "Clients store websites; servers only display them",
+      "Servers host and serve resources (e.g., Apache/Nginx); clients request and render them (e.g., Chrome/Edge)",
+      "Both refer exclusively to mobile apps",
+      "Web servers cannot use IP addresses"
+    ],
+    "correct_answer": "Servers host and serve resources (e.g., Apache/Nginx); clients request and render them (e.g., Chrome/Edge)",
+    "explanation": "Web servers host and serve pages, while web clients (browsers) request and render them.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2110",
+    "q_no": 2110,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "For the medical AI confusion matrix (TP=110, FP=60, FN=50, TN=410, total 630), what are TN, Precision, and Recall?",
+    "raw_text": "For the medical AI confusion matrix (TP=110, FP=60, FN=50, TN=410, total 630), what are TN, Precision, and Recall?",
+    "options": [
+      "TN=410, Precision ≈ 0.647, Recall ≈ 0.688",
+      "TN=50, Precision 0.50, Recall 1.00",
+      "TN=60, Precision 0.90, Recall 0.80",
+      "TN=410, Precision 1.00, Recall 0.50"
+    ],
+    "raw_options": [
+      "TN=410, Precision ≈ 0.647, Recall ≈ 0.688",
+      "TN=50, Precision 0.50, Recall 1.00",
+      "TN=60, Precision 0.90, Recall 0.80",
+      "TN=410, Precision 1.00, Recall 0.50"
+    ],
+    "correct_answer": "TN=410, Precision ≈ 0.647, Recall ≈ 0.688",
+    "explanation": "TN is 410, Precision = 110/(110+60) ≈ 0.647, and Recall = 110/(110+50) ≈ 0.688.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2111",
+    "q_no": 2111,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "Which formulas define Precision, Recall, and F1 Score?",
+    "raw_text": "Which formulas define Precision, Recall, and F1 Score?",
+    "options": [
+      "TP/(TP+FN), TP/(TP+FP), TP+TN",
+      "TP/(TP+FP), TP/(TP+FN), 2 × (Precision × Recall) / (Precision + Recall)",
+      "(TP+TN)/Total, FP/Total, FN/Total",
+      "TN/(TN+FP), TP/Total, Precision+Recall"
+    ],
+    "raw_options": [
+      "TP/(TP+FN), TP/(TP+FP), TP+TN",
+      "TP/(TP+FP), TP/(TP+FN), 2 × (Precision × Recall) / (Precision + Recall)",
+      "(TP+TN)/Total, FP/Total, FN/Total",
+      "TN/(TN+FP), TP/Total, Precision+Recall"
+    ],
+    "correct_answer": "TP/(TP+FP), TP/(TP+FN), 2 × (Precision × Recall) / (Precision + Recall)",
+    "explanation": "Precision = TP/(TP+FP), Recall = TP/(TP+FN), and F1 = 2*(Precision*Recall)/(Precision+Recall).",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2112",
+    "q_no": 2112,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "Which is NOT a principle of bioethics, and which ethical concern demands honest explanation of how metrics work?",
+    "raw_text": "Which is NOT a principle of bioethics, and which ethical concern demands honest explanation of how metrics work?",
+    "options": [
+      "Respect for autonomy; Bias",
+      "Maximize profit; Transparency",
+      "Do not harm; Accountability",
+      "Beneficence; Accuracy"
+    ],
+    "raw_options": [
+      "Respect for autonomy; Bias",
+      "Maximize profit; Transparency",
+      "Do not harm; Accountability",
+      "Beneficence; Accuracy"
+    ],
+    "correct_answer": "Maximize profit; Transparency",
+    "explanation": "Maximizing profit is not a bioethics principle; transparency explains how AI metrics work.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2113",
+    "q_no": 2113,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which Calc feature tracks who modified cells in a shared spreadsheet, and what is the correct path to record a macro?",
+    "raw_text": "Which Calc feature tracks who modified cells in a shared spreadsheet, and what is the correct path to record a macro?",
+    "options": [
+      "Data Validation; File → Options → Record Macro",
+      "Track Changes; Tools → Macros → Record Macro",
+      "AutoFilter; Insert → Macro → Record",
+      "Protect Sheet; View → Macros → Record"
+    ],
+    "raw_options": [
+      "Data Validation; File → Options → Record Macro",
+      "Track Changes; Tools → Macros → Record Macro",
+      "AutoFilter; Insert → Macro → Record",
+      "Protect Sheet; View → Macros → Record"
+    ],
+    "correct_answer": "Track Changes; Tools → Macros → Record Macro",
+    "explanation": "Track Changes records edits, and macros are recorded via Tools -> Macros -> Record Macro.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2114",
+    "q_no": 2114,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which of the following is NOT correctly paired as an e-Governance portal or search engine?",
+    "raw_text": "Which of the following is NOT correctly paired as an e-Governance portal or search engine?",
+    "options": [
+      "DigiLocker (e-Governance)",
+      "Sarathi (e-Governance)",
+      "Zomato (e-Governance)",
+      "Google (Search Engine)"
+    ],
+    "raw_options": [
+      "DigiLocker (e-Governance)",
+      "Sarathi (e-Governance)",
+      "Zomato (e-Governance)",
+      "Google (Search Engine)"
+    ],
+    "correct_answer": "Zomato (e-Governance)",
+    "explanation": "Zomato is a food delivery platform, not a government e-Governance portal.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2115",
+    "q_no": 2115,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "Which communication type fits a small team meeting, and which fits addressing a large crowd?",
+    "raw_text": "Which communication type fits a small team meeting, and which fits addressing a large crowd?",
+    "options": [
+      "Intrapersonal; interpersonal",
+      "Small group communication; public communication",
+      "Written; non-verbal",
+      "Mass media; private memo"
+    ],
+    "raw_options": [
+      "Intrapersonal; interpersonal",
+      "Small group communication; public communication",
+      "Written; non-verbal",
+      "Mass media; private memo"
+    ],
+    "correct_answer": "Small group communication; public communication",
+    "explanation": "Small group communication suits team meetings, while public communication suits large audiences.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2116",
+    "q_no": 2116,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "In HTML forms, which controls match: (i) mutually exclusive choice, (ii) multi-select option, and (iii) dropdown list?",
+    "raw_text": "In HTML forms, which controls match: (i) mutually exclusive choice, (ii) multi-select option, and (iii) dropdown list?",
+    "options": [
+      "Checkbox, radio button, <textarea>",
+      "Radio button, checkbox, <select>",
+      "<select>, submit, reset",
+      "Textbox, hidden, label"
+    ],
+    "raw_options": [
+      "Checkbox, radio button, <textarea>",
+      "Radio button, checkbox, <select>",
+      "<select>, submit, reset",
+      "Textbox, hidden, label"
+    ],
+    "correct_answer": "Radio button, checkbox, <select>",
+    "explanation": "Radio buttons give single-choice selection, checkboxes allow multi-select, and <select> creates dropdowns.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2117",
+    "q_no": 2117,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "Which NLP application summarizes news/articles to reduce redundancy, and which filters spam emails?",
+    "raw_text": "Which NLP application summarizes news/articles to reduce redundancy, and which filters spam emails?",
+    "options": [
+      "Sentiment Analysis; Virtual Assistant",
+      "Automatic Summarization; Text Classification",
+      "Image Processing; Tokenization",
+      "Stemming; Clustering"
+    ],
+    "raw_options": [
+      "Sentiment Analysis; Virtual Assistant",
+      "Automatic Summarization; Text Classification",
+      "Image Processing; Tokenization",
+      "Stemming; Clustering"
+    ],
+    "correct_answer": "Automatic Summarization; Text Classification",
+    "explanation": "Automatic Summarization condenses articles, and Text Classification filters spam emails.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2118",
+    "q_no": 2118,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "In a fire alarm system, predicting “Fire Present” when there is actually no fire is classified as:",
+    "raw_text": "In a fire alarm system, predicting “Fire Present” when there is actually no fire is classified as:",
+    "options": [
+      "True Positive (TP)",
+      "True Negative (TN)",
+      "False Positive (FP)",
+      "False Negative (FN)"
+    ],
+    "raw_options": [
+      "True Positive (TP)",
+      "True Negative (TN)",
+      "False Positive (FP)",
+      "False Negative (FN)"
+    ],
+    "correct_answer": "False Positive (FP)",
+    "explanation": "Predicting 'Fire Present' when there is no fire is a False Positive (FP).",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2119",
+    "q_no": 2119,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "What is the default horizontal text alignment inside an HTML <td> element, and which <body> attribute sets the active link color?",
+    "raw_text": "What is the default horizontal text alignment inside an HTML <td> element, and which <body> attribute sets the active link color?",
+    "options": [
+      "center; vlink",
+      "left; alink",
+      "right; link",
+      "justified; color"
+    ],
+    "raw_options": [
+      "center; vlink",
+      "left; alink",
+      "right; link",
+      "justified; color"
+    ],
+    "correct_answer": "left; alink",
+    "explanation": "<td> text defaults to left alignment, and alink sets the active link color in <body>.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2120",
+    "q_no": 2120,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "In the lab case study where a classmate posts objectionable emails from an unattended account, which ethical safeguard was missed?",
+    "raw_text": "In the lab case study where a classmate posts objectionable emails from an unattended account, which ethical safeguard was missed?",
+    "options": [
+      "Using CSS media queries",
+      "Logging out after use, protecting passwords, and practicing netiquette",
+      "Disabling firewalls permanently",
+      "Using http:// instead of https://"
+    ],
+    "raw_options": [
+      "Using CSS media queries",
+      "Logging out after use, protecting passwords, and practicing netiquette",
+      "Disabling firewalls permanently",
+      "Using http:// instead of https://"
+    ],
+    "correct_answer": "Logging out after use, protecting passwords, and practicing netiquette",
+    "explanation": "Logging out of unattended sessions and protecting passwords prevent unauthorized account misuse.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2121",
+    "q_no": 2121,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "Dividing a corpus into sentences is sentence segmentation; breaking text into tokens is tokenization. Which is NOT a stop word?",
+    "raw_text": "Dividing a corpus into sentences is sentence segmentation; breaking text into tokens is tokenization. Which is NOT a stop word?",
+    "options": [
+      "into",
+      "as",
+      "healed",
+      "the"
+    ],
+    "raw_options": [
+      "into",
+      "as",
+      "healed",
+      "the"
+    ],
+    "correct_answer": "healed",
+    "explanation": "'healed' is a meaningful content word, whereas 'into', 'as', and 'the' are stop words.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2122",
+    "q_no": 2122,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "Which is NOT one of the 4Ws Problem Canvas blocks, and what is a stakeholder?",
+    "raw_text": "Which is NOT one of the 4Ws Problem Canvas blocks, and what is a stakeholder?",
+    "options": [
+      "Who; a person who ignores the problem",
+      "Why (as a canvas block vs. goal); stakeholders are people affected by the problem who benefit from the solution",
+      "Where; automated test scripts",
+      "When; database schemas"
+    ],
+    "raw_options": [
+      "Who; a person who ignores the problem",
+      "Why (as a canvas block vs. goal); stakeholders are people affected by the problem who benefit from the solution",
+      "Where; automated test scripts",
+      "When; database schemas"
+    ],
+    "correct_answer": "Why (as a canvas block vs. goal); stakeholders are people affected by the problem who benefit from the solution",
+    "explanation": "Stakeholders are people affected by the problem who benefit from the AI solution.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2123",
+    "q_no": 2123,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which of the following is NOT a style category in LibreOffice Writer?",
+    "raw_text": "Which of the following is NOT a style category in LibreOffice Writer?",
+    "options": [
+      "Page",
+      "Paragraph",
+      "Chart",
+      "Frame"
+    ],
+    "raw_options": [
+      "Page",
+      "Paragraph",
+      "Chart",
+      "Frame"
+    ],
+    "correct_answer": "Chart",
+    "explanation": "LibreOffice Writer has Page, Paragraph, and Frame styles, but not a Chart style category.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2124",
+    "q_no": 2124,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "Which of the following does NOT help in stress management?",
+    "raw_text": "Which of the following does NOT help in stress management?",
+    "options": [
+      "Healthy food",
+      "Sound sleep",
+      "Yoga asanas",
+      "Negative thoughts"
+    ],
+    "raw_options": [
+      "Healthy food",
+      "Sound sleep",
+      "Yoga asanas",
+      "Negative thoughts"
+    ],
+    "correct_answer": "Negative thoughts",
+    "explanation": "Negative thoughts increase stress, whereas healthy food, sleep, and yoga reduce it.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2125",
+    "q_no": 2125,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which Image Filter in LibreOffice Writer reverses the tone of a photograph?",
+    "raw_text": "Which Image Filter in LibreOffice Writer reverses the tone of a photograph?",
+    "options": [
+      "Solarisation",
+      "Sharpen",
+      "Invert",
+      "Aging"
+    ],
+    "raw_options": [
+      "Solarisation",
+      "Sharpen",
+      "Invert",
+      "Aging"
+    ],
+    "correct_answer": "Solarisation",
+    "explanation": "Solarisation reverses tone in a photograph; Invert inverts colors.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2126",
+    "q_no": 2126,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which is NOT an attribute of <img>, and which HTML tags correctly render Ca(OH)2 and 2(A2 + B2)?",
+    "raw_text": "Which is NOT an attribute of <img>, and which HTML tags correctly render Ca(OH)2 and 2(A2 + B2)?",
+    "options": [
+      "alt; <sub> and <sup>",
+      "color; <sub> and <sup>",
+      "width; <base> and <top>",
+      "src; <low> and <high>"
+    ],
+    "raw_options": [
+      "alt; <sub> and <sup>",
+      "color; <sub> and <sup>",
+      "width; <base> and <top>",
+      "src; <low> and <high>"
+    ],
+    "correct_answer": "color; <sub> and <sup>",
+    "explanation": "<img> has no color attribute; <sub> creates subscripts and <sup> creates superscripts.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2127",
+    "q_no": 2127,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "Which scenario demonstrates all five elements of the communication cycle (sender, message, channel, receiver, feedback)?",
+    "raw_text": "Which scenario demonstrates all five elements of the communication cycle (sender, message, channel, receiver, feedback)?",
+    "options": [
+      "Thinking before speaking",
+      "Drafting a letter without sending it",
+      "A customer asking a question and the cashier responding",
+      "Preparing lesson notes privately"
+    ],
+    "raw_options": [
+      "Thinking before speaking",
+      "Drafting a letter without sending it",
+      "A customer asking a question and the cashier responding",
+      "Preparing lesson notes privately"
+    ],
+    "correct_answer": "A customer asking a question and the cashier responding",
+    "explanation": "A customer asking and a cashier replying includes sender, message, channel, receiver, and feedback.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2128",
+    "q_no": 2128,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "medium",
+    "question_text": "What is the output of stemming for \"Studies\" and lemmatization for \"caring\"?",
+    "raw_text": "What is the output of stemming for \"Studies\" and lemmatization for \"caring\"?",
+    "options": [
+      "studi; care",
+      "study; car",
+      "stud; cared",
+      "studied; cares"
+    ],
+    "raw_options": [
+      "studi; care",
+      "study; car",
+      "stud; cared",
+      "studied; cares"
+    ],
+    "correct_answer": "studi; care",
+    "explanation": "Stemming 'Studies' yields 'studi' (root chop), while lemmatizing 'caring' yields 'care' (dictionary root).",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2129",
+    "q_no": 2129,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "Which statement about entrepreneurship and self-motivation is TRUE?",
+    "raw_text": "Which statement about entrepreneurship and self-motivation is TRUE?",
+    "options": [
+      "Every successful business idea must be completely unique; avoid decisions",
+      "Innovation and problem-solving are core functions; inner drive without external rewards is self-motivation",
+      "Indiscipline builds self-motivation",
+      "Entrepreneurs never share wealth"
+    ],
+    "raw_options": [
+      "Every successful business idea must be completely unique; avoid decisions",
+      "Innovation and problem-solving are core functions; inner drive without external rewards is self-motivation",
+      "Indiscipline builds self-motivation",
+      "Entrepreneurs never share wealth"
+    ],
+    "correct_answer": "Innovation and problem-solving are core functions; inner drive without external rewards is self-motivation",
+    "explanation": "Entrepreneurship relies on innovation and problem-solving; self-motivation comes from inner drive.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2130",
+    "q_no": 2130,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Which of the following is NOT an Open Source Software (OSS) example?",
+    "raw_text": "Which of the following is NOT an Open Source Software (OSS) example?",
+    "options": [
+      "Linux",
+      "Android",
+      "OpenOffice",
+      "Adobe Photoshop"
+    ],
+    "raw_options": [
+      "Linux",
+      "Android",
+      "OpenOffice",
+      "Adobe Photoshop"
+    ],
+    "correct_answer": "Adobe Photoshop",
+    "explanation": "Adobe Photoshop is proprietary commercial software, whereas Linux, Android, and OpenOffice are open source.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2131",
+    "q_no": 2131,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which fire extinguisher should NOT be used on an electrical fire, and which material belongs to Class B fire risk?",
+    "raw_text": "Which fire extinguisher should NOT be used on an electrical fire, and which material belongs to Class B fire risk?",
+    "options": [
+      "Carbon dioxide; Wood",
+      "Mechanical foam; Grease",
+      "Dry chemical powder; Magnesium",
+      "ABC dry powder; Electrical equipment"
+    ],
+    "raw_options": [
+      "Carbon dioxide; Wood",
+      "Mechanical foam; Grease",
+      "Dry chemical powder; Magnesium",
+      "ABC dry powder; Electrical equipment"
+    ],
+    "correct_answer": "Mechanical foam; Grease",
+    "explanation": "Mechanical foam (water-based) must not be used on electrical fires; grease is a Class B risk.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2132",
+    "q_no": 2132,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "hard",
+    "question_text": "In Computer Vision, which task applies to a single object (label + bounding box), and which handles multiple objects with pixel-level masks?",
+    "raw_text": "In Computer Vision, which task applies to a single object (label + bounding box), and which handles multiple objects with pixel-level masks?",
+    "options": [
+      "Instance Segmentation; Classification",
+      "Classification + Localization; Instance Segmentation",
+      "Non-Localization; Clustering",
+      "Regression; Stemming"
+    ],
+    "raw_options": [
+      "Instance Segmentation; Classification",
+      "Classification + Localization; Instance Segmentation",
+      "Non-Localization; Clustering",
+      "Regression; Stemming"
+    ],
+    "correct_answer": "Classification + Localization; Instance Segmentation",
+    "explanation": "Classification + Localization handles a single object; Instance Segmentation masks multiple objects per pixel.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2133",
+    "q_no": 2133,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Artificial Intelligence",
+    "difficulty": "easy",
+    "question_text": "Kinesthetic Intelligence relates to:",
+    "raw_text": "Kinesthetic Intelligence relates to:",
+    "options": [
+      "How a person uses limbs in a skilled manner",
+      "Logical-mathematical proficiency",
+      "Self-awareness of feelings and strengths",
+      "Perceiving the visual-spatial world"
+    ],
+    "raw_options": [
+      "How a person uses limbs in a skilled manner",
+      "Logical-mathematical proficiency",
+      "Self-awareness of feelings and strengths",
+      "Perceiving the visual-spatial world"
+    ],
+    "correct_answer": "How a person uses limbs in a skilled manner",
+    "explanation": "Kinesthetic intelligence involves skilled physical movement and body coordination.",
+    "hint": "Review the key concepts of Artificial Intelligence.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2134",
+    "q_no": 2134,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "medium",
+    "question_text": "Which is NOT a valid attribute of the HTML <body> tag?",
+    "raw_text": "Which is NOT a valid attribute of the HTML <body> tag?",
+    "options": [
+      "text",
+      "background",
+      "bgcolor",
+      "width"
+    ],
+    "raw_options": [
+      "text",
+      "background",
+      "bgcolor",
+      "width"
+    ],
+    "correct_answer": "width",
+    "explanation": "The <body> tag supports text, background, and bgcolor, but not width.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2135",
+    "q_no": 2135,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "hard",
+    "question_text": "Which protocol is used to send emails, and which is used by a client like Outlook to retrieve them?",
+    "raw_text": "Which protocol is used to send emails, and which is used by a client like Outlook to retrieve them?",
+    "options": [
+      "POP3; SMTP",
+      "SMTP; POP3",
+      "FTP; HTTP",
+      "SSH; Telnet"
+    ],
+    "raw_options": [
+      "POP3; SMTP",
+      "SMTP; POP3",
+      "FTP; HTTP",
+      "SSH; Telnet"
+    ],
+    "correct_answer": "SMTP; POP3",
+    "explanation": "SMTP sends outgoing mail, while POP3 retrieves incoming mail to a client.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
+  },
+  {
+    "id": "q-master-2136",
+    "q_no": 2136,
+    "grade": 10,
+    "subject_id": "computer-class10",
+    "subject_name": "CA & AI",
+    "subject_slug": "computer",
+    "topic": "Computer Operation",
+    "difficulty": "easy",
+    "question_text": "Which Calc tool simulates different outcomes when changing input values (e.g., discount rate vs. total revenue), and what is the default function in Consolidate?",
+    "raw_text": "Which Calc tool simulates different outcomes when changing input values (e.g., discount rate vs. total revenue), and what is the default function in Consolidate?",
+    "options": [
+      "Sort; Average",
+      "What-if Scenarios; Sum",
+      "Subtotal; Max",
+      "Filter; Var"
+    ],
+    "raw_options": [
+      "Sort; Average",
+      "What-if Scenarios; Sum",
+      "Subtotal; Max",
+      "Filter; Var"
+    ],
+    "correct_answer": "What-if Scenarios; Sum",
+    "explanation": "What-if Scenarios test changing inputs, and Consolidate defaults to the Sum function.",
+    "hint": "Review the key concepts of Computer Operation.",
+    "has_image": false,
+    "image_filename": null
   }
 ]
